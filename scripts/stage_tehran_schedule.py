@@ -22,7 +22,7 @@ def normalize(value):
     return " ".join("".join(c for c in text if unicodedata.category(c) != "Cf").split())
 
 
-def row_sentence(cells):
+def row_sentence(cells, note_label):
     note, exam, track, room = cells[:4]
     instructor, units, section, code, title = cells[-5:]
     flags = []
@@ -42,7 +42,7 @@ def row_sentence(cells):
     fields = [f"درس {title or 'عنوان نامشخص'} با کد درس {code} و گروه {section or 'در سند مشخص نشده'}"]
     for label, value in (("گرایش", track), ("واحد", units), ("مدرس", instructor), ("کلاس", room),
                          ("زمان", "، ".join(meetings)), ("امتحان طبق جدول", exam),
-                         ("یادداشت ستون پیش‌نیاز و هم‌نیاز", note)):
+                         (note_label, note)):
         if value:
             fields.append(f"{label} {value}")
     return "؛ ".join(fields) + ".", flags
@@ -81,7 +81,14 @@ def cell_text(glyphs):
             visual.append(glyph["c"])
             previous = glyph
         text = "".join(visual).strip()
-        if any(unicodedata.bidirectional(c) in {"R", "AL"} for c in text):
+        # A wrap can leave just the mirrored bracket and a number on the final
+        # line. Such a line inherits RTL when it closes the previous phrase.
+        continuation = (
+            re.fullmatch(r"\(\s*\d+", text)
+            and sum(part.count("(") - part.count(")") for part in result) > 0
+            and any(unicodedata.bidirectional(c) in {"R", "AL"} for part in result for c in part)
+        )
+        if continuation or any(unicodedata.bidirectional(c) in {"R", "AL"} for c in text):
             text = get_display(text, base_dir="R")
         result.append(normalize(text))
     return " ".join(result).strip()
@@ -94,12 +101,36 @@ def exam_text(value):
     return value
 
 
-def rows_for_page(page):
-    table, = page.find_tables().tables
+def page_glyphs(page):
+    return [g for block in page.get_text("rawdict")["blocks"]
+            for line in block.get("lines", []) for span in line["spans"] for g in span["chars"]]
+
+
+def note_column_label(table, glyphs):
+    # The PDF merges some header cells across columns. Use the body column's
+    # horizontal bounds to read its own portion of the header.
+    x0, _, x1, _ = next(row.cells[0] for row in table.rows[3:] if row.cells[0])
+    y0, y1 = table.rows[1].bbox[1], table.rows[3].bbox[1]
+    header_glyphs = []
+    for glyph in glyphs:
+        x, y = glyph_center(glyph)
+        if x0 <= x < x1 and y0 <= y < y1:
+            header_glyphs.append(glyph)
+    heading = cell_text(header_glyphs)
+    if heading == "توضیحات":
+        return heading
+    if "نیاز" in heading:
+        return "یادداشت ستون پیش‌نیاز و هم‌نیاز"
+    return "یادداشت جدول"
+
+
+def rows_for_page(page, *, table=None, glyphs=None):
+    if table is None:
+        table, = page.find_tables().tables
     if table.col_count != 19:
         raise ValueError(f"Unexpected timetable layout on page {page.number + 1}")
-    glyphs = [g for block in page.get_text("rawdict")["blocks"]
-              for line in block.get("lines", []) for span in line["spans"] for g in span["chars"]]
+    if glyphs is None:
+        glyphs = page_glyphs(page)
     cells = [(number, column, rect) for number, row in enumerate(table.rows[3:], start=4)
              for column, rect in enumerate(row.cells) if rect]
     assigned = {(number, column): [] for number, column, _ in cells}
@@ -146,12 +177,17 @@ def main():
             lines = []
             exceptions = []
             overhang = []
-            for number, cells, crossed in rows_for_page(page):
+            table, = page.find_tables().tables
+            glyphs = page_glyphs(page)
+            note_label = note_column_label(table, glyphs)
+            if note_label == "یادداشت جدول":
+                exceptions.append("note column heading not recognized")
+            for number, cells, crossed in rows_for_page(page, table=table, glyphs=glyphs):
                 code, section = cells[17], cells[16]
                 if not re.fullmatch(r"[0-9]{7,9}", code):
                     exceptions.append(f"row {number}: missing or malformed identifier")
                     continue
-                sentence, flags = row_sentence(cells)
+                sentence, flags = row_sentence(cells, note_label)
                 lines.append(sentence)
                 overhang.extend(f"row {number}, {code}/{section}: {item}" for item in crossed)
                 identifiers.add((code, section))

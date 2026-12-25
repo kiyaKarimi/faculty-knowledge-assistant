@@ -17,6 +17,12 @@ The source audit made these facts visible to the development team. Keep question
 | Course title, p6 | 8101682/01, 8111423/01, 8111098/01, 8111021/08, 1111031/01 |
 | Course title, p7–p8 | p7 8101500/01, 1111031/01; p8 8111058/01, 8111059/01, 1111031/01 |
 | Course title, p9–p10 | p9 8101324/01, 8101365/01, 1111031/01; p10 8101931/01, 1111031/01 |
+| Follow-up visual audit | p1 8101646/01 title, including the closing parenthesis; p4 8101501/01 note and its printed heading «توضیحات». |
+| Machine Learning timing example | 8101501/01 schedule versus the time in the Beheshtan note. Exclude both values across all repeated rows, especially pp. 4–5. |
+| Stochastic Processes examples | Both 8101272/01 and 8101272/02 offerings, including questions comparing their sections. |
+| Prerequisite example | p8 8101963/01, the documented entry in the prerequisite/co-requisite column. |
+| NLP example | 8101573/01, including the page 5 offering used in the pilot and retrieval inspection. |
+| Technical retrieval inspection | The RV32I x0 fixed-zero register fact, including equivalent questions about the zero register. |
 | Curriculum facts mentioned in this audit | Architecture MSc curriculum pp. 11–12, tables 1–3, including the prerequisite and co-requisite dash notation and the course selection rule. |
 
 Corpus visibility by itself does not invalidate a future test. These exclusions cover facts specifically inspected in the development audit or used for regression assertions. Reserve new fact families and keep gold labels with the independent custodian.

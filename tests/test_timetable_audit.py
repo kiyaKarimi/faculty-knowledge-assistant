@@ -86,3 +86,17 @@ def test_curriculum_spans_both_pages_and_keeps_scope():
     assert "درستی‌سنجی مدارهای دیجیتال" in p11 and "صفحهٔ ۱۲" in p11
     assert "حداقل سه درس و حداکثر هفت درس" in p12
     assert all("خط تیره" in page for page in (p11, p12))
+
+
+def test_wrapped_rtl_title_closes_its_parenthetical():
+    title = row(1, "8101646").split(" با کد درس ")[0]
+    assert title.endswith("الکترونیک 1)")
+    assert title.count("(") == title.count(")") == 1
+
+
+def test_note_label_follows_printed_heading_on_each_page():
+    control = row(4, "8101501")
+    robotics = row(5, "8101501")
+    assert field(control, "توضیحات ").startswith("دانشجویان کارشناسی")
+    assert not field(control, "یادداشت ستون پیش‌نیاز و هم‌نیاز ")
+    assert field(robotics, "یادداشت ستون پیش‌نیاز و هم‌نیاز ").startswith("دانشجویان کارشناسی")
