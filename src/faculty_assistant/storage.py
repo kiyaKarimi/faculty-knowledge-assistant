@@ -1,11 +1,25 @@
 """Atomically update documents and their searchable chunks in SQLite."""
 from contextlib import contextmanager
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
+import json
 from pathlib import Path
-import os
 import sqlite3
 
+from .config import Settings, database_path, load_settings
 from .ingestion import parse
+
+
+@dataclass(frozen=True)
+class SourceMetadata:
+    institution: str = ""
+    faculty: str = ""
+    degree: str = ""
+    entry_years: str = ""
+    term: str = ""
+    source_url: str = ""
+    source_kind: str = ""
+    source_status: str = ""
+    permission_note: str = ""
 
 
 @dataclass(frozen=True)
@@ -13,6 +27,7 @@ class Document:
     source: str
     filename: str
     version: int
+    metadata: SourceMetadata = SourceMetadata()
 
 
 @dataclass(frozen=True)
@@ -23,29 +38,42 @@ class Chunk:
     version: int
     page: int | None
     text: str
+    metadata: SourceMetadata = SourceMetadata()
 
 
 class KnowledgeBase:
-    def __init__(self, path: str | Path | None = None):
-        self.path = Path(path or os.getenv("FACULTY_DB", ".runtime/knowledge.sqlite3"))
+    def __init__(self, path: str | Path | None = None, *, settings: Settings | None = None):
+        self.settings = settings or load_settings()
+        self.path = Path(path) if path is not None else database_path(self.settings)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         with self.connect() as conn:
-            conn.executescript("""
+            conn.execute("BEGIN IMMEDIATE")
+            conn.execute("""
                 CREATE TABLE IF NOT EXISTS documents (
-                    source TEXT PRIMARY KEY, filename TEXT NOT NULL,
-                    version INTEGER NOT NULL, active INTEGER NOT NULL
-                );
+                    source TEXT PRIMARY KEY, filename TEXT NOT NULL, version INTEGER NOT NULL,
+                    active INTEGER NOT NULL, metadata TEXT NOT NULL DEFAULT '{}'
+                )
+            """)
+            columns = {row[1] for row in conn.execute("PRAGMA table_info(documents)")}
+            if "metadata" not in columns:
+                conn.execute("ALTER TABLE documents ADD COLUMN metadata TEXT NOT NULL DEFAULT '{}'")
+            conn.execute("""
                 CREATE TABLE IF NOT EXISTS chunks (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    source TEXT NOT NULL REFERENCES documents(source),
-                    page INTEGER, text TEXT NOT NULL
-                );
-                CREATE INDEX IF NOT EXISTS chunks_source ON chunks(source);
+                    source TEXT NOT NULL REFERENCES documents(source), page INTEGER, text TEXT NOT NULL
+                )
             """)
+            conn.execute("CREATE INDEX IF NOT EXISTS chunks_source ON chunks(source)")
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS index_state (
+                    id INTEGER PRIMARY KEY CHECK(id=1), revision INTEGER NOT NULL
+                )
+            """)
+            conn.execute("INSERT OR IGNORE INTO index_state VALUES (1, 0)")
 
     @contextmanager
     def connect(self):
-        conn = sqlite3.connect(self.path, timeout=10)
+        conn = sqlite3.connect(self.path, timeout=self.settings.database_timeout)
         try:
             conn.execute("PRAGMA foreign_keys=ON")
             with conn:
@@ -55,50 +83,67 @@ class KnowledgeBase:
 
     def documents(self) -> list[Document]:
         with self.connect() as conn:
-            return [Document(*row) for row in conn.execute(
-                "SELECT source, filename, version FROM documents WHERE active=1 ORDER BY source"
-            )]
+            rows = conn.execute(
+                "SELECT source, filename, version, metadata FROM documents WHERE active=1 ORDER BY source"
+            )
+            return [Document(*row[:-1], SourceMetadata(**json.loads(row[-1]))) for row in rows]
 
-    def chunks(self) -> list[Chunk]:
+    def _revision(self, conn: sqlite3.Connection) -> int:
+        return conn.execute("SELECT revision FROM index_state WHERE id=1").fetchone()[0]
+
+    def index_revision(self) -> int:
         with self.connect() as conn:
+            return self._revision(conn)
+
+    def snapshot(self) -> tuple[int, list[Chunk]]:
+        with self.connect() as conn:
+            conn.execute("BEGIN")
+            revision = self._revision(conn)
             rows = conn.execute("""
-                SELECT c.id, d.source, d.filename, d.version, c.page, c.text
+                SELECT c.id, d.source, d.filename, d.version, c.page, c.text, d.metadata
                 FROM chunks c JOIN documents d USING(source)
                 WHERE d.active=1 ORDER BY c.id
             """)
-            return [Chunk(*row) for row in rows]
+            return revision, [Chunk(*row[:-1], SourceMetadata(**json.loads(row[-1]))) for row in rows]
+
+    def chunks(self) -> list[Chunk]:
+        return self.snapshot()[1]
 
     def put(self, source: str, filename: str, data: bytes,
-            *, replace_version: int | None = None) -> Document:
+            *, replace_version: int | None = None, metadata: SourceMetadata | None = None) -> Document:
         source = source.strip()
         filename = Path(filename.replace("\\", "/")).name
-        if not source or len(source) > 160:
-            raise ValueError("نام منبع باید بین ۱ تا ۱۶۰ نویسه باشد.")
-        parsed = parse(filename, data)
+        if not source or len(source) > self.settings.max_source_chars:
+            raise ValueError(f"طول نام منبع باید بین ۱ تا {self.settings.max_source_chars} نویسه باشد.")
+        parsed = parse(filename, data, self.settings)
         with self.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
-            row = conn.execute("SELECT version, active FROM documents WHERE source=?",
+            row = conn.execute("SELECT version, active, metadata FROM documents WHERE source=?",
                                (source,)).fetchone()
             active_version = row[0] if row and row[1] else None
             if active_version != replace_version:
                 raise ValueError("وضعیت سند تغییر کرده است یا منبع از قبل وجود دارد.")
             version = row[0] + 1 if row else 1
+            if metadata is None:
+                metadata = SourceMetadata(**json.loads(row[2])) if active_version else SourceMetadata()
             conn.execute("""
-                INSERT INTO documents VALUES (?, ?, ?, 1)
-                ON CONFLICT(source) DO UPDATE SET
-                    filename=excluded.filename, version=excluded.version, active=1
-            """, (source, filename, version))
+                INSERT INTO documents(source, filename, version, active, metadata) VALUES (?, ?, ?, 1, ?)
+                ON CONFLICT(source) DO UPDATE SET filename=excluded.filename, version=excluded.version,
+                    active=1, metadata=excluded.metadata
+            """, (source, filename, version, json.dumps(asdict(metadata), ensure_ascii=False)))
             conn.execute("DELETE FROM chunks WHERE source=?", (source,))
             conn.executemany("INSERT INTO chunks(source, page, text) VALUES (?, ?, ?)",
                              [(source, page, text) for page, text in parsed])
-        return Document(source, filename, version)
+            conn.execute("UPDATE index_state SET revision=revision+1 WHERE id=1")
+        return Document(source, filename, version, metadata)
 
     def delete(self, source: str, version: int) -> None:
         with self.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
             updated = conn.execute("""
-                UPDATE documents SET active=0 WHERE source=? AND version=? AND active=1
+                UPDATE documents SET active=0, metadata='{}' WHERE source=? AND version=? AND active=1
             """, (source, version))
             if not updated.rowcount:
                 raise ValueError("نسخهٔ انتخاب‌شده دیگر فعال نیست.")
             conn.execute("DELETE FROM chunks WHERE source=?", (source,))
+            conn.execute("UPDATE index_state SET revision=revision+1 WHERE id=1")

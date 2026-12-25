@@ -1,53 +1,62 @@
-# دستیار دانش دانشکده
+# Persian Faculty Knowledge Assistant
 
-پیاده‌سازی اولیهٔ پروژهٔ ۲ درس یادگیری عمیق. سؤال فارسی روی اسناد متنی دانشکده جست‌وجو می‌شود و گزیدهٔ قابل بررسی با نام منبع، نسخه و شمارهٔ صفحهٔ PDF نمایش داده می‌شود. در تب مدیریت اسناد می‌توان سند را افزود، دید، جایگزین یا حذف کرد.
+Course project for a Persian, citation-grounded assistant for an editable faculty knowledge base. The target domain is the University of Tehran, with openly licensed technical reading as supplementary material. The application currently ships with clearly labeled fictional smoke-test documents.
 
-## اجرا
+## Architecture
 
-در Python 3.11 یا جدیدتر، از ریشهٔ مخزن اجرا کنید.
-
-```sh
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt -e .
-python -m faculty_assistant.demo
-FACULTY_DEMO_DATA=1 streamlit run ui/streamlit_app.py
+```text
+PDF / TXT / Markdown
+        -> parser -> SQLite documents, source metadata, chunks and index revision
+        -> active snapshot -> lexical retriever -> grounded excerpts -> Streamlit
+                                                -> optional LLM evidence selector
 ```
 
-برای شروع با پایگاه خالی، مرحلهٔ ورود نمونه را حذف کنید و با متغیر `FACULTY_DB` مسیر یک پایگاه تازه را انتخاب کنید. پیش‌فرض `.runtime/knowledge.sqlite3` است. نمونه‌ها ساختگی‌اند و اطلاعات واقعی دانشگاه محسوب نمی‌شوند. PDF متنی، TXT و Markdown با UTF-8 پشتیبانی می‌شوند. PDF اسکن‌شده ابتدا به OCR نیاز دارد. اپ برای دموی محلی طراحی شده و پنل مدیریت احراز هویت ندارد.
+The SQLite revision changes in the transaction that changes the document. An answer assembled from an obsolete snapshot is discarded. Existing SQLite databases gain the source metadata column on first open. Source records can carry institution, faculty, degree, entry years, term, URL, source type, verification status and permission notes. Source filtering and public-corpus ingestion are scheduled for later milestones.
 
-مثال پرسش چندسندی: «پیش‌نیاز درس بینایی ماشین چیست و کلاس آن در کدام اتاق برگزار می‌شود؟»
+## Run locally
 
-## مدل زبانی و هزینه
+Use Python 3.11. Install from the repository root in editable mode so the configuration and demo documents stay together.
 
-بدون تنظیم مدل، رابط در حالت استخراج مستقیم از متن کار می‌کند. برای حالت LLM، یک سرور سازگار با Chat Completions و حالت JSON اجرا کنید. در اجرای محلی هیچ هزینهٔ API لازم نیست. در حالت API بیرونی، پرسش و گزیده‌های بازیابی‌شده به سرویس انتخاب‌شده ارسال می‌شوند و هزینه مطابق تعرفهٔ همان سرویس است.
+Linux and macOS:
 
 ```sh
-# در ترمینال اول پس از نصب llama.cpp و دریافت فایل GGUF
-llama-server -m /path/to/qwen2.5-0.5b-instruct-q4_k_m.gguf --alias faculty-qwen --host 127.0.0.1 --port 11435 -t 3 -c 4096 -np 1
-
-# در ترمینال دوم، از ریشهٔ پروژه و در محیط مجازی
-export FACULTY_LLM_URL=http://127.0.0.1:11435/v1
-export FACULTY_LLM_MODEL=faculty-qwen
-FACULTY_DEMO_DATA=1 streamlit run ui/streamlit_app.py
-python eval/run.py --llm
+python3.11 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt -e .
+.venv/bin/python -m faculty_assistant.demo
+.venv/bin/python -m streamlit run ui/streamlit_app.py
 ```
 
-اگر ارائه‌دهندهٔ API کلید می‌خواهد، متغیر `FACULTY_LLM_API_KEY` را در محیط اجرا تنظیم کنید. نمونهٔ متغیرها در `.env.example` آمده و برنامه آن فایل را خودکار بارگذاری نمی‌کند. وزن مدل و پایگاه محلی خارج از فایل‌های تحویل می‌مانند.
+Windows PowerShell:
 
-- [Qwen2.5-0.5B-Instruct-GGUF](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) با مجوز Apache-2.0. اجرای آزمایشی با کوانتش Q4_K_M و [llama.cpp b7747](https://github.com/ggml-org/llama.cpp/releases/tag/b7747) انجام شد.
-- [pypdf](https://pypi.org/project/pypdf/) برای PDF. فایل‌های `data/demo/` و سؤال‌های `eval/questions.json` برای همین پروژه نوشته شده‌اند. اسناد ساختگی و سؤال‌های آزمون برای بازتولید این پروژه قابل بازاستفاده‌اند. برای دادهٔ واقعی، منشأ، مجوز، تاریخ و شیوهٔ دسترسی را ثبت کنید.
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt -e .
+.venv\Scripts\python.exe -m faculty_assistant.demo
+.venv\Scripts\python.exe -m streamlit run ui/streamlit_app.py
+```
 
-## طراحی و بازتولید
+Use a new SQLite path for a blank knowledge base. The defaults are in [configs/default.yaml](configs/default.yaml). To override them, copy the file and set `FACULTY_CONFIG` to the copy's path in your shell. For local options, copy [.env.example](.env.example) to `.env`. Use `FACULTY_DB` for the database path and `FACULTY_DEMO_DATA=1` for the fictional-data banner when using the demo. Keep private credentials in the ignored `.env` file. No model download is needed for extractive mode or tests.
 
-- SQLite سند و قطعه‌های آن را در یک تراکنش تغییر می‌دهد. بازیابی روی قطعه‌های فعال انجام می‌شود و پس از حذف یا جایگزینی، قطعهٔ قدیمی در نتیجه دیده نمی‌شود.
-- BM25 و شباهت کسینوسی سه‌حرفی دو رویکرد بازیابی روی CPU هستند. شکل عربی و فارسی حروف، ارقام و نیم‌فاصله پیش از بازیابی همسان می‌شوند.
-- در مسیر مدل، LLM فقط شناسهٔ گزیده‌های پیشنهادی را انتخاب می‌کند. برنامه متن و متادیتا را از جزئیات همان قطعهٔ بازیابی‌شده می‌خواند و شناسهٔ نامعتبر را رد می‌کند. انتساب گزیده به منبع قابل بررسی است و ارتباط آن با سؤال جداگانه ارزیابی می‌شود.
+## Model and sources
 
-```sh
+Extractive mode and the lexical baselines run on CPU. For optional model-backed evidence selection, configure a Chat Completions endpoint with JSON mode and set `LLM_BASE_URL` and `LLM_MODEL` in `.env`. Add `LLM_API_KEY` only if the endpoint requires it. Older `FACULTY_LLM_*` environment variable names are also accepted. A remote endpoint receives the question and retrieved excerpts. The prototype was evaluated with the quantized [Qwen Instruct model](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) under Apache-2.0 and [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b7747). A local endpoint requires no API payment.
+
+The documents in `data/demo/` and questions in `eval/questions.json` were written for this project and may be reused to reproduce the demo. Consult the [source plan](docs/SOURCE_INTEGRATION_FA.md) for the university documents, supplementary sources and their licenses. Text PDFs are supported. Scanned PDFs require OCR. The local demo's administration tab has no authentication.
+
+## Verify
+
+Run in the project virtual environment:
+
+```text
 python -m pytest -q
 python eval/run.py
 python eval/run.py --llm
 ```
 
-آزمون‌ها شامل شمارهٔ واقعی صفحهٔ PDF، تغییر نسخه، رد به‌روزرسانی ناسالم، رد استناد ساختگی، سؤال چندسندی و مسیر رابط Streamlit هستند. ارزیابی روی ده سؤال جدا از متن اسناد اجرا می‌شود و Recall@3 در سطح منبع، وجود گزارهٔ مورد انتظار، تطابق مجموعهٔ منابع، سؤال چندسندی، خودداری و زمان را ثبت می‌کند. حضور گزاره در خروجی یک معیار لازم است و کامل‌بودن پاسخ را به‌تنهایی تضمین نمی‌کند. نتیجه و تحلیل نمونه را در [گزارش اولیه](eval/REPORT.md) ببینید.
+The last command requires a configured model endpoint. The old fictional evaluation is a regression fixture. See the [initial evaluation report](eval/REPORT.md) and [saved milestone run](reports/runs/m1-verification.txt). Results on the university corpus and a frozen independent test set will be reported when available.
+
+An alternate package index can be selected with `PIP_INDEX_URL`. Future embedding work can use a locally populated `HF_HOME` cache. The current implementation does not need a model hub connection at runtime.
+
+## معرفی فارسی
+
+دستیار دانش دانشکده روی اسناد قابل‌ویرایش پرسش فارسی می‌پذیرد و پاسخ را به گزیدهٔ منبع و نسخهٔ سند ارجاع می‌دهد. برای آزمایش بدون سرویس خارجی، نمونهٔ ساختگی را طبق بخش اجرا وارد کنید و بپرسید «پیش‌نیاز درس بینایی ماشین چیست و کلاس آن در کدام اتاق برگزار می‌شود؟». وضعیت مراحل و پوشش دانشگاه تهران در [سند پیشرفت](docs/PROGRESS.md) ثبت می‌شود.

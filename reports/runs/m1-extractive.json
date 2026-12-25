@@ -1,0 +1,358 @@
+{
+  "bm25": {
+    "recall_at_3": 1.0,
+    "facts_present": 1.0,
+    "source_set_match": 1.0,
+    "multi_document_pass": 1.0,
+    "abstention": 0.6666666666666666,
+    "invalid_outputs": 0,
+    "mean_ms": 4.9,
+    "cases": [
+      {
+        "id": "q01",
+        "expected": [
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "پیش‌نیاز درس یادگیری عمیق، درس یادگیری ماشین است. [1]",
+        "ms": 7.3
+      },
+      {
+        "id": "q02",
+        "expected": [
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "مدرس درس پردازش زبان طبیعی، دکتر سارا پارسا است. [1]",
+        "ms": 3.9
+      },
+      {
+        "id": "q03",
+        "expected": [
+          "برنامهٔ کلاس‌ها"
+        ],
+        "cited": [
+          "برنامهٔ کلاس‌ها"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "کلاس درس بینایی ماشین دوشنبه ساعت ۸ در اتاق ۱۰۵ برگزار می‌شود. [1]",
+        "ms": 3.7
+      },
+      {
+        "id": "q04",
+        "expected": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "cited": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "مهلت حذف اضطراری تا پایان هفته دوازدهم است. [1]",
+        "ms": 4.8
+      },
+      {
+        "id": "q05",
+        "expected": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "cited": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "حداکثر واحد مجاز در نیمسال عادی کارشناسی ارشد، ۱۲ واحد است. [1]",
+        "ms": 3.5
+      },
+      {
+        "id": "q06",
+        "expected": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "کلاس درس بینایی ماشین دوشنبه ساعت ۸ در اتاق ۱۰۵ برگزار می‌شود. [1]\nپیش‌نیاز درس بینایی ماشین، درس پردازش تصویر است. [2]",
+        "ms": 9.5
+      },
+      {
+        "id": "q07",
+        "expected": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "مدرس درس یادگیری عمیق، دکتر نیلوفر فرهمند است. [1]\nکلاس درس یادگیری عمیق سه‌شنبه ساعت ۱۰ در اتاق ۲۰۳ برگزار می‌شود. [2]",
+        "ms": 3.2
+      },
+      {
+        "id": "q08",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "invalid_output": false,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "ms": 3.9
+      },
+      {
+        "id": "q09",
+        "expected": [],
+        "cited": [
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": false,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "پیش‌نیاز درس یادگیری عمیق، درس یادگیری ماشین است. [1]",
+        "ms": 4.5
+      },
+      {
+        "id": "q10",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "invalid_output": false,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "ms": 4.7
+      }
+    ]
+  },
+  "char3": {
+    "recall_at_3": 1.0,
+    "facts_present": 1.0,
+    "source_set_match": 1.0,
+    "multi_document_pass": 1.0,
+    "abstention": 0.6666666666666666,
+    "invalid_outputs": 0,
+    "mean_ms": 4.5,
+    "cases": [
+      {
+        "id": "q01",
+        "expected": [
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "پیش‌نیاز درس یادگیری عمیق، درس یادگیری ماشین است. [1]",
+        "ms": 4.7
+      },
+      {
+        "id": "q02",
+        "expected": [
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "مدرس درس پردازش زبان طبیعی، دکتر سارا پارسا است. [1]",
+        "ms": 4.7
+      },
+      {
+        "id": "q03",
+        "expected": [
+          "برنامهٔ کلاس‌ها"
+        ],
+        "cited": [
+          "برنامهٔ کلاس‌ها"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "کلاس درس بینایی ماشین دوشنبه ساعت ۸ در اتاق ۱۰۵ برگزار می‌شود. [1]",
+        "ms": 3.8
+      },
+      {
+        "id": "q04",
+        "expected": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "cited": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "مهلت حذف اضطراری تا پایان هفته دوازدهم است. [1]",
+        "ms": 4.1
+      },
+      {
+        "id": "q05",
+        "expected": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "cited": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "حداکثر واحد مجاز در نیمسال عادی کارشناسی ارشد، ۱۲ واحد است. [1]",
+        "ms": 3.1
+      },
+      {
+        "id": "q06",
+        "expected": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "کلاس درس بینایی ماشین دوشنبه ساعت ۸ در اتاق ۱۰۵ برگزار می‌شود. [1]\nپیش‌نیاز درس بینایی ماشین، درس پردازش تصویر است. [2]",
+        "ms": 4.1
+      },
+      {
+        "id": "q07",
+        "expected": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "کلاس درس یادگیری عمیق سه‌شنبه ساعت ۱۰ در اتاق ۲۰۳ برگزار می‌شود. [1]\nمدرس درس یادگیری عمیق، دکتر نیلوفر فرهمند است. [2]",
+        "ms": 5.3
+      },
+      {
+        "id": "q08",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "invalid_output": false,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "ms": 3.4
+      },
+      {
+        "id": "q09",
+        "expected": [],
+        "cited": [
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": false,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "پیش‌نیاز درس یادگیری عمیق، درس یادگیری ماشین است. [1]",
+        "ms": 3.8
+      },
+      {
+        "id": "q10",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "invalid_output": false,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "ms": 8.1
+      }
+    ]
+  },
+  "lifecycle_extractive": {
+    "initial_version": true,
+    "replacement_has_new_text": true,
+    "replacement_has_new_version": true,
+    "deletion_removes_source": true
+  }
+}

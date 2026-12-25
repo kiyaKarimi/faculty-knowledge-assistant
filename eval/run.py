@@ -75,8 +75,8 @@ def main():
     args = parser.parse_args()
     generate = llm_from_env() if args.llm else None
     if args.llm and not generate:
-        parser.error("--llm requires FACULTY_LLM_URL and FACULTY_LLM_MODEL")
-    questions = json.loads(Path(__file__).with_name("questions.json").read_text())
+        parser.error("--llm requires LLM_BASE_URL and LLM_MODEL")
+    questions = json.loads(Path(__file__).with_name("questions.json").read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory() as directory:
         kb = KnowledgeBase(Path(directory) / "eval.sqlite3")
         seed(kb)

@@ -4,6 +4,8 @@ import math
 import re
 import unicodedata
 
+from .config import Settings, load_settings
+from .interfaces import Retriever
 from .storage import Chunk
 
 VARIANTS = str.maketrans("يك٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "یک01234567890123456789")
@@ -26,7 +28,10 @@ def cosine(a: Counter, b: Counter) -> float:
     return 0.0 if not denominator else sum(x * b[w] for w, x in a.items()) / denominator
 
 
-def rank(question: str, chunks: list[Chunk], method: str, limit: int = 6) -> list[tuple[Chunk, float]]:
+def rank(question: str, chunks: list[Chunk], method: str, limit: int | None = None,
+         *, settings: Settings | None = None) -> list[tuple[Chunk, float]]:
+    settings = settings or load_settings()
+    limit = settings.retrieval_limit if limit is None else limit
     if method not in {"bm25", "char3"}:
         raise ValueError("روش بازیابی نامعتبر است.")
     query = set(tokens(question))
@@ -39,11 +44,18 @@ def rank(question: str, chunks: list[Chunk], method: str, limit: int = 6) -> lis
     ranked = []
     for chunk, doc in zip(chunks, docs):
         if method == "bm25":
-            scale = 1.5 * (0.25 + 0.75 * doc.total() / avg_len)
+            scale = settings.bm25_k1 * (1 - settings.bm25_b + settings.bm25_b * doc.total() / avg_len)
             score = sum(math.log1p((len(docs) - df[w] + 0.5) / (df[w] + 0.5))
-                        * doc[w] * 2.5 / (doc[w] + scale) for w in query & doc.keys())
+                        * doc[w] * (settings.bm25_k1 + 1) / (doc[w] + scale) for w in query & doc.keys())
         else:
             score = cosine(query_grams, grams(list(doc.elements())))
         if score > 0:
             ranked.append((chunk, score))
     return sorted(ranked, key=lambda hit: (-hit[1], hit[0].id))[:limit]
+
+
+def lexical_retriever(method: str, settings: Settings) -> Retriever:
+    def retrieve(question: str, chunks: list[Chunk], limit: int) -> list[tuple[Chunk, float]]:
+        return rank(question, chunks, method, limit, settings=settings)
+
+    return retrieve
