@@ -1,6 +1,6 @@
 """Atomically update documents and their searchable chunks in SQLite."""
 from contextlib import contextmanager
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, replace
 import json
 from pathlib import Path
 import sqlite3
@@ -20,6 +20,8 @@ class SourceMetadata:
     source_kind: str = ""
     source_status: str = ""
     permission_note: str = ""
+    source_page: int | None = None
+    source_version_date: str = ""
 
 
 @dataclass(frozen=True)
@@ -110,12 +112,13 @@ class KnowledgeBase:
         return self.snapshot()[1]
 
     def put(self, source: str, filename: str, data: bytes,
-            *, replace_version: int | None = None, metadata: SourceMetadata | None = None) -> Document:
+            *, replace_version: int | None = None, metadata: SourceMetadata | None = None,
+            warnings: list[str] | None = None) -> Document:
         source = source.strip()
         filename = Path(filename.replace("\\", "/")).name
         if not source or len(source) > self.settings.max_source_chars:
             raise ValueError(f"طول نام منبع باید بین ۱ تا {self.settings.max_source_chars} نویسه باشد.")
-        parsed = parse(filename, data, self.settings)
+        parsed = parse(filename, data, self.settings, warnings=warnings)
         with self.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
             row = conn.execute("SELECT version, active, metadata FROM documents WHERE source=?",
@@ -126,6 +129,11 @@ class KnowledgeBase:
             version = row[0] + 1 if row else 1
             if metadata is None:
                 metadata = SourceMetadata(**json.loads(row[2])) if active_version else SourceMetadata()
+                if metadata.source_url or metadata.source_page is not None or metadata.source_version_date:
+                    metadata = replace(
+                        metadata, source_url="", source_page=None, source_version_date="",
+                        source_status="unverified_replacement", permission_note="",
+                    )
             conn.execute("""
                 INSERT INTO documents(source, filename, version, active, metadata) VALUES (?, ?, ?, 1, ?)
                 ON CONFLICT(source) DO UPDATE SET filename=excluded.filename, version=excluded.version,
@@ -133,7 +141,8 @@ class KnowledgeBase:
             """, (source, filename, version, json.dumps(asdict(metadata), ensure_ascii=False)))
             conn.execute("DELETE FROM chunks WHERE source=?", (source,))
             conn.executemany("INSERT INTO chunks(source, page, text) VALUES (?, ?, ?)",
-                             [(source, page, text) for page, text in parsed])
+                             [(source, page if page is not None else metadata.source_page, text)
+                              for page, text in parsed])
             conn.execute("UPDATE index_state SET revision=revision+1 WHERE id=1")
         return Document(source, filename, version, metadata)
 

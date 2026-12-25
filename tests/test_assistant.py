@@ -31,10 +31,12 @@ def test_pdf_page_and_version(kb):
     })
     stream = DecodedStreamObject()
     stream.set_data(b"BT /F1 14 Tf 10 100 Td (Faculty rules) Tj ET")
-    page[NameObject("/Contents")] = stream
+    page[NameObject("/Contents")] = pdf._add_object(stream)
     blob = io.BytesIO()
     pdf.write(blob)
-    kb.put("Rules", "rules.pdf", blob.getvalue())
+    warnings = []
+    kb.put("Rules", "rules.pdf", blob.getvalue(), warnings=warnings)
+    assert len(warnings) == 1 and "صفحهٔ 1" in warnings[0]
     chunk, = kb.chunks()
     assert (chunk.page, chunk.version, chunk.text) == (2, 1, "Faculty rules")
 

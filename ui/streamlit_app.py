@@ -1,7 +1,9 @@
+import json
+
 import streamlit as st
 
 from faculty_assistant.answering import answer, llm_from_env
-from faculty_assistant.config import local_environment
+from faculty_assistant.config import ROOT, local_environment
 from faculty_assistant.storage import KnowledgeBase
 
 st.set_page_config(page_title="دستیار دانش دانشکده", page_icon="📚")
@@ -20,7 +22,7 @@ kb = KnowledgeBase()
 st.title("دستیار دانش دانشکده")
 if local_environment().get("FACULTY_DEMO_DATA") == "1":
     st.info("این نمونه با اسناد ساختگی اجرا می‌شود.")
-qa, admin = st.tabs(["پرسش از اسناد", "مدیریت اسناد"])
+qa, admin, evaluation = st.tabs(["پرسش از اسناد", "مدیریت اسناد", "ارزیابی"])
 
 with qa:
     try:
@@ -46,6 +48,14 @@ with qa:
                     page = f" · صفحهٔ {chunk.page}" if chunk.page is not None else ""
                     with st.expander(f"[{i}] {chunk.source} · نسخهٔ {chunk.version}{page}"):
                         st.text(chunk.filename)
+                        if chunk.metadata.source_url:
+                            st.link_button("مشاهدهٔ مأخذ", chunk.metadata.source_url)
+                        if chunk.metadata.source_version_date:
+                            st.caption(f"تاریخ نسخهٔ منبع · {chunk.metadata.source_version_date}")
+                        if chunk.metadata.source_status == "mirror_snapshot":
+                            st.caption("نسخهٔ آینه‌شده · آخرین تغییرات دانشگاه تأیید نشده است.")
+                        elif chunk.metadata.source_status == "unverified_replacement":
+                            st.caption("سند جایگزین · مأخذ و شمارهٔ صفحهٔ نسخهٔ پیشین اعتبار ندارند.")
                         st.text(chunk.text)
             else:
                 st.info(result.message)
@@ -56,6 +66,8 @@ with admin:
     notice = st.session_state.pop("notice", None)
     if notice:
         st.success(notice)
+    for issue in st.session_state.pop("pdf_warnings", []):
+        st.warning(issue)
     docs = {doc.source: doc for doc in kb.documents()}
     st.subheader("اسناد فعال")
     if docs:
@@ -77,6 +89,7 @@ with admin:
                 upload = st.file_uploader("فایل سند", type=["pdf", "txt", "md", "markdown"], max_upload_size=kb.settings.max_file_mib)
             save = st.form_submit_button(action)
         if save:
+            warnings = []
             try:
                 if action == "حذف":
                     if not confirmed:
@@ -87,8 +100,37 @@ with admin:
                     if upload is None:
                         raise ValueError("یک فایل انتخاب کنید.")
                     version = docs[source].version if action == "جایگزینی" else None
-                    saved = kb.put(source, upload.name, upload.getvalue(), replace_version=version)
+                    saved = kb.put(source, upload.name, upload.getvalue(), replace_version=version, warnings=warnings)
+                    st.session_state.pdf_warnings = warnings
                     st.session_state.notice = f"سند ذخیره شد. نسخهٔ {saved.version}"
                 st.rerun()
             except ValueError as exc:
                 st.error(str(exc))
+                for issue in warnings:
+                    st.warning(issue)
+
+with evaluation:
+    st.subheader("نتایج آزمون توسعه")
+    st.caption("این نتایج از اجرای ثبت‌شده‌اند. مجموعهٔ آزمون نهایی و داوری انسانی هنوز آماده نشده‌اند.")
+    saved_run = ROOT / "reports/runs/m2-pilot.json"
+    try:
+        results = json.loads(saved_run.read_text(encoding="utf-8"))
+        methods = results["runs"]["configured"]["methods"]
+    except (OSError, ValueError, KeyError, TypeError):
+        st.info("خروجی ثبت‌شدهٔ ارزیابی در دسترس نیست.")
+    else:
+        st.table([
+            {
+                "روش": method,
+                "موفقیت عملی": f'{data["summary"]["practical_passes"]} / {data["summary"]["questions"]}',
+                "یادآوری شواهد در ۵ نتیجه": data["summary"]["recall_at_5"],
+                "F1 خودداری": data["summary"]["abstention_f1"],
+                "تأخیر صدک ۹۵ (میلی‌ثانیه)": data["summary"]["p95_ms"],
+            }
+            for method, data in methods.items()
+        ])
+        method = st.selectbox("روش گزارش", list(methods), key="evaluation_method")
+        for case in methods[method]["cases"]:
+            if not case["practical_pass"]:
+                with st.expander(f'{case["id"]} · {case["question"]}'):
+                    st.text(case["answer"])

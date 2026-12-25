@@ -1,6 +1,6 @@
 # Persian Faculty Knowledge Assistant
 
-Course project for a Persian, citation-grounded assistant for an editable faculty knowledge base. The target domain is the University of Tehran, with openly licensed technical reading as supplementary material. The application currently ships with clearly labeled fictional smoke-test documents.
+Course project for a Persian, citation-grounded assistant for an editable faculty knowledge base. The target domain is the University of Tehran, with openly licensed technical reading as supplementary material. The application includes a small University of Tehran development pilot in addition to the fictional smoke fixture.
 
 ## Architecture
 
@@ -11,7 +11,7 @@ PDF / TXT / Markdown
                                                 -> optional LLM evidence selector
 ```
 
-The SQLite revision changes in the transaction that changes the document. An answer assembled from an obsolete snapshot is discarded. Existing SQLite databases gain the source metadata column on first open. Source records can carry institution, faculty, degree, entry years, term, URL, source type, verification status and permission notes. Source filtering and public-corpus ingestion are scheduled for later milestones.
+The SQLite revision changes in the transaction that changes the document. An answer assembled from an obsolete snapshot is discarded. Existing SQLite databases gain the source metadata column on first open. Source records can carry institution, faculty, degree, entry years, term, URL, source type, verification status and permission notes. The trial loader records page-level provenance for manually checked rows. Institution-aware query filtering is still under development.
 
 ## Run locally
 
@@ -41,7 +41,20 @@ Use a new SQLite path for a blank knowledge base. The defaults are in [configs/d
 
 Extractive mode and the lexical baselines run on CPU. For optional model-backed evidence selection, configure a Chat Completions endpoint with JSON mode and set `LLM_BASE_URL` and `LLM_MODEL` in `.env`. Add `LLM_API_KEY` only if the endpoint requires it. Older `FACULTY_LLM_*` environment variable names are also accepted. A remote endpoint receives the question and retrieved excerpts. The prototype was evaluated with the quantized [Qwen Instruct model](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) under Apache-2.0 and [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b7747). A local endpoint requires no API payment.
 
-The documents in `data/demo/` and questions in `eval/questions.json` were written for this project and may be reused to reproduce the demo. Consult the [source plan](docs/SOURCE_INTEGRATION_FA.md) for the university documents, supplementary sources and their licenses. Text PDFs are supported. Scanned PDFs require OCR. The local demo's administration tab has no authentication.
+The documents in `data/demo/` and questions in `eval/questions.json` were written for this project and may be reused to reproduce the demo. Consult the [source plan](docs/SOURCE_INTEGRATION_FA.md) for the university documents, supplementary sources and their licenses. PDF parsing uses PyMuPDF (AGPL or a commercial license from Artifex). Review the [upstream licensing terms](https://pymupdf.readthedocs.io/en/latest/about.html) before distributing a packaged application. Page warnings flag unreadable or table-formatted extraction. Scanned PDFs require OCR. The local demo's administration tab has no authentication.
+
+## University of Tehran pilot
+
+From the repository root, set `FACULTY_DB` to a separate SQLite path in the shell or in `.env`. Then run:
+
+```text
+python -m faculty_assistant.pilot
+python -m streamlit run ui/streamlit_app.py
+python -X utf8 eval/pilot.py --compare-chunking
+python -X utf8 eval/pilot.py --id p18
+```
+
+The question page exposes source URLs and the original PDF page on citations. The Evaluation tab reads saved pilot results. For presentation, try «زمان کلاس یادگیری ماشین در جدول چیست و F1 از دقت و بازیابی چطور ساخته می‌شود؟». The corpus and annotations do not assert official current prerequisites or regulations. [Source manifest](data/manifest.csv) · [PDF audit](docs/EXTRACTION_AUDIT.md) · [Error analysis](docs/ERROR_ANALYSIS.md)
 
 ## Verify
 

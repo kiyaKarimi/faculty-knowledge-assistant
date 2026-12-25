@@ -1,0 +1,20 @@
+$ python --version
+Python 3.11.18
+$ python -m pytest -q
+...................                                                      [100%]
+19 passed in 2.80s
+$ python -m faculty_assistant.pilot --db .runtime/tehran-pilot.sqlite3
+d2l-bert: d2l-bert-fa.md
+d2l-cnn: d2l-cnn-fa.md
+sklearn-f1: sklearn-f1-fa.md
+ut-4051-p5: tehran-4051-page5.md
+$ python -X utf8 eval/pilot.py --compare-chunking
+configured bm25 passed 10 / 20 stale and deleted evidence: [False, False]
+configured char3 passed 10 / 20 stale and deleted evidence: [False, False]
+longer bm25 passed 10 / 20 stale and deleted evidence: [False, False]
+longer char3 passed 10 / 20 stale and deleted evidence: [False, False]
+$ python scripts/audit_pdf.py --out /workspace/scratch/faculty-audit /workspace/scratch/utpdf0.pdf /workspace/scratch/utprevious8.pdf /workspace/scratch/utprevious9.pdf
+Reproduced the saved PDF audit.
+$ LLM_BASE_URL=http://127.0.0.1:11435/v1 LLM_MODEL=faculty-qwen python -X utf8 eval/pilot.py --llm --id p01 --id p12 --id p18
+bm25 recorded model outputs: 3 invalid: 3
+char3 recorded model outputs: 3 invalid: 3

@@ -1,0 +1,3 @@
+data/pilot/* text eol=lf
+data/eval/*.jsonl text eol=lf
+data/manifest.csv text eol=lf

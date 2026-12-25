@@ -1,0 +1,82 @@
+[
+  {
+    "file": "utpdf0.pdf",
+    "page": 5,
+    "chars": 2387,
+    "flags": [
+      "schedule_grid"
+    ]
+  },
+  {
+    "file": "utpdf0.pdf",
+    "page": 7,
+    "chars": 1758,
+    "flags": [
+      "schedule_grid"
+    ]
+  },
+  {
+    "file": "utpdf0.pdf",
+    "page": 8,
+    "chars": 1520,
+    "flags": [
+      "schedule_grid"
+    ]
+  },
+  {
+    "file": "utprevious8.pdf",
+    "page": 1,
+    "chars": 2173,
+    "flags": [
+      "schedule_grid"
+    ]
+  },
+  {
+    "file": "utprevious8.pdf",
+    "page": 4,
+    "chars": 2015,
+    "flags": [
+      "schedule_grid"
+    ]
+  },
+  {
+    "file": "utprevious8.pdf",
+    "page": 7,
+    "chars": 1829,
+    "flags": [
+      "schedule_grid"
+    ]
+  },
+  {
+    "file": "utprevious9.pdf",
+    "page": 1,
+    "chars": 1905,
+    "flags": [
+      "schedule_grid"
+    ]
+  },
+  {
+    "file": "utprevious9.pdf",
+    "page": 6,
+    "chars": 2624,
+    "flags": [
+      "schedule_grid"
+    ]
+  },
+  {
+    "file": "utprevious9.pdf",
+    "page": 8,
+    "chars": 1665,
+    "flags": [
+      "schedule_grid"
+    ]
+  },
+  {
+    "file": "utprevious9.pdf",
+    "page": 9,
+    "chars": 1232,
+    "flags": [
+      "schedule_grid"
+    ]
+  }
+]
