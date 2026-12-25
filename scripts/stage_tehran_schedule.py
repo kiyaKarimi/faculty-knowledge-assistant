@@ -7,6 +7,7 @@ import re
 import unicodedata
 
 import pymupdf
+from bidi.algorithm import get_display
 
 from faculty_assistant.retrieval import VARIANTS
 
@@ -24,10 +25,9 @@ def normalize(value):
 def row_sentence(cells):
     note, exam, track, room = cells[:4]
     instructor, units, section, code, title = cells[-5:]
-    # Preserve parenthetical text alongside the course label.
-    title, separator, extra = title.partition("(")
-    title = title.strip()
     flags = []
+    if not title:
+        flags.append("missing title")
     meetings = []
     for day, end, start in zip(DAYS, cells[4:14:2], cells[5:14:2]):
         if not (start or end):
@@ -39,48 +39,89 @@ def row_sentence(cells):
             flags.append(f"{day}: end not after start {start!r}, {end!r}")
             continue
         meetings.append(f"{day} از {start.zfill(5)} تا {end.zfill(5)}")
-    fields = [f"درس {title} با کد درس {code} و گروه {section or 'در سند مشخص نشده'}"]
+    fields = [f"درس {title or 'عنوان نامشخص'} با کد درس {code} و گروه {section or 'در سند مشخص نشده'}"]
     for label, value in (("گرایش", track), ("واحد", units), ("مدرس", instructor), ("کلاس", room),
                          ("زمان", "، ".join(meetings)), ("امتحان طبق جدول", exam),
-                         ("یادداشت پیش‌نیاز یا هم‌نیاز طبق جدول", note)):
+                         ("یادداشت ستون پیش‌نیاز و هم‌نیاز", note)):
         if value:
             fields.append(f"{label} {value}")
-    if separator:
-        fields.append(f"ادامه عنوان یا یادداشت منبع ({extra}")
     return "؛ ".join(fields) + ".", flags
 
 
-def clock_from_positions(characters, rect):
-    ordered = []
-    x0, y0, x1, y1 = rect
-    for char in characters:
-        x, y = char["origin"]
-        if x0 <= x < x1 and y0 <= y < y1:
-            ordered.append((x, y, char["c"]))
-    if not ordered or max(y for _, y, _ in ordered) - min(y for _, y, _ in ordered) > 2:
-        return None
-    candidate = normalize("".join(c for _, _, c in sorted(ordered))).replace(" ", "")
-    return candidate if CLOCK.fullmatch(candidate) else None
+def glyph_center(glyph):
+    x0, y0, x1, y1 = glyph["bbox"]
+    return (x0 + x1) / 2, (y0 + y1) / 2
+
+
+def cell_text(glyphs):
+    lines = []
+    for glyph in sorted(glyphs, key=lambda g: g["origin"][1]):
+        baseline = glyph["origin"][1]
+        if not lines or baseline - lines[-1][0] > 1.5:
+            lines.append((baseline, []))
+        lines[-1][1].append(glyph)
+    result = []
+    for _, line in lines:
+        # Keep spaces between their neighbours even when the PDF assigns a space
+        # and a Persian letter the same horizontal origin.
+        positioned = []
+        for i, glyph in enumerate(line):
+            x = glyph_center(glyph)[0]
+            if glyph["c"].isspace() and 0 < i < len(line) - 1:
+                left, right = line[i - 1], line[i + 1]
+                adjacent = {unicodedata.bidirectional(c["c"]) for c in (left, right)}
+                if adjacent <= {"AL", "R"} or adjacent <= {"EN", "AN", "L"}:
+                    x = (glyph_center(left)[0] + glyph_center(right)[0]) / 2
+            positioned.append((x, i, glyph))
+        visual = []
+        previous = None
+        for _, _, glyph in sorted(positioned):
+            if previous and glyph["bbox"][0] - previous["bbox"][2] > 1.5:
+                visual.append(" ")
+            visual.append(glyph["c"])
+            previous = glyph
+        text = "".join(visual).strip()
+        if any(unicodedata.bidirectional(c) in {"R", "AL"} for c in text):
+            text = get_display(text, base_dir="R")
+        result.append(normalize(text))
+    return " ".join(result).strip()
+
+
+def exam_text(value):
+    match = re.fullmatch(r"(صبح|عصر)\s*(\d{2}/\d{2}/\d{2})", value)
+    if match:
+        return f"{match[2]} {match[1]}"
+    return value
 
 
 def rows_for_page(page):
     table, = page.find_tables().tables
     if table.col_count != 19:
         raise ValueError(f"Unexpected timetable layout on page {page.number + 1}")
-    textpage = page.get_textpage()
-    characters = [c for block in textpage.extractRAWDICT()["blocks"]
-                  for line in block.get("lines", []) for span in line["spans"] for c in span["chars"]]
-    for number, row in enumerate(table.rows[3:], start=4):
-        cells = [normalize(page.get_textbox(rect, textpage=textpage)) if rect else "" for rect in row.cells]
-        corrected = []
-        for column in range(4, 14):
-            if cells[column] and not CLOCK.fullmatch(cells[column]):
-                recovered = clock_from_positions(characters, row.cells[column])
-                if recovered:
-                    corrected.append(f"column {column + 1}: {cells[column]!r} -> {recovered!r}")
-                    cells[column] = recovered
-        if any(cells):
-            yield number, cells, corrected
+    glyphs = [g for block in page.get_text("rawdict")["blocks"]
+              for line in block.get("lines", []) for span in line["spans"] for g in span["chars"]]
+    cells = [(number, column, rect) for number, row in enumerate(table.rows[3:], start=4)
+             for column, rect in enumerate(row.cells) if rect]
+    assigned = {(number, column): [] for number, column, _ in cells}
+    spills = {}
+    for glyph in glyphs:
+        x, y = glyph_center(glyph)
+        for number, column, rect in cells:
+            x0, y0, x1, y1 = rect
+            if x0 <= x < x1 and y0 <= y < y1:
+                assigned[number, column].append(glyph)
+                gx0, gy0, gx1, gy1 = glyph["bbox"]
+                if not glyph["c"].isspace() and (gx0 < x0 or gy0 < y0 or gx1 > x1 or gy1 > y1):
+                    by_col = spills.setdefault(number, {})
+                    by_col[column] = by_col.get(column, 0) + 1
+                break
+    for number in range(4, table.row_count + 1):
+        values = [cell_text(assigned.get((number, column), [])) for column in range(19)]
+        values[1] = exam_text(values[1])
+        if any(values):
+            overhang = [f"column {column + 1}: {count} glyph bounding boxes cross the cell boundary"
+                        for column, count in sorted(spills.get(number, {}).items())]
+            yield number, values, overhang
 
 
 def main():
@@ -104,15 +145,15 @@ def main():
         for index, page in enumerate(document, start=1):
             lines = []
             exceptions = []
-            corrections = []
-            for number, cells, corrected in rows_for_page(page):
+            overhang = []
+            for number, cells, crossed in rows_for_page(page):
                 code, section = cells[17], cells[16]
-                if not re.fullmatch(r"[0-9]{7,9}", code) or not cells[18]:
-                    exceptions.append(f"row {number}: missing or malformed identifier/title")
+                if not re.fullmatch(r"[0-9]{7,9}", code):
+                    exceptions.append(f"row {number}: missing or malformed identifier")
                     continue
                 sentence, flags = row_sentence(cells)
                 lines.append(sentence)
-                corrections.extend(f"row {number}, {code}/{section}: {item}" for item in corrected)
+                overhang.extend(f"row {number}, {code}/{section}: {item}" for item in crossed)
                 identifiers.add((code, section))
                 exceptions.extend(f"row {number}, {code}/{section}: {flag}" for flag in flags)
             key = f"ut-4051-stage-p{index:02}"
@@ -129,7 +170,7 @@ def main():
                 is_synthetic="false", filename=name, term="۱۴۰۵–۱۴۰۶، نیمسال اول",
                 source_page=index, source_version_date="۱۴۰۵/۰۶/۰۴", source_status="staged_mirror",
             ))
-            details.append((index, len(lines), corrections, exceptions))
+            details.append((index, len(lines), overhang, exceptions))
     with (args.out / "manifest.csv").open("w", encoding="utf-8", newline="") as out:
         writer = csv.DictWriter(out, fieldnames, lineterminator="\n")
         writer.writeheader()
@@ -137,11 +178,11 @@ def main():
     print(f"Pages: {len(details)}")
     print(f"Staged rows, including repeated track rows: {retained}")
     print(f"Distinct code–section pairs: {len(identifiers)}")
-    for number, count, corrections, exceptions in details:
-        print(f"Page {number}: {count} staged rows, {len(corrections)} reading-order corrections, "
+    for number, count, overhang, exceptions in details:
+        print(f"Page {number}: {count} staged rows, {len(overhang)} cell-overhang warnings, "
               f"{len(exceptions)} unresolved fields or omitted rows")
-        for correction in corrections:
-            print(f"  {correction}")
+        for warning in overhang:
+            print(f"  {warning}")
         for exception in exceptions:
             print(f"  {exception}")
 

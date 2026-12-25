@@ -25,5 +25,5 @@ def test_staged_schedule_and_curriculum_are_loaded_with_original_pages(tmp_path)
     hits = rank(query, chunks, "bm25")
     assert any(ch.source == "ut-ca-curriculum-p11" and ch.page == 11 for ch, _ in hits)
     curriculum = [doc for doc in kb.documents() if doc.metadata.source_kind == "curriculum"]
-    assert {doc.metadata.source_page for doc in curriculum} == {3, 11}
+    assert {doc.metadata.source_page for doc in curriculum} == {3, 11, 12}
     assert all(doc.metadata.entry_years == "" and doc.metadata.term == "" for doc in curriculum)

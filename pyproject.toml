@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "faculty-knowledge-assistant"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["pypdf==6.12.2", "streamlit==1.57.0", "PyYAML==6.0.3", "python-dotenv==1.2.2", "PyMuPDF==1.26.7"]
+dependencies = ["pypdf==6.12.2", "streamlit==1.57.0", "PyYAML==6.0.3", "python-dotenv==1.2.2", "PyMuPDF==1.26.7", "python-bidi==0.6.7"]
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -1,0 +1,22 @@
+# Development facts excluded from the blind benchmark
+
+The source audit made these facts visible to the development team. Keep questions about these fields, their paraphrases, and repeated instances across track pages outside the blind set. Existing pilot and benchmark-design exclusions also apply. The notation is `page: course code/group`. When the same fact appears on multiple pages, exclude the whole fact family.
+
+| Field | Explicit exclusions |
+|---|---|
+| Instructor | p1 8111020/01, 8111025/01; p4 8101001/01, 8101272/02; p6 8101946/01, 8111092/01, 1111031/01; p7 8101950/01, 8101947/01; p8 8111058/01, 8111043/01; p10 8101511/01 |
+| Instructor share | p4 and p5 8101640/01 |
+| Capacity | p5 8111003/01; p6, p7 and p10 8101511/01; p6 and p10 8111098/01 |
+| Exam | p2 8101084/01; p6 8111092/01 |
+| Room | p2 8111012/01, 8111048/01, 8101863/01, 8101108/01 |
+| Tuesday time | p8 8111021/02 |
+| Course title, p1 | 8101852/01, 8111020/01, 8101646/01, 8111025/01, 8101647/01, 8111024/01, 1111031/01 |
+| Course title, p2–p3 | p2 8111021/03, 1111031/01; p3 8101073/01, 8101637/01, 1111031/01 |
+| Course title, p4 | 8101501/01, 8101062/01, 8101001/01, 8101640/01, 8101272/02, 1111031/01 |
+| Course title, p5 | 8101501/01, 8101344/01, 8101345/01, 8101640/01, 1111031/01 |
+| Course title, p6 | 8101682/01, 8111423/01, 8111098/01, 8111021/08, 1111031/01 |
+| Course title, p7–p8 | p7 8101500/01, 1111031/01; p8 8111058/01, 8111059/01, 1111031/01 |
+| Course title, p9–p10 | p9 8101324/01, 8101365/01, 1111031/01; p10 8101931/01, 1111031/01 |
+| Curriculum facts mentioned in this audit | Architecture MSc curriculum pp. 11–12, tables 1–3, including the prerequisite and co-requisite dash notation and the course selection rule. |
+
+Corpus visibility by itself does not invalidate a future test. These exclusions cover facts specifically inspected in the development audit or used for regression assertions. Reserve new fact families and keep gold labels with the independent custodian.
