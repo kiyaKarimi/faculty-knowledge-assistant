@@ -3,3 +3,5 @@ data/eval/*.jsonl text eol=lf
 data/manifest.csv text eol=lf
 data/tehran-expanded/pilot/* text eol=lf
 data/tehran-expanded/*.csv text eol=lf
+data/tehran-expanded/reserved/pilot/* text eol=lf
+data/tehran-expanded/reserved/*.csv text eol=lf
