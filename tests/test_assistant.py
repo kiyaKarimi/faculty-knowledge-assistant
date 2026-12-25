@@ -1,0 +1,99 @@
+import json
+
+import pytest
+from pypdf import PdfWriter
+from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
+
+from faculty_assistant.answering import answer
+from faculty_assistant.demo import seed
+from faculty_assistant.retrieval import rank, tokens
+from faculty_assistant.storage import KnowledgeBase
+
+
+@pytest.fixture
+def kb(tmp_path):
+    return KnowledgeBase(tmp_path / "test.sqlite3")
+
+
+def test_pdf_page_and_version(kb):
+    import io
+
+    pdf = PdfWriter()
+    pdf.add_blank_page(width=200, height=200)
+    page = pdf.add_blank_page(width=200, height=200)
+    font = DictionaryObject({
+        NameObject("/Type"): NameObject("/Font"),
+        NameObject("/Subtype"): NameObject("/Type1"),
+        NameObject("/BaseFont"): NameObject("/Helvetica"),
+    })
+    page[NameObject("/Resources")] = DictionaryObject({
+        NameObject("/Font"): DictionaryObject({NameObject("/F1"): font})
+    })
+    stream = DecodedStreamObject()
+    stream.set_data(b"BT /F1 14 Tf 10 100 Td (Faculty rules) Tj ET")
+    page[NameObject("/Contents")] = stream
+    blob = io.BytesIO()
+    pdf.write(blob)
+    kb.put("Rules", "rules.pdf", blob.getvalue())
+    chunk, = kb.chunks()
+    assert (chunk.page, chunk.version, chunk.text) == (2, 1, "Faculty rules")
+
+
+def test_replace_delete_restore_and_invalid_update(kb):
+    original = kb.put("تقویم", "old.txt", "مهلت اعتراض نمره تا ۲۵ خرداد است.".encode())
+    with pytest.raises(ValueError):
+        kb.put(original.source, "bad.txt", b" ", replace_version=1)
+    assert "۲۵ خرداد" in answer(kb, "مهلت اعتراض نمره").text
+
+    current = kb.put(original.source, "new.md", "مهلت اعتراض نمره تا ۳۰ تیر است.".encode(),
+                     replace_version=original.version)
+    with pytest.raises(ValueError):
+        kb.delete(original.source, original.version)
+    result = answer(kb, "مهلت اعتراض نمره")
+    assert "۳۰ تیر" in result.text and "۲۵ خرداد" not in result.text
+    assert result.citations[0].chunk.version == current.version == 2
+
+    kb.delete(current.source, current.version)
+    assert not kb.documents()
+    assert not answer(kb, "مهلت اعتراض نمره").citations
+    restored = kb.put(original.source, "restore.txt", "قوانین تازه دانشکده".encode())
+    assert restored.version == 3
+
+
+@pytest.mark.parametrize("method", ["char3", "bm25"])
+def test_retrieval_and_multidocument(kb, method):
+    seed(kb)
+    assert tokens("يادگيري عميق ١٢") == ["یادگیری", "عمیق", "12"]
+    result = answer(kb, "پیش‌نیاز درس بینایی ماشین چیست و کلاس آن در کدام اتاق برگزار می‌شود؟", method)
+    assert {"درس‌ها و استادان", "برنامهٔ کلاس‌ها"} == {c.chunk.source for c in result.citations}
+    assert "اتاق ۱۰۵" in result.text and "پردازش تصویر" in result.text
+    assert not rank("خوابگاه", kb.chunks(), "bm25")
+    assert not answer(kb, "شهریه خوابگاه چقدر است؟", method).citations
+
+
+@pytest.mark.parametrize("malformed", [None, "unknown-id", "fabricated-text"])
+def test_llm_citations_checked_against_retrieved_context(kb, malformed):
+    seed(kb)
+
+    def fake(prompt):
+        rows = json.loads(prompt)["sources"]
+        first = rows[0]
+        if malformed == "fabricated-text":
+            return json.dumps({"answer": "گفتهٔ ساختگی برای آزمون"})
+        return json.dumps({"ids": [10000 if malformed else first["id"]]})
+
+    result = answer(kb, "مهلت حذف اضطراری چه زمانی است؟", generate=fake)
+    assert bool(result.citations) == (malformed is None)
+
+
+def test_change_during_llm_call_discards_old_result(kb):
+    doc = kb.put("تقویم", "old.txt", "مهلت اعتراض نمره تا ۲۵ خرداد است.".encode())
+
+    def fake(prompt):
+        row, = json.loads(prompt)["sources"]
+        kb.delete(doc.source, doc.version)
+        return json.dumps({"ids": [row["id"]]})
+
+    result = answer(kb, "مهلت اعتراض نمره", generate=fake)
+    assert not result.citations
+    assert "تغییر کردند" in result.text

@@ -1,0 +1,337 @@
+{
+  "bm25": {
+    "recall_at_3": 1.0,
+    "facts_present": 0.5714285714285714,
+    "source_set_match": 0.2857142857142857,
+    "multi_document_pass": 0.0,
+    "abstention": 0.6666666666666666,
+    "mean_ms": 8098.2,
+    "cases": [
+      {
+        "id": "q01",
+        "expected": [
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "آیین‌نامهٔ آموزشی",
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "پیش‌نیاز درس یادگیری عمیق، درس یادگیری ماشین است. [1]\nپیش‌نیاز درس بینایی ماشین، درس پردازش تصویر است. [2]\nکلاس درس یادگیری عمیق سه‌شنبه ساعت ۱۰ در اتاق ۲۰۳ برگزار می‌شود. [3]\nدرخواست مرخصی تحصیلی باید پیش از شروع انتخاب واحد ثبت شود. [4]",
+        "ms": 12232.2,
+        "invalid_output": false
+      },
+      {
+        "id": "q02",
+        "expected": [
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "مدرس درس پردازش زبان طبیعی، دکتر سارا پارسا است. [1]\nکلاس درس پردازش زبان طبیعی چهارشنبه ساعت ۱۴ در اتاق ۳۰۱ برگزار می‌شود. [2]\nمدرس درس یادگیری عمیق، دکتر نیلوفر فرهمند است. [3]\nپیش‌نیاز درس بینایی ماشین، درس پردازش تصویر است. [4]",
+        "ms": 12851.4,
+        "invalid_output": false
+      },
+      {
+        "id": "q03",
+        "expected": [
+          "برنامهٔ کلاس‌ها"
+        ],
+        "cited": [],
+        "recall_at_3": 1.0,
+        "facts_present": false,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "مدل شناسهٔ معتبر برای استناد تولید نکرد.",
+        "ms": 10402.8,
+        "invalid_output": true
+      },
+      {
+        "id": "q04",
+        "expected": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "cited": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "error": null,
+        "answer": "مهلت حذف اضطراری تا پایان هفته دوازدهم است. [1]",
+        "ms": 3698.8,
+        "invalid_output": false
+      },
+      {
+        "id": "q05",
+        "expected": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "cited": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "error": null,
+        "answer": "حداکثر واحد مجاز در نیمسال عادی کارشناسی ارشد، ۱۲ واحد است. [1]",
+        "ms": 4591.9,
+        "invalid_output": false
+      },
+      {
+        "id": "q06",
+        "expected": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "cited": [],
+        "recall_at_3": 1.0,
+        "facts_present": false,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "مدل شناسهٔ معتبر برای استناد تولید نکرد.",
+        "ms": 15020.5,
+        "invalid_output": true
+      },
+      {
+        "id": "q07",
+        "expected": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "cited": [],
+        "recall_at_3": 1.0,
+        "facts_present": false,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "مدل شناسهٔ معتبر برای استناد تولید نکرد.",
+        "ms": 10091.8,
+        "invalid_output": true
+      },
+      {
+        "id": "q08",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "ms": 2.6,
+        "invalid_output": false
+      },
+      {
+        "id": "q09",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "مدل شناسهٔ معتبر برای استناد تولید نکرد.",
+        "ms": 12088.5,
+        "invalid_output": true
+      },
+      {
+        "id": "q10",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "ms": 1.1,
+        "invalid_output": false
+      }
+    ],
+    "invalid_outputs": 4
+  },
+  "char3": {
+    "recall_at_3": 1.0,
+    "facts_present": 0.14285714285714285,
+    "source_set_match": 0.0,
+    "multi_document_pass": 0.0,
+    "abstention": 0.6666666666666666,
+    "mean_ms": 7588.6,
+    "cases": [
+      {
+        "id": "q01",
+        "expected": [
+          "درس‌ها و استادان"
+        ],
+        "cited": [],
+        "recall_at_3": 1.0,
+        "facts_present": false,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "مدل شناسهٔ معتبر برای استناد تولید نکرد.",
+        "ms": 8397.8,
+        "invalid_output": true
+      },
+      {
+        "id": "q02",
+        "expected": [
+          "درس‌ها و استادان"
+        ],
+        "cited": [],
+        "recall_at_3": 1.0,
+        "facts_present": false,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "مدل شناسهٔ معتبر برای استناد تولید نکرد.",
+        "ms": 7799.1,
+        "invalid_output": true
+      },
+      {
+        "id": "q03",
+        "expected": [
+          "برنامهٔ کلاس‌ها"
+        ],
+        "cited": [],
+        "recall_at_3": 1.0,
+        "facts_present": false,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "مدل شناسهٔ معتبر برای استناد تولید نکرد.",
+        "ms": 12673.7,
+        "invalid_output": true
+      },
+      {
+        "id": "q04",
+        "expected": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "cited": [
+          "آیین‌نامهٔ آموزشی",
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "مهلت حذف اضطراری تا پایان هفته دوازدهم است. [1]\nپیش‌نیاز درس یادگیری عمیق، درس یادگیری ماشین است. [2]\nمدرس درس یادگیری عمیق، دکتر نیلوفر فرهمند است. [3]\nکلاس درس یادگیری عمیق سه‌شنبه ساعت ۱۰ در اتاق ۲۰۳ برگزار می‌شود. [4]",
+        "ms": 9256.3,
+        "invalid_output": false
+      },
+      {
+        "id": "q05",
+        "expected": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "cited": [],
+        "recall_at_3": 1.0,
+        "facts_present": false,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "مدل شناسهٔ معتبر برای استناد تولید نکرد.",
+        "ms": 12270.4,
+        "invalid_output": true
+      },
+      {
+        "id": "q06",
+        "expected": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "cited": [],
+        "recall_at_3": 1.0,
+        "facts_present": false,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "مدل شناسهٔ معتبر برای استناد تولید نکرد.",
+        "ms": 8828.1,
+        "invalid_output": true
+      },
+      {
+        "id": "q07",
+        "expected": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "cited": [],
+        "recall_at_3": 1.0,
+        "facts_present": false,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "مدل شناسهٔ معتبر برای استناد تولید نکرد.",
+        "ms": 10880.0,
+        "invalid_output": true
+      },
+      {
+        "id": "q08",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "ms": 9.7,
+        "invalid_output": false
+      },
+      {
+        "id": "q09",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": false,
+        "abstained": false,
+        "error": null,
+        "answer": "مدل شناسهٔ معتبر برای استناد تولید نکرد.",
+        "ms": 5768.7,
+        "invalid_output": true
+      },
+      {
+        "id": "q10",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "ms": 2.0,
+        "invalid_output": false
+      }
+    ],
+    "invalid_outputs": 7
+  },
+  "lifecycle_extractive": {
+    "initial_version": true,
+    "replacement_has_new_text": true,
+    "replacement_has_new_version": true,
+    "deletion_removes_source": true
+  }
+}

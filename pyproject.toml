@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "faculty-knowledge-assistant"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["pypdf==6.12.2", "streamlit==1.57.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
