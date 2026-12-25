@@ -56,7 +56,16 @@ python -X utf8 eval/pilot.py --id p18
 
 The question page exposes source URLs and the original PDF page on citations. The Evaluation tab reads saved pilot results. For presentation, try «زمان کلاس یادگیری ماشین در جدول چیست و F1 از دقت و بازیابی چطور ساخته می‌شود؟». The corpus and annotations do not assert official current prerequisites or regulations. [Source manifest](data/manifest.csv) · [PDF audit](docs/EXTRACTION_AUDIT.md) · [Error analysis](docs/ERROR_ANALYSIS.md)
 
-## Verify
+### Expanded corpus for review
+
+Use a fresh SQLite database to inspect the staged extracts. This keeps the expanded timetable separate from the existing development pilot.
+
+```text
+python -m faculty_assistant.pilot --db .runtime/tehran-expanded.sqlite3 --manifest data/tehran-expanded/manifest.csv --manifest data/tehran-expanded/manifest-supplement.csv
+```
+
+This combines the timetable, two Architecture MSc curriculum excerpts and RISC-V notes. The [staging log](reports/runs/m4-staging.md) lists the unresolved fields. Curriculum applicability, individual timetable rows and the mirror provenance require custodian review before a corpus freeze.
+
 
 Run in the project virtual environment:
 

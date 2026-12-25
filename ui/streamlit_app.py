@@ -57,6 +57,8 @@ with qa:
                             st.caption(f"تاریخ نسخهٔ منبع · {chunk.metadata.source_version_date}")
                         if chunk.metadata.source_status == "mirror_snapshot":
                             st.caption("نسخهٔ آینه‌شده · آخرین تغییرات دانشگاه تأیید نشده است.")
+                        elif chunk.metadata.source_status == "staged_mirror":
+                            st.caption("دادهٔ موقت از آینهٔ عمومی · نیازمند ممیزی کامل و تأیید دامنه")
                         elif chunk.metadata.source_status == "unverified_replacement":
                             st.caption("سند جایگزین · مأخذ و شمارهٔ صفحهٔ نسخهٔ پیشین اعتبار ندارند.")
                         st.text(chunk.text)

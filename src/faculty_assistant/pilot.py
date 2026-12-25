@@ -18,10 +18,10 @@ def seed_pilot(kb: KnowledgeBase, manifest: Path = ROOT / "data/manifest.csv") -
         body = path.read_bytes()
         if sha256(body).hexdigest() != row["sha256"]:
             raise ValueError(f"Manifest checksum mismatch: {path.name}")
-        is_schedule = row["doc_type"] == "schedule"
+        is_academic = row["doc_type"] in {"schedule", "curriculum"}
         metadata = SourceMetadata(
-            institution="دانشگاه تهران" if is_schedule else "",
-            faculty="مهندسی برق و کامپیوتر" if is_schedule else "",
+            institution="دانشگاه تهران" if is_academic else "",
+            faculty="مهندسی برق و کامپیوتر" if is_academic else "",
             degree=row["degree_level"], entry_years=row["entry_years"], term=row["term"],
             source_url=row["source_url"], source_kind=row["doc_type"],
             source_status=row["source_status"], permission_note=row["permission_note"],
@@ -39,9 +39,11 @@ def seed_pilot(kb: KnowledgeBase, manifest: Path = ROOT / "data/manifest.csv") -
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", help="Path to the SQLite knowledge base")
+    parser.add_argument("--manifest", type=Path, action="append", help="Load a manifest. Repeat to combine staged sources.")
     args = parser.parse_args()
     kb = KnowledgeBase(args.db)
-    seed_pilot(kb)
+    for manifest in args.manifest or [ROOT / "data/manifest.csv"]:
+        seed_pilot(kb, manifest)
     for document in kb.documents():
         print(f"{document.source}: {document.filename}")
 
