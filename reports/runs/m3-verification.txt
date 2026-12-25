@@ -1,0 +1,14 @@
+$ python --version
+Python 3.11.18
+$ python -m pytest -q
+..........................                                               [100%]
+26 passed in 2.43s
+$ python -X utf8 eval/pilot.py --compare-chunking
+bm25 10/20 -> 19/20
+wrong-domain/no-evidence answers: 0 over-refusals: 0
+lifecycle: {'observed_v1': True, 'observed_v2': True, 'stale_evidence': False, 'deleted_evidence': False, 'abstained_after_delete': True}
+remaining: ['p10']
+char3 10/20 -> 19/20
+wrong-domain/no-evidence answers: 0 over-refusals: 0
+lifecycle: {'observed_v1': True, 'observed_v2': True, 'stale_evidence': False, 'deleted_evidence': False, 'abstained_after_delete': True}
+remaining: ['p10']

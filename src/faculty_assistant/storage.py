@@ -1,6 +1,7 @@
 """Atomically update documents and their searchable chunks in SQLite."""
 from contextlib import contextmanager
 from dataclasses import asdict, dataclass, replace
+from hashlib import sha256
 import json
 from pathlib import Path
 import sqlite3
@@ -59,6 +60,12 @@ class KnowledgeBase:
             columns = {row[1] for row in conn.execute("PRAGMA table_info(documents)")}
             if "metadata" not in columns:
                 conn.execute("ALTER TABLE documents ADD COLUMN metadata TEXT NOT NULL DEFAULT '{}'")
+            if "content_sha256" not in columns:
+                conn.execute("ALTER TABLE documents ADD COLUMN content_sha256 TEXT")
+            conn.execute("""
+                CREATE UNIQUE INDEX IF NOT EXISTS unique_active_content
+                ON documents(content_sha256) WHERE active=1 AND content_sha256 IS NOT NULL
+            """)
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS chunks (
                     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -118,6 +125,7 @@ class KnowledgeBase:
         filename = Path(filename.replace("\\", "/")).name
         if not source or len(source) > self.settings.max_source_chars:
             raise ValueError(f"طول نام منبع باید بین ۱ تا {self.settings.max_source_chars} نویسه باشد.")
+        digest = sha256(data).hexdigest()
         parsed = parse(filename, data, self.settings, warnings=warnings)
         with self.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
@@ -126,6 +134,12 @@ class KnowledgeBase:
             active_version = row[0] if row and row[1] else None
             if active_version != replace_version:
                 raise ValueError("وضعیت سند تغییر کرده است یا منبع از قبل وجود دارد.")
+            duplicate = conn.execute(
+                "SELECT source FROM documents WHERE active=1 AND content_sha256=?",
+                (digest,),
+            ).fetchone()
+            if duplicate:
+                raise ValueError(f"این فایل قبلاً با نام «{duplicate[0]}» در پایگاه دانش فعال شده است.")
             version = row[0] + 1 if row else 1
             if metadata is None:
                 metadata = SourceMetadata(**json.loads(row[2])) if active_version else SourceMetadata()
@@ -135,10 +149,11 @@ class KnowledgeBase:
                         source_status="unverified_replacement", permission_note="",
                     )
             conn.execute("""
-                INSERT INTO documents(source, filename, version, active, metadata) VALUES (?, ?, ?, 1, ?)
+                INSERT INTO documents(source, filename, version, active, metadata, content_sha256)
+                VALUES (?, ?, ?, 1, ?, ?)
                 ON CONFLICT(source) DO UPDATE SET filename=excluded.filename, version=excluded.version,
-                    active=1, metadata=excluded.metadata
-            """, (source, filename, version, json.dumps(asdict(metadata), ensure_ascii=False)))
+                    active=1, metadata=excluded.metadata, content_sha256=excluded.content_sha256
+            """, (source, filename, version, json.dumps(asdict(metadata), ensure_ascii=False), digest))
             conn.execute("DELETE FROM chunks WHERE source=?", (source,))
             conn.executemany("INSERT INTO chunks(source, page, text) VALUES (?, ?, ?)",
                              [(source, page if page is not None else metadata.source_page, text)
@@ -150,7 +165,7 @@ class KnowledgeBase:
         with self.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
             updated = conn.execute("""
-                UPDATE documents SET active=0, metadata='{}' WHERE source=? AND version=? AND active=1
+                UPDATE documents SET active=0, metadata='{}', content_sha256=NULL WHERE source=? AND version=? AND active=1
             """, (source, version))
             if not updated.rowcount:
                 raise ValueError("نسخهٔ انتخاب‌شده دیگر فعال نیست.")

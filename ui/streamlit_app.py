@@ -48,6 +48,9 @@ with qa:
                     page = f" · صفحهٔ {chunk.page}" if chunk.page is not None else ""
                     with st.expander(f"[{i}] {chunk.source} · نسخهٔ {chunk.version}{page}"):
                         st.text(chunk.filename)
+                        context = " · ".join(filter(None, (chunk.metadata.institution, chunk.metadata.term)))
+                        if context:
+                            st.caption(context)
                         if chunk.metadata.source_url:
                             st.link_button("مشاهدهٔ مأخذ", chunk.metadata.source_url)
                         if chunk.metadata.source_version_date:
@@ -81,25 +84,29 @@ with admin:
         st.info("برای این عملیات ابتدا یک سند اضافه کنید.")
     else:
         with st.form(f"admin-{action}"):
-            source = (st.text_input("نام منبع", max_chars=kb.settings.max_source_chars) if action == "افزودن"
-                      else st.selectbox("نام منبع", list(docs)))
-            if action == "حذف":
-                confirmed = st.checkbox("حذف سند از پایگاه دانش را تأیید می‌کنم.")
+            if action == "افزودن":
+                source = st.text_input("نام منبع", max_chars=kb.settings.max_source_chars)
             else:
+                target = st.selectbox("منبع و نسخه", [(doc.source, doc.version) for doc in docs.values()],
+                                      index=None, format_func=lambda pair: f"{pair[0]} · نسخهٔ {pair[1]}")
+                confirmed = st.checkbox(f"عملیات «{action}» روی نسخهٔ انتخاب‌شده را تأیید می‌کنم.")
+            if action != "حذف":
                 upload = st.file_uploader("فایل سند", type=["pdf", "txt", "md", "markdown"], max_upload_size=kb.settings.max_file_mib)
             save = st.form_submit_button(action)
         if save:
             warnings = []
             try:
+                version = None
+                if action != "افزودن":
+                    if target is None or not confirmed:
+                        raise ValueError("ابتدا سند و نسخه را انتخاب کنید و عملیات را تأیید کنید.")
+                    source, version = target
                 if action == "حذف":
-                    if not confirmed:
-                        raise ValueError("برای حذف سند، کادر تأیید را انتخاب کنید.")
-                    kb.delete(source, docs[source].version)
+                    kb.delete(source, version)
                     st.session_state.notice = "سند حذف شد."
                 else:
                     if upload is None:
                         raise ValueError("یک فایل انتخاب کنید.")
-                    version = docs[source].version if action == "جایگزینی" else None
                     saved = kb.put(source, upload.name, upload.getvalue(), replace_version=version, warnings=warnings)
                     st.session_state.pdf_warnings = warnings
                     st.session_state.notice = f"سند ذخیره شد. نسخهٔ {saved.version}"
@@ -112,7 +119,9 @@ with admin:
 with evaluation:
     st.subheader("نتایج آزمون توسعه")
     st.caption("این نتایج از اجرای ثبت‌شده‌اند. مجموعهٔ آزمون نهایی و داوری انسانی هنوز آماده نشده‌اند.")
-    saved_run = ROOT / "reports/runs/m2-pilot.json"
+    saved_run = ROOT / "reports/runs/m3-pilot.json"
+    if not saved_run.exists():
+        saved_run = ROOT / "reports/runs/m2-pilot.json"
     try:
         results = json.loads(saved_run.read_text(encoding="utf-8"))
         methods = results["runs"]["configured"]["methods"]

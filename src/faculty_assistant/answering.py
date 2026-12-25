@@ -8,6 +8,8 @@ from .config import Settings, load_model_settings, load_settings
 from .interfaces import LLM, Retriever
 from .retrieval import lexical_retriever, tokens
 from .storage import Chunk, KnowledgeBase
+from .scope import academic_scope
+from .schedule import evidence_for_schedule
 
 
 @dataclass(frozen=True)
@@ -21,11 +23,14 @@ class Answer:
     citations: tuple[Citation, ...] = ()
     message: str = "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد."
     invalid: bool = False
+    partial: bool = False
 
     @property
     def text(self) -> str:
-        return "\n".join(f"{citation.quote} [{i}]"
-                         for i, citation in enumerate(self.citations, start=1)) or self.message
+        lines = [f"{citation.quote} [{i}]" for i, citation in enumerate(self.citations, start=1)]
+        if not lines or self.partial:
+            lines.append(self.message)
+        return "\n".join(lines)
 
 
 SYSTEM_PROMPT = """Select only evidence IDs that directly answer the Persian question.
@@ -101,12 +106,41 @@ def extract(question: str, chunks: list[Chunk], settings: Settings) -> Answer:
     return Answer(tuple(selected))
 
 
+def extract_learning(question: str, chunks: list[Chunk]) -> Answer:
+    """Select a sentence from the referenced technical topic."""
+    words = set(tokens(question))
+    anchors = {word for word in words if re.fullmatch(r"[a-z][a-z0-9-]+", word)}
+    concepts = words - anchors - {"مدل", "چیست", "چطور", "میکند", "کند", "نگاه", "انجام", "کاری"}
+    best = (0, None)
+    for chunk in chunks:
+        if chunk.metadata.source_kind != "learning":
+            continue
+        chunk_words = set(tokens(chunk.text))
+        if anchors and not anchors & chunk_words:
+            continue
+        for sentence in sentences(chunk):
+            vocabulary = set(tokens(sentence))
+            def matches(word):
+                return word in vocabulary or (len(word) >= 4 and (
+                    word.removesuffix("ی") in vocabulary
+                    or any(word + suffix in vocabulary for suffix in ("ی", "ها", "های"))
+                ))
+            count = sum(matches(word) for word in concepts)
+            if count >= (1 if anchors else 2) and count > best[0]:
+                best = (count, Citation(chunk, sentence))
+    return Answer((best[1],)) if best[1] else Answer()
+
+
+
 def answer(kb: KnowledgeBase, question: str, method: str | None = None,
            generate: LLM | None = None, *, retrieve: Retriever | None = None) -> Answer:
     settings = kb.settings
     if not question.strip() or len(question) > settings.max_question_chars:
         raise ValueError(f"طول پرسش باید بین ۱ تا {settings.max_question_chars} نویسه باشد.")
     revision, snapshot = kb.snapshot()
+    snapshot, scope_missing = academic_scope(question, snapshot)
+    if scope_missing:
+        return Answer(message="در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.")
     retriever = retrieve or lexical_retriever(method or settings.retrieval_method, settings)
     active = {chunk.id: chunk for chunk in snapshot}
     chunks = [active[hit.id] for hit, _ in retriever(question, snapshot, settings.retrieval_limit)
@@ -114,7 +148,17 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
     query = set(tokens(question))
     if not chunks or not query & set(tokens(" ".join(c.text for c in chunks))):
         return Answer()
-    if generate:
+    schedule = evidence_for_schedule(question, chunks) if any(c.metadata.source_kind == "schedule" for c in chunks) else None
+    if schedule is not None and generate is None:
+        selected, technical = schedule
+        citations = [Citation(chunk, quote) for chunk, quote in selected]
+        partial = False
+        if technical is not None:
+            extra = extract_learning(technical, chunks)
+            citations.extend(extra.citations)
+            partial = not extra.citations
+        result = Answer(tuple(citations), message="برای بخش دیگر پرسش شواهد کافی پیدا نشد.", partial=True) if partial else Answer(tuple(citations))
+    elif generate:
         excerpts = []
         for chunk in chunks:
             ranked_sentences = sorted(sentences(chunk), key=lambda s: -len(query & set(tokens(s))))
@@ -127,6 +171,8 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
             {"id": i, "source": c.chunk.source, "text": c.quote} for i, c in candidates.items()
         ]}, ensure_ascii=False)
         result = validate(generate(prompt), candidates, max_citations=settings.llm_max_citations)
+    elif any(c.metadata.source_kind == "learning" for c in chunks) and re.search(r"\b[A-Za-z][A-Za-z0-9-]+\b", question):
+        result = extract_learning(question, chunks)
     else:
         result = extract(question, chunks, settings)
     if result.citations and kb.index_revision() != revision:
