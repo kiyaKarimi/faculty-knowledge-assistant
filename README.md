@@ -94,6 +94,8 @@ For a question with an explicit entry year, the assistant requires matching entr
 
 In the administration form, open the optional scope section to register an institution, term, entry years and source type for an upload. Citations identify manually registered scope. When replacing such a file, enter the new version's scope again. Leave the section blank for automatic metadata on recognized PDF snapshots.
 
+A university- or term-specific question requires eligible source metadata. An unverified replacement cannot support that scope. Tehran's compact semester codes are accepted in questions, for example `نیمسال ۴۰۵۱` for the first semester of 1405.
+
 The downloadable release ZIP includes `faculty-knowledge-assistant.git.bundle` at its root. Extract the ZIP and use `git clone faculty-knowledge-assistant.git.bundle recovered-project` to recreate a working checkout with its history.
 
 ## Verification

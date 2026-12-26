@@ -76,6 +76,41 @@ def test_technical_question_does_not_cite_schedule(tmp_path):
     assert result.citations[0].chunk.source == "d2l-cnn"
 
 
+def test_unscoped_source_cannot_establish_university_or_term(tmp_path):
+    kb = KnowledgeBase(tmp_path / "generic.sqlite3")
+    kb.put("generic", "generic.txt", "مدرس درس هندسه دکتر آزمایشی است.".encode())
+    assert answer(kb, "مدرس درس هندسه کیست؟").action == "answer"
+    for query in (
+        "مدرس درس هندسه دانشگاه تهران کیست؟",
+        "مدرس درس هندسه دانشگاه فردوسی کیست؟",
+        "مدرس درس هندسه در نیمسال اول ۱۴۰۵ کیست؟",
+        "مدرس درس هندسه در نیمسال ۴۰۵۱ کیست؟",
+    ):
+        trace = AnswerTrace()
+        result = answer(kb, query, trace=trace)
+        assert result.action == "abstain" and not result.citations
+        assert not trace.scoped_chunk_ids and not trace.ranked_chunks
+    kb.put("replacement", "replacement.txt", "مدرس درس هندسه دکتر جایگزین است.".encode(),
+           metadata=SourceMetadata(institution="دانشگاه تهران", term="نیمسال اول ۱۴۰۵",
+                                   source_kind="schedule", source_status="unverified_replacement"))
+    assert answer(kb, "مدرس درس هندسه دانشگاه تهران در نیمسال اول ۱۴۰۵ کیست؟").action == "abstain"
+
+
+def test_compact_semester_code_filters_school_year_and_semester(tmp_path):
+    kb = KnowledgeBase(tmp_path / "schedule.sqlite3")
+    for source, term, teacher in (
+        ("year-and-term", "۱۴۰۵–۱۴۰۶، نیمسال اول", "درست"),
+        ("wrong-term", "۱۴۰۵–۱۴۰۶، نیمسال دوم", "دیگر"),
+        ("wrong-year", "۱۴۰۴–۱۴۰۵، نیمسال اول", "قدیم"),
+    ):
+        kb.put(source, f"{source}.txt", f"مدرس درس هندسه دکتر {teacher} است.".encode(),
+               metadata=SourceMetadata(institution="دانشگاه تهران", term=term, source_kind="schedule"))
+    trace = AnswerTrace()
+    result = answer(kb, "مدرس درس هندسه دانشگاه تهران در نیمسال ۴۰۵۱ کیست؟", trace=trace)
+    assert [citation.chunk.source for citation in result.citations] == ["year-and-term"]
+    assert {chunk.source for chunk, _ in trace.ranked_chunks} == {"year-and-term"}
+
+
 def test_curriculum_entry_year_is_distinct_from_offering_year(tmp_path):
     kb = KnowledgeBase(tmp_path / "curriculum.sqlite3")
     title = "معماری آزمایشی"

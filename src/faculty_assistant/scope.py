@@ -14,6 +14,7 @@ INSTITUTION_NAMES = {
 }
 YEAR = re.compile(r"(?<!\d)14\d{2}(?!\d)")
 SEMESTER = re.compile(r"(?:نیم\s*سال|ترم)\s+(اول|دوم|[12](?!\d))")
+SEMESTER_CODE = re.compile(r"(?:نیم\s*سال|ترم)\s+(4\d{2})([12])(?!\d)")
 SEMESTER_NUMBER = {"اول": "1", "دوم": "2"}
 PERIOD_KEYWORD = re.compile(r"نیم\s*سال|ترم|سال تحصیلی")
 ENTRY_COHORT = re.compile(r"\b(?:ورودی(?: ?های)?|سال ورود)\s+14\d{2}(?!\d)(?:\s*(?:،|,|\bو\b)\s*14\d{2}(?!\d))*")
@@ -37,8 +38,6 @@ def academic_scope(question: str, chunks: list[Chunk]) -> tuple[list[Chunk], boo
     entry_years = {year for cohort in ENTRY_COHORT.finditer(question) for year in YEAR.findall(cohort[0])}
     period_question = ENTRY_COHORT.sub(" ", question)
     institutional = [chunk for chunk in chunks if chunk.metadata.institution]
-    if not institutional:
-        return ([], True, set()) if entry_years else (chunks, False, set())
     known = {normalize(name): {normalize(alias) for alias in aliases}
              for name, aliases in INSTITUTION_NAMES.items()}
     for chunk in institutional:
@@ -53,15 +52,22 @@ def academic_scope(question: str, chunks: list[Chunk]) -> tuple[list[Chunk], boo
     years = set(YEAR.findall(period_question)) if PERIOD_KEYWORD.search(period_question) else set()
     term = SEMESTER.search(period_question)
     semester = SEMESTER_NUMBER.get(term[1], term[1]) if term else None
+    code = SEMESTER_CODE.search(period_question)
+    if code:
+        years.add("1" + code[1])
+        if semester is not None and semester != code[2]:
+            return [], True, set()
+        semester = code[2]
     if not requested and not years and not semester and not entry_years:
         return chunks, False, set()
     eligible = []
     for chunk in institutional:
         metadata = chunk.metadata
+        if metadata.source_status == "unverified_replacement":
+            continue
         if requested and normalize(metadata.institution) not in requested:
             continue
-        if entry_years and (metadata.source_status == "unverified_replacement"
-                            or not entry_years <= set(YEAR.findall(normalize(metadata.entry_years)))):
+        if entry_years and not entry_years <= set(YEAR.findall(normalize(metadata.entry_years))):
             continue
         period = normalize(metadata.term)
         period_years = YEAR.findall(period)
@@ -85,5 +91,7 @@ def academic_scope(question: str, chunks: list[Chunk]) -> tuple[list[Chunk], boo
         verified_terms.update(tokens(cohort[0]))
     if term:
         verified_terms.update(tokens(term[0]))
+    if code:
+        verified_terms.update(tokens(code[0]))
     scoped = [chunk for chunk in chunks if chunk.id in eligible_ids or chunk.metadata.source_kind == "learning"]
     return scoped, False, verified_terms
