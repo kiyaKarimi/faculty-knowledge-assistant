@@ -9,7 +9,7 @@ from .embeddings import hybrid_retriever
 from .interfaces import LLM, Retriever
 from .retrieval import lexical_retriever, tokens
 from .storage import Chunk, KnowledgeBase
-from .scope import academic_scope, normalize
+from .scope import academic_scope, contains, normalize
 from .schedule import (
     PREREQUISITE, STRUCTURED_ROW, TECHNICAL_PART, UNSUPPORTED,
     evidence_for_schedule, evidence_for_structured_schedule,
@@ -47,6 +47,9 @@ MODEL_GENERIC_TERMS = set(
     "دانشگاه دانشکده تهران کارشناسی ارشد دکتری چطور چگونه کدوم لطفا بگو "
     "میشه میشود مهلت نحوه شرایط طبق سال ترم نیمسال دانشجو دانشجویان".split()
 )
+COURSE_UNITS_QUESTION = re.compile(r"\bدرس (.+?) چند واحد\b")
+UNITS_VALUE = re.compile(r"\b(?:\d+|یک|دو|سه|چهار|پنج|شش) واحد\b|\bواحد \d+\b")
+EXAM_REFERENCE = re.compile(r"(?:رفرنس|منبع|کتاب).{0,30}امتحان|امتحان.{0,30}(?:رفرنس|منبع|کتاب)")
 
 
 def llm_from_env(settings: Settings | None = None) -> LLM | None:
@@ -180,7 +183,8 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
     if scope_missing:
         return Answer(message="در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.")
     structured = evidence_for_structured_schedule(question, snapshot)
-    _, *technical = TECHNICAL_PART.split(normalize(question), maxsplit=1)
+    normalized_question = normalize(question)
+    _, *technical = TECHNICAL_PART.split(normalized_question, maxsplit=1)
     method = method or settings.retrieval_method
     chunks = []
     if structured is None or technical:
@@ -191,8 +195,11 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         pool = snapshot
         if structured is not None:
             pool = [chunk for chunk in snapshot if chunk.metadata.source_kind == "learning"]
-        elif PREREQUISITE.search(normalize(question)) or UNSUPPORTED.search(normalize(question)):
+        elif PREREQUISITE.search(normalized_question) or UNSUPPORTED.search(normalized_question):
             pool = [chunk for chunk in snapshot if chunk.metadata.source_kind != "schedule"]
+        if EXAM_REFERENCE.search(normalized_question):
+            pool = [chunk for chunk in pool
+                    if chunk.metadata.source_kind != "learning" and EXAM_REFERENCE.search(normalize(chunk.text))]
         chunks = [active[hit.id] for hit, _ in retriever(search, pool, settings.retrieval_limit)
                   if hit.id in active]
     query = set(tokens(question))
@@ -208,6 +215,14 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
             result = Answer(citations, partial=True, message="برای همهٔ بخش‌های پرسش شواهد کافی پیدا نشد.")
     elif not chunks or (method != "hybrid" and not query & set(tokens(" ".join(c.text for c in chunks)))):
         return Answer()
+    elif units_question := COURSE_UNITS_QUESTION.search(normalized_question):
+        citations = []
+        for chunk in chunks:
+            for sentence in sentences(chunk):
+                plain = normalize(sentence)
+                if contains(units_question[1], plain) and UNITS_VALUE.search(plain):
+                    citations.append(Citation(chunk, sentence))
+        result = Answer(tuple(citations[:settings.extract_max_citations]))
     elif generate is None and (schedule := evidence_for_schedule(question, chunks)) is not None:
         selected, technical = schedule
         citations = [Citation(chunk, quote) for chunk, quote in selected]

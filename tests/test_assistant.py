@@ -84,6 +84,9 @@ def test_retrieval_and_multidocument(kb, method):
     assert "اتاق ۱۰۵" in result.text and "پردازش تصویر" in result.text
     assert not rank("خوابگاه", kb.chunks(), "bm25")
     assert not answer(kb, "شهریه خوابگاه چقدر است؟", method).citations
+    assert not answer(kb, "درس یادگیری عمیق چند واحد دارد؟", method).citations
+    kb.put("تعداد واحد نمونه", "credits.txt", "درس یادگیری عمیق سه واحد است.".encode())
+    assert "سه واحد" in answer(kb, "درس یادگیری عمیق چند واحد دارد؟", method).text
 
 
 @pytest.mark.parametrize("malformed", [None, "unknown-id", "fabricated-text"])

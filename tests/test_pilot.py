@@ -30,6 +30,9 @@ def test_pilot_question_combines_university_and_learning_sources(tmp_path):
     bert = answer(kb, "استاد پردازش زبان طبیعی کیست و BERT به چه بافتی نگاه می‌کند؟")
     assert "دکتر فیلی" in bert.text and "بافت چپ و راست" in bert.text
     assert {c.chunk.source for c in bert.citations} == {"ut-4051-p5", "d2l-bert"}
+    reference = answer(kb, "رفرنس رسمی امتحان پردازش زبان طبیعی نزد دکتر فیلی کدام کتاب است؟",
+                       generate=lambda _: '{"ids":[1]}')
+    assert not reference.citations and not reference.invalid
 
 
 def test_schedule_pdf_quality_flags():

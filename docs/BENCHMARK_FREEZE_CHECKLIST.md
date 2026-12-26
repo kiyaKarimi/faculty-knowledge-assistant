@@ -15,3 +15,5 @@
 ## Current decision
 
 The timetable can move to human review. The corpus is unfrozen and the benchmark is not ready for test creation. There are no blind questions, gold labels, or blind results. The counts from previous development or smoke runs are historical.
+
+A national graduate curriculum mirror is a candidate for the reviewer. The PDF has 476 pages and SHA-256 `e890eedc2e85eef33c4a9352a0e01d2cc8340e14df4d87b923cf835c2d0c75bd`. It was also obtained during initial source research. The reviewer must verify the official original, Tehran's cohort applicability, and eligible page ranges before staging passages. The candidate was kept outside the development index. [National curriculum mirror](https://syllab.ir/_media/programs/grad-cse.pdf)

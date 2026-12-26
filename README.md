@@ -41,6 +41,14 @@ Use a new SQLite path for a blank knowledge base. The defaults are in [configs/d
 
 Extractive mode and the lexical baselines run on CPU. For optional model-backed evidence selection, configure a Chat Completions endpoint with JSON mode and set `LLM_BASE_URL` and `LLM_MODEL` in `.env`. Add `LLM_API_KEY` only if the endpoint requires it. Older `FACULTY_LLM_*` environment variable names are also accepted. A remote endpoint receives the question and retrieved excerpts. The prototype was evaluated with the quantized [Qwen Instruct model](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) under Apache-2.0 and [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b7747). A local endpoint requires no API payment.
 
+For the tested 3B model path, download `qwen2.5-3b-instruct-q4_k_m.gguf` from the [Qwen model repository](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF) and use [llama.cpp b13718](https://github.com/ggml-org/llama.cpp/releases/tag/b13718).
+
+```text
+llama-server -m qwen2.5-3b-instruct-q4_k_m.gguf --alias faculty-qwen3b --host 127.0.0.1 --port 11435 --ctx-size 3072 --parallel 1 --threads 2
+```
+
+Set `LLM_BASE_URL=http://127.0.0.1:11435/v1` and `LLM_MODEL=faculty-qwen3b`. CPU response time varies with the question and machine. The default configuration uses direct evidence extraction.
+
 For optional hybrid retrieval, configure an OpenAI-compatible embeddings endpoint serving multilingual E5 and set `EMBEDDING_BASE_URL` and `EMBEDDING_MODEL`. The app sends E5's `query:` and `passage:` inputs to that endpoint. Choose the hybrid option in Streamlit once the endpoint is configured. A local example using a [quantized multilingual E5 small model](https://huggingface.co/keisuke-miyako/multilingual-e5-small-gguf-q8_0) with llama.cpp follows.
 
 ```text
