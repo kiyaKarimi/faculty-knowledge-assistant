@@ -180,7 +180,11 @@ with admin:
 with evaluation:
     st.subheader("نتایج آزمون توسعه")
     st.caption("پرسش‌های شناخته‌شدهٔ توسعه · ارزیابی مستقل در انتظار داوری")
-    reports = {"استخراج مستقیم": "m5-pilot.json", "مدل زبانی محلی": "m5-pilot-model.json"}
+    reports = {
+        "استخراج مستقیم": "m5-pilot.json",
+        "مدل زبانی محلی": "m5-pilot-model-current.json",
+        "مدل زبانی محلی · پرامپت پیشین": "m5-pilot-model.json",
+    }
     report = st.selectbox("مسیر پاسخ در اجرای ثبت‌شده", list(reports))
     saved_run = ROOT / "reports/runs" / reports[report]
     try:
@@ -194,6 +198,7 @@ with evaluation:
                 "روش": method,
                 "موفقیت عملی": f'{data["summary"]["practical_passes"]} / {data["summary"]["questions"]}',
                 "یادآوری شواهد در ۵ نتیجه": data["summary"]["recall_at_5"],
+                "پوشش شواهد ارسالی به مدل": data["summary"].get("model_candidate_recall"),
                 "F1 خودداری": data["summary"]["abstention_f1"],
                 "تأخیر صدک ۹۵ (میلی‌ثانیه)": data["summary"]["p95_ms"],
             }
@@ -208,4 +213,6 @@ with evaluation:
                     st.caption(f'اقدام مورد انتظار {case["expected_action"]} · اقدام ثبت‌شده {case["action"]}')
                     if missed_evidence:
                         st.caption(f"پوشش شواهد در پنج نتیجهٔ اول {recall:.0%}")
+                    if (candidate_recall := case.get("model_candidate_recall")) is not None:
+                        st.caption(f"پوشش شواهد ارسالی به مدل {candidate_recall:.0%}")
                     st.text(case["answer"])

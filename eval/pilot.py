@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from time import perf_counter
 import unicodedata
 
-from faculty_assistant.answering import Answer, answer, llm_from_env
+from faculty_assistant.answering import Answer, AnswerTrace, answer, llm_from_env
 from faculty_assistant.config import ROOT, load_settings
 from faculty_assistant.embeddings import hybrid_retriever
 from faculty_assistant.pilot import seed_pilot
@@ -42,8 +42,9 @@ def measure(kb, method, case, generate=None):
     else:
         hits = rank(case["question"], chunks, method, 10, settings=kb.settings)
     model_error = None
+    trace = AnswerTrace()
     try:
-        result = answer(kb, case["question"], method, generate)
+        result = answer(kb, case["question"], method, generate, trace=trace)
     except RuntimeError as error:
         model_error = str(error)
         result = Answer(message=model_error, invalid=True, mode="model")
@@ -62,6 +63,11 @@ def measure(kb, method, case, generate=None):
     expected_action = case.get("action") or ("partial" if case.get("partial") else "answer" if gold else "abstain")
     source_checks = [any(covered(e, cite.chunk, cite.quote) for e in gold) for cite in result.citations]
     credited = sum(any(covered(e, cite.chunk, cite.quote) for cite in result.citations) for e in gold)
+    candidate_recall = None
+    if gold and trace.model_prompt is not None:
+        candidate_recall = sum(
+            any(covered(e, cite.chunk, cite.quote) for cite in trace.model_candidates.values()) for e in gold
+        ) / len(gold)
     hit_recall = (len(gold) - remaining_at_five) / len(gold) if gold else None
     # Rank-based metrics use binary relevance. Recall counts distinct gold spans.
     relevance = [any(covered(e, chunk) for e in gold) for chunk, _ in hits]
@@ -78,6 +84,7 @@ def measure(kb, method, case, generate=None):
         "fact_proxy": (1.0 if fact_matches == len(checks) else 0.5 if fact_matches else 0.0) if checks else None,
         "citation_proxy_precision": sum(source_checks) / len(source_checks) if source_checks else None,
         "citation_proxy_recall": credited / len(gold) if gold else None,
+        "model_candidate_recall": candidate_recall,
         "recall_at_5": hit_recall, "all_evidence_at_5": hit_recall == 1 if gold else None,
         "mrr_at_10": next((1 / (i + 1) for i, v in enumerate(relevance) if v), 0) if gold else None,
         "ndcg_at_10": dcg / ideal if ideal else 0 if gold else None,
@@ -100,7 +107,7 @@ def summarize(rows):
         "questions": len(rows), "practical_passes": sum(r["practical_pass"] for r in rows),
         **{key: average(key) for key in ("recall_at_5", "all_evidence_at_5", "mrr_at_10",
                                        "ndcg_at_10", "fact_proxy", "citation_proxy_precision",
-                                       "citation_proxy_recall")},
+                                       "citation_proxy_recall", "model_candidate_recall")},
         "abstention_f1": round(2 * correct_refusals / (negatives + refusals), 4) if negatives + refusals else None,
         "false_answers_unanswerable": sum(r["expected_action"] == "abstain" and r["action"] in {"answer", "partial"} for r in rows),
         "invalid_outputs": sum(not r["valid_output"] for r in rows),

@@ -113,6 +113,8 @@ python eval/pilot.py --llm --method bm25
 
 The model and hybrid commands require their respective local or remote endpoints. The model-enabled evaluation counts actual model calls and matches resolved from structured evidence. It leaves recovery disabled so endpoint and citation errors remain visible. The fictional and pilot evaluations are development fixtures. See the [development verification report](docs/DEVELOPMENT_VERIFICATION_FA.md) and [initial evaluation report](eval/REPORT.md). The independent benchmark awaits a custodian and reviewer.
 
+The pilot also reports evidence recall within the excerpts forwarded to the model. Compare it with ranking and citation recall to locate missing evidence before or after the model receives it.
+
 The lifecycle check creates fresh temporary databases for a fictional timetable and a fictional regulation. It records the active revision, ranking or structured candidates, emitted answer, citations and index-update time after add, replace, delete and restore. Every run also checks that a deletion targeting an older document version leaves the index intact. BM25 and char3 run by default. To include a configured embeddings endpoint, use `python eval/lifecycle.py --method bm25 --method char3 --method hybrid`.
 
 After the freeze, the custodian can capture the real answer path with the following command in their own workspace.

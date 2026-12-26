@@ -1,4 +1,6 @@
+import json
 from pathlib import Path
+import runpy
 
 from streamlit.testing.v1 import AppTest
 
@@ -71,3 +73,19 @@ def test_replacing_a_mirror_excerpt_does_not_inherit_public_pdf_provenance(tmp_p
     assert chunk.version == 2 and chunk.page is None
     assert chunk.metadata.source_status == "unverified_replacement"
     assert not chunk.metadata.source_url and not chunk.metadata.source_version_date
+
+
+def test_pilot_reports_evidence_forwarded_to_model_before_abstention(tmp_path):
+    root = Path(__file__).resolve().parents[1]
+    measure = runpy.run_path(str(root / "eval/pilot.py"))["measure"]
+    cases = {case["id"]: case for case in map(json.loads, (root / "data/eval/pilot.jsonl").read_text(
+        encoding="utf-8"
+    ).splitlines())}
+    kb = KnowledgeBase(tmp_path / "pilot.sqlite3")
+    seed_pilot(kb)
+    declined = measure(kb, "bm25", cases["p09"], lambda prompt: '{"ids":[]}')
+    assert declined["recall_at_5"] == declined["model_candidate_recall"] == 1
+    assert declined["citation_proxy_recall"] == 0
+    assert declined["action"] == "abstain" and not declined["practical_pass"]
+    direct = measure(kb, "bm25", cases["p09"])
+    assert direct["practical_pass"] and direct["model_candidate_recall"] is None
