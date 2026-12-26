@@ -136,10 +136,10 @@ with admin:
 
 with evaluation:
     st.subheader("نتایج آزمون توسعه")
-    st.caption("این نتایج از اجرای ثبت‌شده‌اند. مجموعهٔ آزمون نهایی و داوری انسانی هنوز آماده نشده‌اند.")
-    saved_run = next((ROOT / "reports/runs" / name
-                      for name in ("m5-pilot.json", "m3-pilot.json", "m2-pilot.json")
-                      if (ROOT / "reports/runs" / name).is_file()), ROOT / "reports/runs/m5-pilot.json")
+    st.caption("پرسش‌های شناخته‌شدهٔ توسعه · ارزیابی مستقل در انتظار داوری")
+    reports = {"استخراج مستقیم": "m5-pilot.json", "مدل زبانی محلی": "m5-pilot-model.json"}
+    report = st.selectbox("مسیر پاسخ در اجرای ثبت‌شده", list(reports))
+    saved_run = ROOT / "reports/runs" / reports[report]
     try:
         results = json.loads(saved_run.read_text(encoding="utf-8"))
         methods = results["runs"]["configured"]["methods"]
@@ -158,6 +158,11 @@ with evaluation:
         ])
         method = st.selectbox("روش گزارش", list(methods), key="evaluation_method")
         for case in methods[method]["cases"]:
-            if not case["practical_pass"]:
+            recall = case.get("recall_at_5")
+            missed_evidence = recall is not None and recall < 1
+            if not case["practical_pass"] or missed_evidence:
                 with st.expander(f'{case["id"]} · {case["question"]}'):
+                    st.caption(f'اقدام مورد انتظار {case["expected_action"]} · اقدام ثبت‌شده {case["action"]}')
+                    if missed_evidence:
+                        st.caption(f"پوشش شواهد در پنج نتیجهٔ اول {recall:.0%}")
                     st.text(case["answer"])
