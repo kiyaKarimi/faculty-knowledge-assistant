@@ -74,3 +74,33 @@ def test_technical_question_does_not_cite_schedule(tmp_path):
     result = answer(kb, "در مدل CNN پارامترهای هسته میان مکان‌های تصویر مشترک‌اند؟")
     assert len(result.citations) == 1
     assert result.citations[0].chunk.source == "d2l-cnn"
+
+
+def test_curriculum_entry_year_is_distinct_from_offering_year(tmp_path):
+    kb = KnowledgeBase(tmp_path / "curriculum.sqlite3")
+    title = "معماری آزمایشی"
+    text = "درس " + title + "؛ تعداد واحد "
+    kb.put("unknown", "unknown.txt", (text + "2.").encode())
+    query = "در چارت، درس معماری آزمایشی برای سال ورود ۱۴۰۳ چند واحد است؟"
+    assert answer(kb, query).action == "abstain"
+    for source, cohort, term, status, units in (
+        ("mirror", "", "نیمسال اول ۱۴۰۳", "staged_mirror", "3"),
+        ("cohort", "۱۴۰۳", "نیمسال اول ۱۴۰۵", "", "4"),
+        ("replacement", "۱۴۰۳", "نیمسال اول ۱۴۰۵", "unverified_replacement", "5"),
+    ):
+        kb.put(source, f"{source}.txt", (text + units + ".").encode(),
+               metadata=SourceMetadata(institution="دانشگاه تهران", source_kind="curriculum",
+                                       entry_years=cohort, term=term, source_status=status))
+    for question in (query, "در چارت دانشگاه تهران در نیمسال اول ۱۴۰۵، درس معماری آزمایشی برای ورودی ۱۴۰۳ چند واحد است؟"):
+        result = answer(kb, question)
+        assert result.action == "answer"
+        assert [citation.chunk.source for citation in result.citations] == ["cohort"]
+        assert "تعداد واحد 4" in result.text
+    for question in (
+        query.replace("۱۴۰۳", "۱۴۰۵"),
+        query.replace("۱۴۰۳", "۱۴۰۳ و ۱۴۰۴"),
+        "در چارت دانشگاه تهران در نیمسال دوم ۱۴۰۵، درس معماری آزمایشی برای ورودی ۱۴۰۳ چند واحد است؟",
+    ):
+        result = answer(kb, question)
+        assert result.action == "abstain"
+        assert "سال ورود" in result.text

@@ -90,6 +90,8 @@ The administration tab imports text PDFs up to 120 pages. Timetable extraction v
 
 A curriculum question naming a course can cite its unit count, prerequisite or co-requisite directly from the extracted row. An explicit dash is reported as printed. A blank field yields insufficient evidence. If active sources disagree, the answer presents the conflicting citations. These answers describe the cited document. Confirm applicability to the student's entry year separately.
 
+For a question with an explicit entry year, the assistant requires matching entry-year metadata on the source. It checks a requested term separately when both appear. The imported curriculum mirror has no verified entry years, so it can support document-content questions and yields insufficient evidence for cohort-specific claims.
+
 The downloadable release ZIP includes `faculty-knowledge-assistant.git.bundle` at its root. Extract the ZIP and use `git clone faculty-knowledge-assistant.git.bundle recovered-project` to recreate a working checkout with its history.
 
 ## Verification

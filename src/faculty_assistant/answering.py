@@ -11,7 +11,7 @@ from .embeddings import hybrid_retriever
 from .interfaces import LLM, Retriever
 from .retrieval import lexical_retriever, tokens
 from .storage import Chunk, KnowledgeBase
-from .scope import academic_scope, contains, normalize
+from .scope import ENTRY_COHORT, academic_scope, contains, normalize
 from .schedule import (
     PREREQUISITE, STRUCTURED_ROW, TECHNICAL_PART, UNSUPPORTED,
     evidence_for_schedule, evidence_for_structured_schedule,
@@ -262,6 +262,8 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         trace.scoped_chunk_ids = [chunk.id for chunk in snapshot]
         trace.verified_scope_terms = sorted(verified_scope_terms)
     if scope_missing:
+        if ENTRY_COHORT.search(normalize(question)):
+            return Answer(message="در اسناد موجود، شواهد کافی برای سال ورود و دامنهٔ مورد پرسش پیدا نشد.")
         return Answer(message="در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.")
     normalized_question = normalize(question)
     asks_curriculum = bool(CURRICULUM_REQUEST.search(normalized_question))
