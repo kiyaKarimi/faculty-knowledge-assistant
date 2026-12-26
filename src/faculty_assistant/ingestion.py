@@ -38,7 +38,7 @@ def page_flags(text: str) -> tuple[str, ...]:
 
 
 def parse(filename: str, data: bytes, settings: Settings | None = None,
-          *, warnings: list[str] | None = None) -> list[tuple[int | None, str]]:
+          *, warnings: list[str] | None = None, source_kind: str = "") -> list[tuple[int | None, str]]:
     settings = settings or load_settings()
     if len(data) > settings.max_file_mib * 1024 * 1024:
         raise ValueError(f"حداکثر حجم فایل {settings.max_file_mib} مگابایت است.")
@@ -51,7 +51,7 @@ def parse(filename: str, data: bytes, settings: Settings | None = None,
             if digest == CURRICULUM_SNAPSHOT:
                 pages = development_curriculum(data, settings.max_pdf_pages, warnings)
             else:
-                pages = generic_pdf(data, settings.max_pdf_pages, warnings)
+                pages = generic_pdf(data, settings.max_pdf_pages, warnings, curriculum=source_kind == "curriculum")
         except RuntimeError as exc:
             raise ValueError("خواندن صفحه‌های PDF کامل نشد.") from exc
     elif suffix in {".txt", ".md", ".markdown"}:
@@ -79,7 +79,7 @@ def parse(filename: str, data: bytes, settings: Settings | None = None,
     return result
 
 
-def generic_pdf(data: bytes, max_pages: int, warnings: list[str] | None):
+def generic_pdf(data: bytes, max_pages: int, warnings: list[str] | None, *, curriculum: bool = False):
     labels = {
         "empty": "صفحهٔ بدون متن، احتمال نیاز به OCR",
         "unmapped": "نویسه‌های خراب در استخراج",
@@ -101,6 +101,12 @@ def generic_pdf(data: bytes, max_pages: int, warnings: list[str] | None):
             if flags and warnings is not None:
                 warnings.append(f"صفحهٔ {number} · " + " / ".join(labels[flag] for flag in flags))
             if not {"empty", "unmapped"}.intersection(flags):
+                if curriculum:
+                    extracted, row_count = extract_curriculum_page(page)
+                    if row_count:
+                        content = extracted
+                    elif warnings is not None:
+                        warnings.append(f"صفحهٔ {number} · سطر چارت با ستون‌های قابل تشخیص استخراج نشد.")
                 pages.append((number, content))
     return pages
 
@@ -118,7 +124,7 @@ def open_pdf(data: bytes, max_pages: int):
 
 def development_curriculum(data: bytes, max_pages: int, warnings: list[str] | None):
     with open_pdf(data, max_pages) as pdf:
-        pages = [(number, extract_curriculum_page(pdf[number - 1])) for number in DEVELOPMENT_PAGES]
+        pages = [(number, extract_curriculum_page(pdf[number - 1])[0]) for number in DEVELOPMENT_PAGES]
     if warnings is not None:
         warnings.append("متن واقعی صفحات توسعهٔ ۳، ۱۱ و ۱۲ از PDF استخراج شد. صفحات دیگر وارد نمایه نشدند و دامنهٔ اعتبار چارت هنوز تأیید نشده است.")
     return pages

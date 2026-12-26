@@ -1,4 +1,4 @@
-"""Read the development pages of the university curriculum directly from PDF."""
+"""Read course rows from supported Persian curriculum table layouts."""
 from collections import defaultdict
 import re
 import unicodedata
@@ -12,6 +12,8 @@ DEVELOPMENT_PAGES = (3, 11, 12)
 # columns in the required-course and elective tables of this PDF edition.
 REQUIRED_COLUMN_EDGES = (0, 0.126, 0.215, 0.676, 0.754, 0.923, 1)
 ELECTIVE_COLUMN_EDGES = (0, 0.051, 0.112, 0.772, 0.833, 0.935, 1)
+LAYOUTS = (REQUIRED_COLUMN_EDGES, ELECTIVE_COLUMN_EDGES)
+ROW_NUMBER = re.compile(r"\d+\s*\.")
 
 
 def text_in(page, rect):
@@ -36,35 +38,54 @@ def row_boundaries(box, borders):
     return [*result, y1]
 
 
+def column_text(page, cuts, start, end):
+    columns = ((4, 5), (3, 4), (1, 2), (0, 1), (5, 6))
+    return tuple(text_in(page, pymupdf.Rect(cuts[left] - 0.5, start - 0.5,
+                                           cuts[right] + 0.5, end + 0.5)) for left, right in columns)
+
+
+def validated_rows(page, box, rows):
+    x0, y0, x1, _ = box
+    expected = ("عنواندرس", "تعدادواحد", "پیشنیاز", "همنیاز", "ردیف")
+    for template in LAYOUTS:
+        cuts = [x0 + (x1 - x0) * fraction for fraction in template]
+        fields = {start: column_text(page, cuts, start, end) for start, end, _ in rows}
+        header_end = next((start for start, values in fields.items() if ROW_NUMBER.fullmatch(values[-1])), y0)
+        if header_end <= y0:
+            continue
+        headings = [re.sub(r"[^\w]", "", value) for value in column_text(page, cuts, y0, header_end)]
+        if all(value.startswith(label) for value, label in zip(headings, expected)):
+            return {start: values for start, values in fields.items() if start >= header_end}
+    return {}
+
+
 def extract_curriculum_page(page):
-    """Keep actual row text with the heading and notes on their original page."""
+    """Keep table rows, headings and notes on their original page."""
     tables = sorted(page.find_tables().tables, key=lambda table: table.bbox[1])
     borders = [item[1] for drawing in page.get_drawings() for item in drawing["items"]
                if item[0] == "re" and item[1].height <= 2 and item[1].width >= 3]
     paragraphs = []
+    structured = 0
     top = page.rect.y0
     for table in tables:
         x0, y0, x1, y1 = table.bbox
         if y0 > top:
             paragraphs.append(text_in(page, pymupdf.Rect(page.rect.x0, top, page.rect.x1, y0)))
         bounds = row_boundaries(table.bbox, borders)
-        for start, end in zip(bounds, bounds[1:]):
-            text = text_in(page, pymupdf.Rect(x0 - 1, start - 0.5, x1 + 1, end + 0.5))
-            # The printed title/units/prerequisite cells are identifiable in this edition.
-            # Add explicit labels only when the row and its distinct cells can be read.
-            if page.number + 1 in (11, 12) and re.match(r"^\d+\s*\.", text):
-                fractions = ELECTIVE_COLUMN_EDGES if page.number + 1 == 12 and y0 > 200 else REQUIRED_COLUMN_EDGES
-                cuts = [x0 + (x1 - x0) * fraction for fraction in fractions]
-                def cell(left, right):
-                    return text_in(page, pymupdf.Rect(cuts[left] - 0.5, start - 0.5, cuts[right] + 0.5, end + 0.5))
-                title, units, prerequisite, corequisite = cell(4, 5), cell(3, 4), cell(1, 2), cell(0, 1)
-                if title and units.isdigit():
+        rows = [(start, end, text_in(page, pymupdf.Rect(x0 - 1, start - 0.5, x1 + 1, end + 0.5)))
+                for start, end in zip(bounds, bounds[1:])]
+        cells = validated_rows(page, table.bbox, rows)
+        for start, end, text in rows:
+            if start in cells:
+                title, units, prerequisite, corequisite, number = cells[start]
+                if title and units.isdecimal() and ROW_NUMBER.fullmatch(number):
                     fields = [f"درس {title}", f"تعداد واحد {units}"]
                     fields.extend(f"{label} {value}" for label, value in (
                         ("پیش‌نیاز", prerequisite), ("هم‌نیاز", corequisite)
                     ) if value)
                     text = "؛ ".join(fields) + ". " + text
+                    structured += 1
             paragraphs.append(text)
         top = y1
     paragraphs.append(text_in(page, pymupdf.Rect(page.rect.x0, top, page.rect.x1, page.rect.y1)))
-    return "\n\n".join(filter(None, paragraphs))
+    return "\n\n".join(filter(None, paragraphs)), structured

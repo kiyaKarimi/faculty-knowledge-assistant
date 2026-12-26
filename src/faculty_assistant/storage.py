@@ -127,7 +127,8 @@ class KnowledgeBase:
         if not source or len(source) > self.settings.max_source_chars:
             raise ValueError(f"طول نام منبع باید بین ۱ تا {self.settings.max_source_chars} نویسه باشد.")
         digest = sha256(data).hexdigest()
-        parsed = parse(filename, data, self.settings, warnings=warnings)
+        parsed = parse(filename, data, self.settings, warnings=warnings,
+                       source_kind=metadata.source_kind if metadata else "")
         with self.connect() as conn:
             conn.execute("BEGIN IMMEDIATE")
             row = conn.execute("SELECT version, active, metadata FROM documents WHERE source=?",

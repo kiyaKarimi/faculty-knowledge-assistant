@@ -90,6 +90,8 @@ The administration tab imports text PDFs up to 120 pages. Timetable extraction v
 
 A curriculum question naming a course can cite its unit count, prerequisite or co-requisite directly from the extracted row. An explicit dash is reported as printed. A blank field yields insufficient evidence. If active sources disagree, the answer presents the conflicting citations. These answers describe the cited document. Confirm applicability to the student's entry year separately.
 
+For other text PDFs using the supported required-course or elective table layouts, select **چارت درسی** as the document type when uploading. The parser checks column headings and row numbers on each page. Pages with no recognized course rows carry a warning. A compatible source can be indexed with its own page numbers even if the PDF does not match the known snapshot checksum.
+
 For a question with an explicit entry year, the assistant requires matching entry-year metadata on the source. It checks a requested term separately when both appear. The imported curriculum mirror has no verified entry years, so it can support document-content questions and yields insufficient evidence for cohort-specific claims.
 
 In the administration form, open the optional scope section to register an institution, term, entry years and source type for an upload. Citations identify manually registered scope. When replacing such a file, enter the new version's scope again. Leave the section blank for automatic metadata on recognized PDF snapshots.

@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pymupdf
+
 from faculty_assistant.answering import AnswerTrace, answer
 from faculty_assistant.pilot import seed_pilot
 from faculty_assistant.retrieval import rank
@@ -167,3 +169,30 @@ def test_group_followup_keeps_the_original_course_and_scope_until_revision_chang
     expired = answer(kb, "گروه ۲", section_clarification=first.section_clarification)
     assert expired.action == "clarify" and expired.section_clarification is None
     assert not expired.citations and "اسناد پس از پرسش قبلی تغییر کرده‌اند" in expired.text
+
+
+def test_new_curriculum_pdf_validates_columns_on_each_page(tmp_path):
+    with pymupdf.open() as pdf:
+        for heading, course in (("عنوان درس", "هندسه آزمایشی"), ("توضیحات", "درس نامعتبر")):
+            page = pdf.new_page()
+            edges = (60, 119, 161, 378, 414, 494, 530)
+            for y in (70, 108, 148):
+                page.draw_rect((60, y, 530, y + 0.5), fill=(0, 0, 0), width=0.1)
+            for x in edges:
+                page.draw_rect((x, 70, x + 0.5, 148), fill=(0, 0, 0), width=0.1)
+            for y, row in ((70, ("هم نیاز", "پیش نیاز", "ساعات", "تعداد واحد", heading, "ردیف")),
+                           (108, ("-", "-", "42", "3", course, "1."))):
+                for left, right, value in zip(edges, edges[1:], row):
+                    page.insert_htmlbox((left + 2, y + 5, right - 2, y + 32),
+                                        f'<p dir="rtl">{value}</p>',
+                                        css="p { font-size: 10px; text-align:center; margin:0; }")
+        data = pdf.tobytes()
+    kb = KnowledgeBase(tmp_path / "curriculum.sqlite3")
+    warnings = []
+    kb.put("چارت آزمایشی", "curriculum.pdf", data, metadata=SourceMetadata(source_kind="curriculum"),
+           warnings=warnings)
+    result = answer(kb, "طبق چارت، تعداد واحد و پیش‌نیاز درس هندسه آزمایشی چیست؟")
+    assert result.action == "answer" and "تعداد واحد 3" in result.text and "خط تیره" in result.text
+    assert [citation.chunk.page for citation in result.citations] == [1]
+    assert any("صفحهٔ 2" in issue and "ستون‌های قابل تشخیص" in issue for issue in warnings)
+    assert answer(kb, "طبق چارت درس نامعتبر چند واحد است؟").action == "abstain"
