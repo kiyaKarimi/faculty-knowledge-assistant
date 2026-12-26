@@ -18,7 +18,7 @@ def seed_pilot(kb: KnowledgeBase, manifest: Path = ROOT / "data/manifest.csv") -
         body = path.read_bytes()
         if sha256(body).hexdigest() != row["sha256"]:
             raise ValueError(f"Manifest checksum mismatch: {path.name}")
-        is_academic = row["doc_type"] in {"schedule", "curriculum"}
+        is_academic = row["doc_type"] in {"schedule", "curriculum", "regulation"}
         metadata = SourceMetadata(
             institution="دانشگاه تهران" if is_academic else "",
             faculty="مهندسی برق و کامپیوتر" if is_academic else "",

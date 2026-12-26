@@ -7,8 +7,8 @@ import unicodedata
 from .config import Settings, load_settings
 from .interfaces import Retriever
 from .storage import Chunk
+from .text import VARIANTS
 
-VARIANTS = str.maketrans("يك٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹", "یک01234567890123456789")
 STOP_WORDS = set("از به و در برای با را که این آن است چیست چه چند چقدر کدام کی کجاست شود باید می آیا هست روز زمان".split())
 
 

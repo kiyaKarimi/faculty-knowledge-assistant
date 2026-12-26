@@ -7,7 +7,8 @@ from pathlib import Path
 import sqlite3
 
 from .config import Settings, database_path, load_settings
-from .ingestion import parse
+from .ingestion import CURRICULUM_SNAPSHOT, parse
+from .timetable_pdf import PINNED, URL as TIMETABLE_URL
 
 
 @dataclass(frozen=True)
@@ -141,6 +142,21 @@ class KnowledgeBase:
             if duplicate:
                 raise ValueError(f"این فایل قبلاً با نام «{duplicate[0]}» در پایگاه دانش فعال شده است.")
             version = row[0] + 1 if row else 1
+            if metadata is None and digest == PINNED and Path(filename).suffix.lower() == ".pdf":
+                metadata = SourceMetadata(
+                    institution="دانشگاه تهران", faculty="مهندسی برق و کامپیوتر",
+                    degree="تحصیلات تکمیلی", term="۱۴۰۵–۱۴۰۶، نیمسال اول",
+                    source_url=TIMETABLE_URL, source_kind="schedule", source_status="staged_mirror",
+                    source_version_date="۱۴۰۵/۰۶/۰۴",
+                    permission_note="Derived academic facts from a public mirror.",
+                )
+            if metadata is None and digest == CURRICULUM_SNAPSHOT and Path(filename).suffix.lower() == ".pdf":
+                metadata = SourceMetadata(
+                    institution="دانشگاه تهران", faculty="مهندسی برق و کامپیوتر",
+                    degree="کارشناسی ارشد", source_kind="curriculum", source_status="staged_mirror",
+                    source_url="https://github.com/Mohammad-Khoshroo/UT-PLAN/blob/main/curriculums/CA-MSc-Curriculum-402.pdf",
+                    permission_note="Development excerpts from a public mirror. Approval and entry years unverified.",
+                )
             if metadata is None:
                 metadata = SourceMetadata(**json.loads(row[2])) if active_version else SourceMetadata()
                 if metadata.source_url or metadata.source_page is not None or metadata.source_version_date:

@@ -1,5 +1,6 @@
 from pathlib import Path
 
+from faculty_assistant.answering import answer
 from faculty_assistant.pilot import seed_pilot
 from faculty_assistant.retrieval import rank
 from faculty_assistant.storage import KnowledgeBase
@@ -27,3 +28,50 @@ def test_staged_schedule_and_curriculum_are_loaded_with_original_pages(tmp_path)
     curriculum = [doc for doc in kb.documents() if doc.metadata.source_kind == "curriculum"]
     assert {doc.metadata.source_page for doc in curriculum} == {3, 11, 12}
     assert all(doc.metadata.entry_years == "" and doc.metadata.term == "" for doc in curriculum)
+
+
+def test_staged_schedule_answers_all_requested_fields_from_one_row(tmp_path):
+    kb = KnowledgeBase(tmp_path / "answer.sqlite3")
+    for suffix in ("manifest.csv", "manifest-supplement.csv"):
+        seed_pilot(kb, CANDIDATE / suffix)
+
+    def unused_retriever(*args):
+        raise AssertionError("A question naming the course should use exact row evidence.")
+
+    result = answer(kb, "استاد، اتاق و تاریخ امتحان پردازش زبان طبیعی چیست؟", retrieve=unused_retriever)
+    citation, = result.citations
+    assert citation.chunk.source == "ut-4051-stage-p05" and citation.chunk.page == 5
+    assert all(fact in citation.quote for fact in ("دکتر فیلی", "کلاس 219", "05/10/28 صبح"))
+    assert not result.partial
+
+    note = answer(kb, "پیش‌نیاز درس ۸۱۰۱۹۶۳ چیست؟")
+    assert "فرآیند اتفاقی + DSP" in note.text
+    assert note.citations[0].chunk.page == 8
+    assert not answer(kb, "مدرس پردازش زبان طبیعی گروه 99 کیست؟").citations
+    assert not answer(kb, "سرفصل پردازش زبان طبیعی چیست؟").citations
+    partial = answer(kb, "استاد و پیش‌نیاز پردازش زبان طبیعی چیست؟")
+    assert "دکتر فیلی" in partial.text and partial.partial
+
+    kb.put("نمونهٔ ساختگی سرفصل", "syllabus.txt",
+           "در نمونهٔ ساختگی سرفصل پردازش زبان طبیعی، مدل‌سازی زبانی و برچسب‌گذاری واژگان آمده است.".encode())
+    syllabus = answer(kb, "سرفصل پردازش زبان طبیعی چیست؟")
+    assert "مدل‌سازی زبانی" in syllabus.text
+    assert {citation.chunk.source for citation in syllabus.citations} == {"نمونهٔ ساختگی سرفصل"}
+
+
+def test_staged_regulation_retains_scope_and_original_page(tmp_path):
+    kb = KnowledgeBase(tmp_path / "policy.sqlite3")
+    seed_pilot(kb, CANDIDATE / "manifest-policy.csv")
+    result = answer(kb, "مهلت حذف اضطراری کارشناسی ارشد دانشگاه تهران چقدر است؟")
+    citation, = result.citations
+    assert "یک هفته" in citation.quote
+    assert citation.chunk.page == 2
+    assert citation.chunk.metadata.source_kind == "regulation"
+    assert citation.chunk.metadata.source_url.startswith("https://academics.ut.ac.ir/")
+    assert not answer(kb, "مهلت حذف اضطراری کارشناسی ارشد دانشگاه صنعتی شریف چقدر است؟").citations
+
+    def unexpected_generate(prompt):
+        raise AssertionError("Only the institution name matched. There is no evidence about transit fares.")
+
+    result = answer(kb, "قیمت بلیت مترو دانشگاه تهران چقدر است؟", generate=unexpected_generate)
+    assert not result.citations and not result.invalid

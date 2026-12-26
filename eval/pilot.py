@@ -12,6 +12,7 @@ import unicodedata
 
 from faculty_assistant.answering import Answer, answer, llm_from_env
 from faculty_assistant.config import ROOT, load_settings
+from faculty_assistant.embeddings import hybrid_retriever
 from faculty_assistant.pilot import seed_pilot
 from faculty_assistant.retrieval import VARIANTS, rank
 from faculty_assistant.storage import KnowledgeBase
@@ -36,7 +37,10 @@ def covered(gold, chunk, text=None):
 def measure(kb, method, case, generate=None):
     start = perf_counter()
     chunks = kb.chunks()
-    hits = rank(case["question"], chunks, method, 10, settings=kb.settings)
+    if method == "hybrid":
+        hits = hybrid_retriever(kb.settings)(case["question"], chunks, 10)
+    else:
+        hits = rank(case["question"], chunks, method, 10, settings=kb.settings)
     model_error = None
     try:
         result = answer(kb, case["question"], method, generate)
@@ -130,6 +134,7 @@ def main():
     parser.add_argument("--id", action="append", help="Run a pilot question by ID. Repeat to select multiple questions.")
     parser.add_argument("--llm", action="store_true", help="Use the configured model endpoint.")
     parser.add_argument("--compare-chunking", action="store_true", help="Run a second configuration on this development-only data")
+    parser.add_argument("--hybrid", action="store_true", help="Also evaluate configured E5 embeddings fused with BM25")
     args = parser.parse_args()
     raw = QUESTIONS.read_bytes()
     questions = [json.loads(row) for row in raw.decode("utf-8").splitlines()]
@@ -148,7 +153,8 @@ def main():
     with TemporaryDirectory() as location:
         for name, config in variants.items():
             bucket = {"chunk_words": config.chunk_words, "chunk_overlap_words": config.chunk_overlap_words, "methods": {}}
-            for method in ("bm25", "char3"):
+            methods = ("bm25", "char3", "hybrid") if args.hybrid else ("bm25", "char3")
+            for method in methods:
                 kb = KnowledgeBase(Path(location) / f"{name}-{method}.sqlite3", settings=config)
                 start = perf_counter()
                 seed_pilot(kb)

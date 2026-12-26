@@ -61,7 +61,7 @@ def load_settings() -> Settings:
         raise ValueError(f"{path}: chunk overlap must be shorter than a chunk.")
     if not 0 < values["bm25_b"] <= 1 or not 0 < values["extract_min_coverage"] <= 1:
         raise ValueError(f"{path}: ratios must be between zero and one.")
-    if values["retrieval_method"] not in {"bm25", "char3"}:
+    if values["retrieval_method"] not in {"bm25", "char3", "hybrid"}:
         raise ValueError(f"{path}: unknown retrieval method.")
     if values["llm_min_excerpt_chars"] > values["llm_max_excerpt_chars"]:
         raise ValueError(f"{path}: invalid excerpt length limits.")
@@ -80,6 +80,16 @@ def load_model_settings() -> ModelSettings | None:
     env = local_environment()
     base = env.get("LLM_BASE_URL") or env.get("FACULTY_LLM_URL")
     model = env.get("LLM_MODEL") or env.get("FACULTY_LLM_MODEL")
+    key = env.get("LLM_API_KEY") or env.get("FACULTY_LLM_API_KEY")
+    return endpoint(base, model, key)
+
+
+def load_embedding_settings() -> ModelSettings | None:
+    env = local_environment()
+    return endpoint(env.get("EMBEDDING_BASE_URL"), env.get("EMBEDDING_MODEL"), env.get("EMBEDDING_API_KEY"))
+
+
+def endpoint(base: str | None, model: str | None, api_key: str | None) -> ModelSettings | None:
     if not base and not model:
         return None
     if not base or not model:
@@ -87,4 +97,4 @@ def load_model_settings() -> ModelSettings | None:
     url = urlsplit(base)
     if url.scheme not in {"http", "https"} or not url.hostname or url.username or url.query or url.fragment:
         raise ValueError("نشانی سرور مدل معتبر نیست.")
-    return ModelSettings(base, model, env.get("LLM_API_KEY") or env.get("FACULTY_LLM_API_KEY"))
+    return ModelSettings(base, model, api_key)

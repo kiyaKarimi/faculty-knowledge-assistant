@@ -3,7 +3,7 @@ import json
 import streamlit as st
 
 from faculty_assistant.answering import answer, llm_from_env
-from faculty_assistant.config import ROOT, local_environment
+from faculty_assistant.config import ROOT, load_embedding_settings, local_environment
 from faculty_assistant.storage import KnowledgeBase
 
 st.set_page_config(page_title="دستیار دانش دانشکده", page_icon="📚")
@@ -34,7 +34,13 @@ with qa:
     with st.form("ask"):
         question = st.text_input("پرسش فارسی", max_chars=kb.settings.max_question_chars, placeholder="پیش‌نیاز یادگیری عمیق چیست؟")
         labels = {"bm25": "BM25 · واژه‌ها", "char3": "شباهت سه‌حرفی"}
-        method = st.selectbox("روش بازیابی", list(labels), index=list(labels).index(kb.settings.retrieval_method), format_func=labels.__getitem__)
+        try:
+            if load_embedding_settings():
+                labels["hybrid"] = "ترکیبی · بردار چندزبانه و BM25"
+        except ValueError as exc:
+            st.error(str(exc))
+        default = kb.settings.retrieval_method if kb.settings.retrieval_method in labels else "bm25"
+        method = st.selectbox("روش بازیابی", list(labels), index=list(labels).index(default), format_func=labels.__getitem__)
         ask = st.form_submit_button("پاسخ را پیدا کن", type="primary")
     if ask:
         try:

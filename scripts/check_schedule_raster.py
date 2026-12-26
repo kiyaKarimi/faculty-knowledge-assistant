@@ -12,7 +12,7 @@ import unicodedata
 import pymupdf
 from PIL import Image
 
-from stage_tehran_schedule import PINNED, normalize, rows_for_page
+from faculty_assistant.timetable_pdf import PINNED, normalize, rows_for_page
 
 FIELDS = {18: "title", 14: "instructor", 0: "note"}
 DPI = 290

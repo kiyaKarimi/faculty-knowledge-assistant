@@ -41,6 +41,19 @@ def test_pdf_page_and_version(kb):
     assert (chunk.page, chunk.version, chunk.text) == (2, 1, "Faculty rules")
 
 
+def test_pdf_limit_accepts_104_pages_with_original_pagination(kb):
+    import pymupdf
+
+    with pymupdf.open() as pdf:
+        for _ in range(104):
+            page = pdf.new_page()
+        page.insert_text((40, 50), "Faculty rules on the last page")
+        blob = pdf.tobytes()
+    kb.put("Long PDF", "rules.pdf", blob)
+    chunk, = kb.chunks()
+    assert (chunk.page, chunk.text) == (104, "Faculty rules on the last page")
+
+
 def test_replace_delete_restore_and_invalid_update(kb):
     original = kb.put("تقویم", "old.txt", "مهلت اعتراض نمره تا ۲۵ خرداد است.".encode())
     with pytest.raises(ValueError):

@@ -11,7 +11,7 @@ PDF / TXT / Markdown
                                                 -> optional LLM evidence selector
 ```
 
-The SQLite revision changes in the transaction that changes the document. An answer assembled from an obsolete snapshot is discarded. Existing SQLite databases gain the source metadata column on first open. Source records can carry institution, faculty, degree, entry years, term, URL, source type, verification status and permission notes. The trial loader records page-level provenance for manually checked rows. Institution-aware query filtering is still under development.
+The SQLite revision changes in the transaction that changes the document. An answer assembled from an obsolete snapshot is discarded. Source records can carry institution, faculty, degree, entry years, term, URL, source type, verification status and permission notes. The trial loader retains original page references, and institution and period constraints are applied before retrieval.
 
 ## Run locally
 
@@ -41,6 +41,14 @@ Use a new SQLite path for a blank knowledge base. The defaults are in [configs/d
 
 Extractive mode and the lexical baselines run on CPU. For optional model-backed evidence selection, configure a Chat Completions endpoint with JSON mode and set `LLM_BASE_URL` and `LLM_MODEL` in `.env`. Add `LLM_API_KEY` only if the endpoint requires it. Older `FACULTY_LLM_*` environment variable names are also accepted. A remote endpoint receives the question and retrieved excerpts. The prototype was evaluated with the quantized [Qwen Instruct model](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF) under Apache-2.0 and [llama.cpp](https://github.com/ggml-org/llama.cpp/releases/tag/b7747). A local endpoint requires no API payment.
 
+For optional hybrid retrieval, configure an OpenAI-compatible embeddings endpoint serving multilingual E5 and set `EMBEDDING_BASE_URL` and `EMBEDDING_MODEL`. The app sends E5's `query:` and `passage:` inputs to that endpoint. Choose the hybrid option in Streamlit once the endpoint is configured. A local example using a [quantized multilingual E5 small model](https://huggingface.co/keisuke-miyako/multilingual-e5-small-gguf-q8_0) with llama.cpp follows.
+
+```text
+llama-server -m multilingual-e5-small-Q8_0.gguf --alias faculty-e5 --host 127.0.0.1 --port 11436 --embedding --pooling mean --ctx-size 4096 --parallel 1
+```
+
+In `.env`, set `EMBEDDING_BASE_URL=http://127.0.0.1:11436/v1` and `EMBEDDING_MODEL=faculty-e5`. BM25 is the default based on the development comparison.
+
 The documents in `data/demo/` and questions in `eval/questions.json` were written for this project and may be reused to reproduce the demo. Consult the [source plan](docs/SOURCE_INTEGRATION_FA.md) for the university documents, supplementary sources and their licenses. PDF parsing uses PyMuPDF (AGPL or a commercial license from Artifex). Review the [upstream licensing terms](https://pymupdf.readthedocs.io/en/latest/about.html) before distributing a packaged application. Page warnings flag unreadable or table-formatted extraction. Scanned PDFs require OCR. The local demo's administration tab has no authentication.
 
 ## University of Tehran pilot
@@ -61,11 +69,14 @@ The question page exposes source URLs and the original PDF page on citations. Th
 Use a fresh SQLite database to inspect the staged extracts. This keeps the expanded timetable separate from the existing development pilot.
 
 ```text
-python -m faculty_assistant.pilot --db .runtime/tehran-expanded.sqlite3 --manifest data/tehran-expanded/manifest.csv --manifest data/tehran-expanded/manifest-supplement.csv
+python -m faculty_assistant.pilot --db .runtime/tehran-expanded.sqlite3 --manifest data/tehran-expanded/manifest.csv --manifest data/tehran-expanded/manifest-supplement.csv --manifest data/tehran-expanded/manifest-policy.csv
 ```
 
-This combines the timetable, two Architecture MSc curriculum excerpts and RISC-V notes. The [staging log](reports/runs/m4-staging.md) lists the unresolved fields. Curriculum applicability, individual timetable rows and the mirror provenance require custodian review before a corpus freeze.
+This combines the timetable, three Architecture MSc curriculum development excerpts, RISC-V notes, and three summaries from the university's published education procedures. Set `FACULTY_DB=.runtime/tehran-expanded.sqlite3` before starting Streamlit to use the same database. The [freeze checklist](docs/BENCHMARK_FREEZE_CHECKLIST.md) tracks independent sign-off and outstanding scope decisions.
 
+The administration tab supports direct upload of the pinned 10-page University of Tehran timetable PDF and retains original row and page boundaries. The recognized 104-page curriculum PDF imports its development excerpts from pages 3, 11 and 12. The general PDF limit is 120 pages. For other schedule layouts the app flags pages that need manual staging.
+
+## Verification
 
 Run in the project virtual environment:
 
@@ -73,11 +84,12 @@ Run in the project virtual environment:
 python -m pytest -q
 python eval/run.py
 python eval/run.py --llm
+python eval/pilot.py --hybrid
 ```
 
-The last command requires a configured model endpoint. The old fictional evaluation is a regression fixture. See the [initial evaluation report](eval/REPORT.md) and [saved milestone run](reports/runs/m1-verification.txt). Results on the university corpus and a frozen independent test set will be reported when available.
+The model and hybrid commands require their respective local or remote endpoints. The fictional and pilot evaluations are development fixtures. See the [development verification report](docs/DEVELOPMENT_VERIFICATION_FA.md) and [initial evaluation report](eval/REPORT.md). The independent benchmark awaits a custodian and reviewer.
 
-An alternate package index can be selected with `PIP_INDEX_URL`. Future embedding work can use a locally populated `HF_HOME` cache. The current implementation does not need a model hub connection at runtime.
+An alternate package index can be selected with `PIP_INDEX_URL`. The application can run offline with local model files and endpoints.
 
 ## معرفی فارسی
 

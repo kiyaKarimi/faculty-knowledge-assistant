@@ -7,7 +7,7 @@ bm25_b: 0.75
 max_question_chars: 500
 max_source_chars: 160
 max_file_mib: 10
-max_pdf_pages: 100
+max_pdf_pages: 120
 max_document_chars: 500000
 chunk_words: 180
 chunk_overlap_words: 25

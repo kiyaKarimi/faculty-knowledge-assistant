@@ -7,15 +7,18 @@ from time import perf_counter
 
 from faculty_assistant.answering import Answer, answer, llm_from_env
 from faculty_assistant.demo import seed
+from faculty_assistant.embeddings import hybrid_retriever
 from faculty_assistant.retrieval import rank
 from faculty_assistant.storage import KnowledgeBase
 
 
 def run(kb, questions, method, generate):
     rows = []
+    hybrid = hybrid_retriever(kb.settings) if method == "hybrid" else None
     for case in questions:
         started = perf_counter()
-        ranked = rank(case["question"], kb.chunks(), method, limit=3)
+        ranked = (hybrid(case["question"], kb.chunks(), 3) if hybrid
+                  else rank(case["question"], kb.chunks(), method, limit=3))
         model_error = None
         try:
             result = answer(kb, case["question"], method, generate)
@@ -72,6 +75,7 @@ def lifecycle(kb):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--llm", action="store_true", help="Use the configured LLM instead of the extractive baseline")
+    parser.add_argument("--hybrid", action="store_true", help="Also evaluate configured E5 embeddings fused with BM25")
     args = parser.parse_args()
     generate = llm_from_env() if args.llm else None
     if args.llm and not generate:
@@ -80,7 +84,8 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         kb = KnowledgeBase(Path(directory) / "eval.sqlite3")
         seed(kb)
-        results = {method: run(kb, questions, method, generate) for method in ("bm25", "char3")}
+        methods = ("bm25", "char3", "hybrid") if args.hybrid else ("bm25", "char3")
+        results = {method: run(kb, questions, method, generate) for method in methods}
         results["lifecycle_extractive"] = lifecycle(kb)
     print(json.dumps(results, ensure_ascii=False, indent=2))
 
