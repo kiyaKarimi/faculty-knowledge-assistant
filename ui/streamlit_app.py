@@ -1,4 +1,5 @@
 import json
+from html import escape
 
 import streamlit as st
 
@@ -77,7 +78,18 @@ with qa:
                             st.caption("دادهٔ موقت از آینهٔ عمومی · نیازمند ممیزی کامل و تأیید دامنه")
                         elif chunk.metadata.source_status == "unverified_replacement":
                             st.caption("سند جایگزین · مأخذ و شمارهٔ صفحهٔ نسخهٔ پیشین اعتبار ندارند.")
-                        st.text(chunk.text)
+                        before, evidence, after = chunk.text.partition(citation.quote) if citation.quote else ("", "", "")
+                        if evidence:
+                            st.caption("عبارت پشتیبان در متن نمایه‌شده")
+                            st.html(
+                                '<div dir="auto" style="white-space:pre-wrap;overflow-wrap:anywhere">'
+                                f'{escape(before)}<mark>{escape(evidence)}</mark>{escape(after)}</div>'
+                            )
+                        else:
+                            st.caption("گزیدهٔ استناد")
+                            st.text(citation.quote)
+                            st.caption("متن نمایه‌شده")
+                            st.text(chunk.text)
             else:
                 st.info(result.message)
         except (ValueError, RuntimeError) as exc:
