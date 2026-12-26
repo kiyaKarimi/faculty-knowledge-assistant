@@ -49,6 +49,8 @@ llama-server -m qwen2.5-3b-instruct-q4_k_m.gguf --alias faculty-qwen3b --host 12
 
 Set `LLM_BASE_URL=http://127.0.0.1:11435/v1` and `LLM_MODEL=faculty-qwen3b`. CPU response time varies with the question and machine. The default configuration uses direct evidence extraction.
 
+With a model configured, questions answerable from matching timetable rows still use the original source excerpts. The model selects evidence for other eligible questions from a bounded prompt. If the endpoint fails or produces invalid citations, Streamlit displays a warning and checks the same document snapshot directly. A valid model abstention is shown as insufficient evidence.
+
 For optional hybrid retrieval, configure an OpenAI-compatible embeddings endpoint serving multilingual E5 and set `EMBEDDING_BASE_URL` and `EMBEDDING_MODEL`. The app sends E5's `query:` and `passage:` inputs to that endpoint. Choose the hybrid option in Streamlit once the endpoint is configured. A local example using a [quantized multilingual E5 small model](https://huggingface.co/keisuke-miyako/multilingual-e5-small-gguf-q8_0) with llama.cpp follows.
 
 ```text
@@ -93,9 +95,18 @@ python -m pytest -q
 python eval/run.py
 python eval/run.py --llm
 python eval/pilot.py --hybrid
+python eval/pilot.py --llm --method bm25
 ```
 
-The model and hybrid commands require their respective local or remote endpoints. The fictional and pilot evaluations are development fixtures. See the [development verification report](docs/DEVELOPMENT_VERIFICATION_FA.md) and [initial evaluation report](eval/REPORT.md). The independent benchmark awaits a custodian and reviewer.
+The model and hybrid commands require their respective local or remote endpoints. The model-enabled evaluation counts actual model calls and matches resolved from structured evidence. It leaves recovery disabled so endpoint and citation errors remain visible. The fictional and pilot evaluations are development fixtures. See the [development verification report](docs/DEVELOPMENT_VERIFICATION_FA.md) and [initial evaluation report](eval/REPORT.md). The independent benchmark awaits a custodian and reviewer.
+
+After the freeze, the custodian can capture the real answer path with the following command in their own workspace.
+
+```text
+python eval/custodian_run.py --questions QUESTIONS.jsonl --db FROZEN.sqlite3 --out RUN.json --method bm25
+```
+
+Each input line contains the two strings `id` and `question`. The output contains ranked passages, scoped candidate IDs, model input when enabled, returned citations, latency, answer action, and hashes of the question file and active corpus. It uses a read-only copy of the supplied SQLite snapshot. Keep the output with the custodian because it contains questions and evidence text. Use `--system-ref` to identify a locked source archive without Git metadata. Add `--llm` only for an endpoint approved to receive those questions. The capture records system output for later independent grading.
 
 An alternate package index can be selected with `PIP_INDEX_URL`. The application can run offline with local model files and endpoints.
 

@@ -115,3 +115,27 @@ def test_change_during_llm_call_discards_old_result(kb):
     result = answer(kb, "مهلت اعتراض نمره", generate=fake)
     assert not result.citations
     assert "تغییر کردند" in result.text
+
+
+def test_model_timeout_fallback_preserves_snapshot_and_valid_abstention(kb):
+    question = "مهلت اعتراض نمره"
+    doc = kb.put("تقویم", "old.txt", "مهلت اعتراض نمره تا ۲۵ خرداد است.".encode())
+
+    def unavailable(prompt):
+        raise RuntimeError("model unavailable")
+
+    with pytest.raises(RuntimeError, match="model unavailable"):
+        answer(kb, question, generate=unavailable)
+    fallback = answer(kb, question, generate=unavailable, fallback_on_model_error=True)
+    assert fallback.mode == "extractive_fallback" and fallback.notice
+    assert "۲۵ خرداد" in fallback.text
+
+    absent = answer(kb, question, generate=lambda _: '{"ids":[]}', fallback_on_model_error=True)
+    assert absent.mode == "model" and not absent.citations and not absent.notice
+
+    def removed(prompt):
+        kb.delete(doc.source, doc.version)
+        return "invalid output"
+
+    stale = answer(kb, question, generate=removed, fallback_on_model_error=True)
+    assert not stale.citations and "تغییر کردند" in stale.text

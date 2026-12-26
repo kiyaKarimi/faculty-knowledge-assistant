@@ -24,7 +24,7 @@ def run(kb, questions, method, generate):
             result = answer(kb, case["question"], method, generate)
         except RuntimeError as exc:
             model_error = str(exc)
-            result = Answer(message=model_error)
+            result = Answer(message=model_error, invalid=True, mode="model")
         expected = set(case["sources"])
         cited = {citation.chunk.source for citation in result.citations}
         retrieved = {chunk.source for chunk, _ in ranked}
@@ -34,7 +34,7 @@ def run(kb, questions, method, generate):
             "facts_present": all(fact in result.text for fact in case["facts"]),
             "sources_match": not model_error and not result.invalid and cited == expected,
             "abstained": not cited and not model_error and not result.invalid,
-            "invalid_output": result.invalid, "error": model_error, "answer": result.text,
+            "invalid_output": result.invalid, "error": model_error, "answer": result.text, "answer_mode": result.mode,
             "ms": round((perf_counter() - started) * 1000, 1),
         })
     eligible = [r for r in rows if r["expected"]]
@@ -47,6 +47,8 @@ def run(kb, questions, method, generate):
         "multi_document_pass": sum(r["sources_match"] and r["facts_present"] for r in multi) / len(multi),
         "abstention": sum(r["abstained"] for r in missing) / len(missing),
         "invalid_outputs": sum(r["invalid_output"] for r in rows),
+        "model_calls": sum(r["answer_mode"] == "model" for r in rows),
+        "structured_cases": sum(r["answer_mode"] == "structured" for r in rows),
         "mean_ms": round(sum(r["ms"] for r in rows) / len(rows), 1),
         "cases": rows,
     }

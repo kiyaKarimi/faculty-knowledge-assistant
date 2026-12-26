@@ -27,11 +27,17 @@ def test_pilot_question_combines_university_and_learning_sources(tmp_path):
     response = answer(kb, "زمان کلاس یادگیری ماشین در جدول چیست و F1 از دقت و بازیابی چطور ساخته می‌شود؟")
     assert "۱۰:۳۰ تا ۱۲:۰۰" in response.text and "میانگین هارمونیک" in response.text
     assert {c.chunk.source for c in response.citations} == {"ut-4051-p5", "sklearn-f1"}
-    bert = answer(kb, "استاد پردازش زبان طبیعی کیست و BERT به چه بافتی نگاه می‌کند؟")
+    def unnecessary_model(prompt):
+        raise AssertionError("A timetable and a directly supported technical fact need no model call.")
+
+    bert = answer(kb, "استاد پردازش زبان طبیعی کیست و BERT به چه بافتی نگاه می‌کند؟",
+                  generate=unnecessary_model)
+    assert bert.mode == "structured"
     assert "دکتر فیلی" in bert.text and "بافت چپ و راست" in bert.text
     assert {c.chunk.source for c in bert.citations} == {"ut-4051-p5", "d2l-bert"}
+    learning = next(chunk for chunk in kb.chunks() if chunk.source == "d2l-bert")
     reference = answer(kb, "رفرنس رسمی امتحان پردازش زبان طبیعی نزد دکتر فیلی کدام کتاب است؟",
-                       generate=lambda _: '{"ids":[1]}')
+                       generate=unnecessary_model, retrieve=lambda *_: [(learning, 1.0)])
     assert not reference.citations and not reference.invalid
 
 

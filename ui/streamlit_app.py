@@ -30,7 +30,8 @@ with qa:
     except ValueError as exc:
         st.error(str(exc))
         generator = None
-    st.caption("پاسخ‌گو: مدل زبانی" if generator else "پاسخ‌گو: گزیدهٔ مستقیم از سند")
+    st.caption("پاسخ‌گو: شواهد ساختاریافته و انتخاب شاهد با مدل زبانی" if generator
+               else "پاسخ‌گو: گزیدهٔ مستقیم از سند")
     with st.form("ask"):
         question = st.text_input("پرسش فارسی", max_chars=kb.settings.max_question_chars, placeholder="پیش‌نیاز یادگیری عمیق چیست؟")
         labels = {"bm25": "BM25 · واژه‌ها", "char3": "شباهت سه‌حرفی"}
@@ -45,7 +46,9 @@ with qa:
     if ask:
         try:
             with st.spinner("در حال بررسی منابع…"):
-                result = answer(kb, question, method, generator)
+                result = answer(kb, question, method, generator, fallback_on_model_error=True)
+            if result.notice:
+                st.warning(result.notice)
             if result.citations:
                 st.text(result.text)
                 st.subheader("منابع")
@@ -127,9 +130,9 @@ with admin:
 with evaluation:
     st.subheader("نتایج آزمون توسعه")
     st.caption("این نتایج از اجرای ثبت‌شده‌اند. مجموعهٔ آزمون نهایی و داوری انسانی هنوز آماده نشده‌اند.")
-    saved_run = ROOT / "reports/runs/m3-pilot.json"
-    if not saved_run.exists():
-        saved_run = ROOT / "reports/runs/m2-pilot.json"
+    saved_run = next((ROOT / "reports/runs" / name
+                      for name in ("m5-pilot.json", "m3-pilot.json", "m2-pilot.json")
+                      if (ROOT / "reports/runs" / name).is_file()), ROOT / "reports/runs/m5-pilot.json")
     try:
         results = json.loads(saved_run.read_text(encoding="utf-8"))
         methods = results["runs"]["configured"]["methods"]

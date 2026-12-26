@@ -46,7 +46,7 @@ def measure(kb, method, case, generate=None):
         result = answer(kb, case["question"], method, generate)
     except RuntimeError as error:
         model_error = str(error)
-        result = Answer(message=model_error, invalid=True)
+        result = Answer(message=model_error, invalid=True, mode="model")
     elapsed = (perf_counter() - start) * 1000
     gold = case["gold_evidence"]
     remaining = set(range(len(gold)))
@@ -71,7 +71,7 @@ def measure(kb, method, case, generate=None):
     return {
         "id": case["id"], "category": case["category"], "question": case["question"],
         "answerable": case["answerable"], "answered": bool(result.citations), "answer": result.text,
-        "valid_output": not result.invalid, "model_error": model_error,
+        "valid_output": not result.invalid, "model_error": model_error, "answer_mode": result.mode,
         "practical_pass": (fact_matches == len(checks) and credited == len(gold)
                            and all(source_checks) and (not case.get("partial") or partial_notice))
         if gold else not result.citations and not result.invalid,
@@ -104,6 +104,8 @@ def summarize(rows):
         "abstention_f1": round(2 * correct_refusals / (negatives + refusals), 4) if negatives + refusals else None,
         "false_answers_unanswerable": sum(not r["answerable"] and r["answered"] for r in rows),
         "invalid_outputs": sum(not r["valid_output"] for r in rows),
+        "model_calls": sum(r["answer_mode"] == "model" for r in rows),
+        "structured_cases": sum(r["answer_mode"] == "structured" for r in rows),
         "over_refusals": refusals - correct_refusals,
         "p50_ms": times[ceil(0.5 * len(times)) - 1], "p95_ms": times[ceil(0.95 * len(times)) - 1],
     }
@@ -135,6 +137,8 @@ def main():
     parser.add_argument("--llm", action="store_true", help="Use the configured model endpoint.")
     parser.add_argument("--compare-chunking", action="store_true", help="Run a second configuration on this development-only data")
     parser.add_argument("--hybrid", action="store_true", help="Also evaluate configured E5 embeddings fused with BM25")
+    parser.add_argument("--method", action="append", choices=("bm25", "char3", "hybrid"),
+                        help="Evaluate only the selected retrieval methods. Repeat to select more than one.")
     args = parser.parse_args()
     raw = QUESTIONS.read_bytes()
     questions = [json.loads(row) for row in raw.decode("utf-8").splitlines()]
@@ -145,7 +149,12 @@ def main():
     generate = llm_from_env() if args.llm else None
     if args.llm and generate is None:
         parser.error("--llm requires a configured model endpoint")
-    result = {"answer_mode": "llm" if generate else "extractive", "scope": "development_pilot_unreviewed", "questions_sha256": sha256(raw).hexdigest(), "runs": {}}
+    result = {"answer_mode": "model_enabled" if generate else "extractive",
+              "scope": "development_pilot_unreviewed",
+              "questions_sha256": sha256(raw).hexdigest(), "runs": {}}
+    methods = list(dict.fromkeys(args.method or ("bm25", "char3")))
+    if args.hybrid and "hybrid" not in methods:
+        methods.append("hybrid")
     settings = load_settings()
     variants = {"configured": settings}
     if args.compare_chunking:
@@ -153,7 +162,6 @@ def main():
     with TemporaryDirectory() as location:
         for name, config in variants.items():
             bucket = {"chunk_words": config.chunk_words, "chunk_overlap_words": config.chunk_overlap_words, "methods": {}}
-            methods = ("bm25", "char3", "hybrid") if args.hybrid else ("bm25", "char3")
             for method in methods:
                 kb = KnowledgeBase(Path(location) / f"{name}-{method}.sqlite3", settings=config)
                 start = perf_counter()
