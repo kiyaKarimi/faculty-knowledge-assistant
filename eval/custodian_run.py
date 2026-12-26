@@ -84,14 +84,9 @@ def make_record(kb, item, method, retrieve, generate, snapshot):
     except (RuntimeError, ValueError) as exc:
         diagnostic_error = str(exc)
     if result.invalid:
-        action = "error"
         error = error or result.message
-    elif result.partial:
-        action = "partial"
-    else:
-        action = "answer" if result.citations else "abstain"
     return {
-        **item, "action": action, "answer_mode": result.mode, "answer": result.text,
+        **item, "action": result.action, "answer_mode": result.mode, "answer": result.text,
         "error": error, "revision": trace.revision, "elapsed_ms": round(elapsed, 2),
         "unscoped_diagnostic_ranking": before_scope, "unscoped_diagnostic_error": diagnostic_error,
         "scoped_chunk_ids": trace.scoped_chunk_ids, "retrieval_query": trace.retrieval_query,

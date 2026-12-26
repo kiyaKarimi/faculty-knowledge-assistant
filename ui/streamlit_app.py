@@ -50,7 +50,10 @@ with qa:
             if result.notice:
                 st.warning(result.notice)
             if result.citations:
-                st.text(result.text)
+                if result.action == "conflict":
+                    st.warning(result.text)
+                else:
+                    st.text(result.text)
                 st.subheader("منابع")
                 for i, citation in enumerate(result.citations, start=1):
                     chunk = citation.chunk

@@ -31,11 +31,22 @@ class Answer:
     partial: bool = False
     mode: str = "extractive"
     notice: str = ""
+    followup: str | None = None
+
+    @property
+    def action(self) -> str:
+        if self.invalid:
+            return "error"
+        if self.followup:
+            return self.followup
+        if self.partial and self.citations:
+            return "partial"
+        return "answer" if self.citations else "abstain"
 
     @property
     def text(self) -> str:
         lines = [f"{citation.quote} [{i}]" for i, citation in enumerate(self.citations, start=1)]
-        if not lines or self.partial:
+        if not lines or self.partial or self.followup:
             lines.append(self.message)
         return "\n".join(lines)
 
@@ -214,7 +225,7 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
     _, *technical = TECHNICAL_PART.split(normalized_question, maxsplit=1)
     method = method or settings.retrieval_method
     chunks = []
-    if structured is None or technical:
+    if structured is None or (technical and not (structured.clarify_groups or structured.conflict)):
         retriever = retrieve or (hybrid_retriever(settings) if method == "hybrid"
                                  else lexical_retriever(method, settings))
         search = technical[0] if structured is not None else question
@@ -236,17 +247,25 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
             trace.ranked_chunks = ranked_chunks
     query = set(tokens(question))
     if structured is not None:
-        selected, partial = structured
-        citations = tuple(Citation(chunk, quote) for chunk, quote in selected)
+        citations = tuple(Citation(chunk, quote) for chunk, quote in structured.rows)
         if trace is not None:
             trace.structured_candidates.extend(citations)
-        if technical and citations:
-            extra = extract_learning(technical[0], chunks)
-            citations += extra.citations
-            partial |= not extra.citations
-        result = Answer(citations, mode="structured")
-        if partial and citations:
-            result = replace(result, partial=True, message="برای همهٔ بخش‌های پرسش شواهد کافی پیدا نشد.")
+        if structured.clarify_groups:
+            choices = "، ".join(structured.clarify_groups)
+            result = Answer(mode="structured", followup="clarify",
+                            message=f"پاسخ به گروه درس بستگی دارد. لطفاً نام درس و شمارهٔ گروه را مشخص کنید ({choices}).")
+        elif structured.conflict:
+            result = Answer(citations, mode="structured", followup="conflict",
+                            message="منابع فعال برای این درس و گروه مقادیر متفاوتی ثبت کرده‌اند. شواهد پایین را بررسی کنید.")
+        else:
+            partial = structured.missing
+            if technical and citations:
+                extra = extract_learning(technical[0], chunks)
+                citations += extra.citations
+                partial |= not extra.citations
+            result = Answer(citations, mode="structured")
+            if partial and citations:
+                result = replace(result, partial=True, message="برای همهٔ بخش‌های پرسش شواهد کافی پیدا نشد.")
     elif not chunks or (method != "hybrid" and not query & set(tokens(" ".join(c.text for c in chunks)))):
         return Answer()
     elif units_question := COURSE_UNITS_QUESTION.search(normalized_question):
@@ -309,6 +328,6 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
                              notice="مدل پاسخ معتبر نداد. شواهد به‌صورت مستقیم از اسناد بررسی شد.")
     else:
         result = direct_answer(question, chunks, settings)
-    if result.citations and kb.index_revision() != revision:
+    if (result.citations or result.action == "clarify") and kb.index_revision() != revision:
         return Answer(message="اسناد هنگام پاسخ تغییر کردند. پرسش را دوباره بفرستید.")
     return result

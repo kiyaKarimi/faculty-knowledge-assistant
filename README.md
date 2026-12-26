@@ -51,6 +51,8 @@ Set `LLM_BASE_URL=http://127.0.0.1:11435/v1` and `LLM_MODEL=faculty-qwen3b`. CPU
 
 With a model configured, questions answerable from matching timetable rows still use the original source excerpts. The model selects evidence for other eligible questions from a bounded prompt. If the endpoint fails or produces invalid citations, Streamlit displays a warning and checks the same document snapshot directly. A valid model abstention is shown as insufficient evidence.
 
+When the requested fields differ across groups of one course, an unspecified group prompts a clarification. You can ask again with the course name and group number, or explicitly ask about several groups. If records with the same institution, term, course, group and track disagree on a requested field, the interface displays the conflicting excerpts with their source references.
+
 For optional hybrid retrieval, configure an OpenAI-compatible embeddings endpoint serving multilingual E5 and set `EMBEDDING_BASE_URL` and `EMBEDDING_MODEL`. The app sends E5's `query:` and `passage:` inputs to that endpoint. Choose the hybrid option in Streamlit once the endpoint is configured. A local example using a [quantized multilingual E5 small model](https://huggingface.co/keisuke-miyako/multilingual-e5-small-gguf-q8_0) with llama.cpp follows.
 
 ```text

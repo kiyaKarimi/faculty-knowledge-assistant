@@ -33,7 +33,7 @@ def run(kb, questions, method, generate):
             "recall_at_3": len(expected & retrieved) / len(expected) if expected else None,
             "facts_present": all(fact in result.text for fact in case["facts"]),
             "sources_match": not model_error and not result.invalid and cited == expected,
-            "abstained": not cited and not model_error and not result.invalid,
+            "abstained": result.action == "abstain",
             "invalid_output": result.invalid, "error": model_error, "answer": result.text, "answer_mode": result.mode,
             "ms": round((perf_counter() - started) * 1000, 1),
         })

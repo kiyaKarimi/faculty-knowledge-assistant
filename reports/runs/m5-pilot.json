@@ -24,8 +24,8 @@
             "model_calls": 0,
             "structured_cases": 11,
             "over_refusals": 0,
-            "p50_ms": 14.61,
-            "p95_ms": 42.11
+            "p50_ms": 4.06,
+            "p95_ms": 9.89
           },
           "categories": {
             "colloquial": {
@@ -44,8 +44,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 64.39,
-              "p95_ms": 64.39
+              "p50_ms": 6.86,
+              "p95_ms": 6.86
             },
             "conflicting_schedule": {
               "questions": 1,
@@ -63,8 +63,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 19.38,
-              "p95_ms": 19.38
+              "p50_ms": 4.06,
+              "p95_ms": 4.06
             },
             "course_code": {
               "questions": 1,
@@ -82,8 +82,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 12.29,
-              "p95_ms": 12.29
+              "p50_ms": 3.28,
+              "p95_ms": 3.28
             },
             "formal": {
               "questions": 1,
@@ -101,8 +101,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 28.9,
-              "p95_ms": 28.9
+              "p50_ms": 6.14,
+              "p95_ms": 6.14
             },
             "multi_document": {
               "questions": 3,
@@ -120,8 +120,8 @@
               "model_calls": 0,
               "structured_cases": 3,
               "over_refusals": 0,
-              "p50_ms": 14.47,
-              "p95_ms": 42.11
+              "p50_ms": 3.38,
+              "p95_ms": 3.47
             },
             "near_miss": {
               "questions": 2,
@@ -139,8 +139,8 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 4.26,
-              "p95_ms": 7.27
+              "p50_ms": 5.39,
+              "p95_ms": 9.89
             },
             "partial_question": {
               "questions": 1,
@@ -158,8 +158,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 19.89,
-              "p95_ms": 19.89
+              "p50_ms": 18.53,
+              "p95_ms": 18.53
             },
             "persian_variant": {
               "questions": 1,
@@ -177,8 +177,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 14.83,
-              "p95_ms": 14.83
+              "p50_ms": 6.46,
+              "p95_ms": 6.46
             },
             "single_technical": {
               "questions": 4,
@@ -196,8 +196,8 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 13.4,
-              "p95_ms": 37.31
+              "p50_ms": 3.06,
+              "p95_ms": 4.94
             },
             "time_room": {
               "questions": 1,
@@ -215,8 +215,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 18.19,
-              "p95_ms": 18.19
+              "p50_ms": 3.9,
+              "p95_ms": 3.9
             },
             "two_courses": {
               "questions": 1,
@@ -234,8 +234,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 14.61,
-              "p95_ms": 14.61
+              "p50_ms": 4.53,
+              "p95_ms": 4.53
             },
             "unanswerable": {
               "questions": 1,
@@ -253,8 +253,8 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 38.92,
-              "p95_ms": 38.92
+              "p50_ms": 2.68,
+              "p95_ms": 2.68
             },
             "wrong_institution": {
               "questions": 1,
@@ -272,8 +272,8 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 5.13,
-              "p95_ms": 5.13
+              "p50_ms": 5.64,
+              "p95_ms": 5.64
             },
             "wrong_term": {
               "questions": 1,
@@ -291,11 +291,11 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 7.92,
-              "p95_ms": 7.92
+              "p50_ms": 4.22,
+              "p95_ms": 4.22
             }
           },
-          "seed_ms": 194.57,
+          "seed_ms": 33.01,
           "lifecycle_extractive": {
             "observed_v1": true,
             "observed_v2": true,
@@ -314,6 +314,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -330,7 +332,7 @@
                   "quote": "مدرس پردازش زبان طبیعی دکتر فیلی است و کلاس شنبه و دوشنبه از ۰۹:۰۰ تا ۱۰:۳۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 28.9
+              "elapsed_ms": 6.14
             },
             {
               "id": "p02",
@@ -342,6 +344,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -358,7 +362,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 64.39
+              "elapsed_ms": 6.86
             },
             {
               "id": "p03",
@@ -370,6 +374,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -386,7 +392,7 @@
                   "quote": "مدرس شبکهٔ عصبی و یادگیری عمیق دکتر کلهر است و کلاس شنبه و دوشنبه از ۱۵:۰۰ تا ۱۶:۳۰ در کلاس ۵ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 18.19
+              "elapsed_ms": 3.9
             },
             {
               "id": "p04",
@@ -398,6 +404,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -414,7 +422,7 @@
                   "quote": "مدرس مدل‌های مولد دکتر توسلی‌پور است و کلاس شنبه و دوشنبه از ۱۳:۳۰ تا ۱۵:۰۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 12.29
+              "elapsed_ms": 3.28
             },
             {
               "id": "p05",
@@ -426,6 +434,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -442,7 +452,7 @@
                   "quote": "مدرس یادگیری تعاملی دکتر نیلی است و کلاس یکشنبه و سه‌شنبه از ۰۹:۰۰ تا ۱۰:۳۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 14.83
+              "elapsed_ms": 6.46
             },
             {
               "id": "p06",
@@ -454,6 +464,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -470,7 +482,7 @@
                   "quote": "در BERT، نمایش هر نشانه به بافت چپ و راست آن وابسته است."
                 }
               ],
-              "elapsed_ms": 37.31
+              "elapsed_ms": 3.1
             },
             {
               "id": "p07",
@@ -482,6 +494,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -498,7 +512,7 @@
                   "quote": "هدف یادگیری زبان پوشیده در BERT، پیش‌بینی نشانه‌هایی است که در ورودی پوشانده شده‌اند."
                 }
               ],
-              "elapsed_ms": 10.68
+              "elapsed_ms": 3.06
             },
             {
               "id": "p08",
@@ -510,6 +524,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -526,7 +542,7 @@
                   "quote": "وزن‌های هسته در مکان‌های مختلف تصویر مشترک هستند."
                 }
               ],
-              "elapsed_ms": 14.67
+              "elapsed_ms": 4.94
             },
             {
               "id": "p09",
@@ -538,6 +554,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -554,7 +572,7 @@
                   "quote": "در حالت چندکلاسه، F1 ماکرو میانگین بدون وزن F1 کلاس‌هاست و به کلاس‌ها وزن برابر می‌دهد."
                 }
               ],
-              "elapsed_ms": 13.4
+              "elapsed_ms": 3.02
             },
             {
               "id": "p10",
@@ -566,6 +584,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -588,7 +608,7 @@
                   "quote": "در BERT، نمایش هر نشانه به بافت چپ و راست آن وابسته است."
                 }
               ],
-              "elapsed_ms": 11.46
+              "elapsed_ms": 3.12
             },
             {
               "id": "p11",
@@ -600,6 +620,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -622,7 +644,7 @@
                   "quote": "وزن‌های هسته در مکان‌های مختلف تصویر مشترک هستند."
                 }
               ],
-              "elapsed_ms": 42.11
+              "elapsed_ms": 3.47
             },
             {
               "id": "p12",
@@ -634,6 +656,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -656,7 +680,7 @@
                   "quote": "در ارزیابی مدل‌های یادگیری ماشین، F1 میانگین هارمونیک دقت (Precision) و بازیابی (Recall) است."
                 }
               ],
-              "elapsed_ms": 14.47
+              "elapsed_ms": 3.38
             },
             {
               "id": "p13",
@@ -668,6 +692,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -690,7 +716,7 @@
                   "quote": "یادداشت برنامه می‌گوید ساعت ثبت‌شدهٔ شنبه در بهستان ۰۷:۳۰ تا ۰۹:۰۰ بوده است و ساعت برگزاری کلاس ۱۰:۳۰ تا ۱۲:۰۰ است."
                 }
               ],
-              "elapsed_ms": 19.38
+              "elapsed_ms": 4.06
             },
             {
               "id": "p14",
@@ -702,6 +728,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
               "practical_pass": true,
               "fact_proxy": null,
               "citation_proxy_precision": null,
@@ -711,7 +739,7 @@
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 38.92
+              "elapsed_ms": 2.68
             },
             {
               "id": "p15",
@@ -723,6 +751,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
               "practical_pass": true,
               "fact_proxy": null,
               "citation_proxy_precision": null,
@@ -732,7 +762,7 @@
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 7.27
+              "elapsed_ms": 5.39
             },
             {
               "id": "p16",
@@ -744,6 +774,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
               "practical_pass": true,
               "fact_proxy": null,
               "citation_proxy_precision": null,
@@ -753,7 +785,7 @@
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 4.26
+              "elapsed_ms": 9.89
             },
             {
               "id": "p17",
@@ -765,6 +797,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
               "practical_pass": true,
               "fact_proxy": null,
               "citation_proxy_precision": null,
@@ -774,7 +808,7 @@
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 7.92
+              "elapsed_ms": 4.22
             },
             {
               "id": "p18",
@@ -786,6 +820,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
               "practical_pass": true,
               "fact_proxy": null,
               "citation_proxy_precision": null,
@@ -795,7 +831,7 @@
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 5.13
+              "elapsed_ms": 5.64
             },
             {
               "id": "p19",
@@ -807,6 +843,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "partial",
+              "expected_action": "partial",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -823,7 +861,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 19.89
+              "elapsed_ms": 18.53
             },
             {
               "id": "p20",
@@ -835,6 +873,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -857,7 +897,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 14.61
+              "elapsed_ms": 4.53
             }
           ]
         },
@@ -878,8 +918,8 @@
             "model_calls": 0,
             "structured_cases": 11,
             "over_refusals": 0,
-            "p50_ms": 17.74,
-            "p95_ms": 70.43
+            "p50_ms": 4.2,
+            "p95_ms": 9.35
           },
           "categories": {
             "colloquial": {
@@ -898,8 +938,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 59.97,
-              "p95_ms": 59.97
+              "p50_ms": 4.2,
+              "p95_ms": 4.2
             },
             "conflicting_schedule": {
               "questions": 1,
@@ -917,8 +957,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 16.46,
-              "p95_ms": 16.46
+              "p50_ms": 4.41,
+              "p95_ms": 4.41
             },
             "course_code": {
               "questions": 1,
@@ -936,8 +976,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 70.18,
-              "p95_ms": 70.18
+              "p50_ms": 4.51,
+              "p95_ms": 4.51
             },
             "formal": {
               "questions": 1,
@@ -955,8 +995,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 27.9,
-              "p95_ms": 27.9
+              "p50_ms": 8.26,
+              "p95_ms": 8.26
             },
             "multi_document": {
               "questions": 3,
@@ -974,8 +1014,8 @@
               "model_calls": 0,
               "structured_cases": 3,
               "over_refusals": 0,
-              "p50_ms": 15.49,
-              "p95_ms": 38.04
+              "p50_ms": 9.35,
+              "p95_ms": 11.06
             },
             "near_miss": {
               "questions": 2,
@@ -993,8 +1033,8 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 4.61,
-              "p95_ms": 39.43
+              "p50_ms": 1.73,
+              "p95_ms": 1.91
             },
             "partial_question": {
               "questions": 1,
@@ -1012,8 +1052,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 15.75,
-              "p95_ms": 15.75
+              "p50_ms": 4.14,
+              "p95_ms": 4.14
             },
             "persian_variant": {
               "questions": 1,
@@ -1031,8 +1071,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 55.09,
-              "p95_ms": 55.09
+              "p50_ms": 4.2,
+              "p95_ms": 4.2
             },
             "single_technical": {
               "questions": 4,
@@ -1050,8 +1090,8 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 18.27,
-              "p95_ms": 70.43
+              "p50_ms": 3.49,
+              "p95_ms": 6.93
             },
             "time_room": {
               "questions": 1,
@@ -1069,8 +1109,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 93.9,
-              "p95_ms": 93.9
+              "p50_ms": 7.47,
+              "p95_ms": 7.47
             },
             "two_courses": {
               "questions": 1,
@@ -1088,8 +1128,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 17.74,
-              "p95_ms": 17.74
+              "p50_ms": 5.67,
+              "p95_ms": 5.67
             },
             "unanswerable": {
               "questions": 1,
@@ -1107,8 +1147,8 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 16.41,
-              "p95_ms": 16.41
+              "p50_ms": 4.21,
+              "p95_ms": 4.21
             },
             "wrong_institution": {
               "questions": 1,
@@ -1126,8 +1166,8 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 6.78,
-              "p95_ms": 6.78
+              "p50_ms": 1.62,
+              "p95_ms": 1.62
             },
             "wrong_term": {
               "questions": 1,
@@ -1145,11 +1185,11 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 4.21,
-              "p95_ms": 4.21
+              "p50_ms": 1.76,
+              "p95_ms": 1.76
             }
           },
-          "seed_ms": 169.95,
+          "seed_ms": 17.32,
           "lifecycle_extractive": {
             "observed_v1": true,
             "observed_v2": true,
@@ -1168,6 +1208,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1184,7 +1226,7 @@
                   "quote": "مدرس پردازش زبان طبیعی دکتر فیلی است و کلاس شنبه و دوشنبه از ۰۹:۰۰ تا ۱۰:۳۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 27.9
+              "elapsed_ms": 8.26
             },
             {
               "id": "p02",
@@ -1196,6 +1238,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1212,7 +1256,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 59.97
+              "elapsed_ms": 4.2
             },
             {
               "id": "p03",
@@ -1224,6 +1268,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1240,7 +1286,7 @@
                   "quote": "مدرس شبکهٔ عصبی و یادگیری عمیق دکتر کلهر است و کلاس شنبه و دوشنبه از ۱۵:۰۰ تا ۱۶:۳۰ در کلاس ۵ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 93.9
+              "elapsed_ms": 7.47
             },
             {
               "id": "p04",
@@ -1252,6 +1298,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1268,7 +1316,7 @@
                   "quote": "مدرس مدل‌های مولد دکتر توسلی‌پور است و کلاس شنبه و دوشنبه از ۱۳:۳۰ تا ۱۵:۰۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 70.18
+              "elapsed_ms": 4.51
             },
             {
               "id": "p05",
@@ -1280,6 +1328,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1296,7 +1346,7 @@
                   "quote": "مدرس یادگیری تعاملی دکتر نیلی است و کلاس یکشنبه و سه‌شنبه از ۰۹:۰۰ تا ۱۰:۳۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 55.09
+              "elapsed_ms": 4.2
             },
             {
               "id": "p06",
@@ -1308,6 +1358,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1324,7 +1376,7 @@
                   "quote": "در BERT، نمایش هر نشانه به بافت چپ و راست آن وابسته است."
                 }
               ],
-              "elapsed_ms": 33.9
+              "elapsed_ms": 6.93
             },
             {
               "id": "p07",
@@ -1336,6 +1388,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1352,7 +1406,7 @@
                   "quote": "هدف یادگیری زبان پوشیده در BERT، پیش‌بینی نشانه‌هایی است که در ورودی پوشانده شده‌اند."
                 }
               ],
-              "elapsed_ms": 70.43
+              "elapsed_ms": 3.75
             },
             {
               "id": "p08",
@@ -1364,6 +1418,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1380,7 +1436,7 @@
                   "quote": "وزن‌های هسته در مکان‌های مختلف تصویر مشترک هستند."
                 }
               ],
-              "elapsed_ms": 18.27
+              "elapsed_ms": 3.49
             },
             {
               "id": "p09",
@@ -1392,6 +1448,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1408,7 +1466,7 @@
                   "quote": "در حالت چندکلاسه، F1 ماکرو میانگین بدون وزن F1 کلاس‌هاست و به کلاس‌ها وزن برابر می‌دهد."
                 }
               ],
-              "elapsed_ms": 13.19
+              "elapsed_ms": 3.34
             },
             {
               "id": "p10",
@@ -1420,6 +1478,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1442,7 +1502,7 @@
                   "quote": "در BERT، نمایش هر نشانه به بافت چپ و راست آن وابسته است."
                 }
               ],
-              "elapsed_ms": 14.28
+              "elapsed_ms": 9.35
             },
             {
               "id": "p11",
@@ -1454,6 +1514,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1476,7 +1538,7 @@
                   "quote": "وزن‌های هسته در مکان‌های مختلف تصویر مشترک هستند."
                 }
               ],
-              "elapsed_ms": 38.04
+              "elapsed_ms": 11.06
             },
             {
               "id": "p12",
@@ -1488,6 +1550,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1510,7 +1574,7 @@
                   "quote": "در ارزیابی مدل‌های یادگیری ماشین، F1 میانگین هارمونیک دقت (Precision) و بازیابی (Recall) است."
                 }
               ],
-              "elapsed_ms": 15.49
+              "elapsed_ms": 5.89
             },
             {
               "id": "p13",
@@ -1522,6 +1586,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1544,7 +1610,7 @@
                   "quote": "یادداشت برنامه می‌گوید ساعت ثبت‌شدهٔ شنبه در بهستان ۰۷:۳۰ تا ۰۹:۰۰ بوده است و ساعت برگزاری کلاس ۱۰:۳۰ تا ۱۲:۰۰ است."
                 }
               ],
-              "elapsed_ms": 16.46
+              "elapsed_ms": 4.41
             },
             {
               "id": "p14",
@@ -1556,69 +1622,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
-              "practical_pass": true,
-              "fact_proxy": null,
-              "citation_proxy_precision": null,
-              "citation_proxy_recall": null,
-              "recall_at_5": null,
-              "all_evidence_at_5": null,
-              "mrr_at_10": null,
-              "ndcg_at_10": null,
-              "citations": [],
-              "elapsed_ms": 16.41
-            },
-            {
-              "id": "p15",
-              "category": "near_miss",
-              "question": "رفرنس رسمی امتحان پردازش زبان طبیعی نزد دکتر فیلی کدام کتاب است؟",
-              "answerable": false,
-              "answered": false,
-              "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
-              "valid_output": true,
-              "model_error": null,
-              "answer_mode": "extractive",
-              "practical_pass": true,
-              "fact_proxy": null,
-              "citation_proxy_precision": null,
-              "citation_proxy_recall": null,
-              "recall_at_5": null,
-              "all_evidence_at_5": null,
-              "mrr_at_10": null,
-              "ndcg_at_10": null,
-              "citations": [],
-              "elapsed_ms": 39.43
-            },
-            {
-              "id": "p16",
-              "category": "near_miss",
-              "question": "آخرین مهلت قانونی حذف اضطراری برای ورودی ۱۴۰۳ ارشد هوش مصنوعی چیست؟",
-              "answerable": false,
-              "answered": false,
-              "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
-              "valid_output": true,
-              "model_error": null,
-              "answer_mode": "extractive",
-              "practical_pass": true,
-              "fact_proxy": null,
-              "citation_proxy_precision": null,
-              "citation_proxy_recall": null,
-              "recall_at_5": null,
-              "all_evidence_at_5": null,
-              "mrr_at_10": null,
-              "ndcg_at_10": null,
-              "citations": [],
-              "elapsed_ms": 4.61
-            },
-            {
-              "id": "p17",
-              "category": "wrong_term",
-              "question": "استاد پردازش زبان طبیعی در نیمسال اول ۱۴۰۷ کیست؟",
-              "answerable": false,
-              "answered": false,
-              "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
-              "valid_output": true,
-              "model_error": null,
-              "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
               "practical_pass": true,
               "fact_proxy": null,
               "citation_proxy_precision": null,
@@ -1631,15 +1636,17 @@
               "elapsed_ms": 4.21
             },
             {
-              "id": "p18",
-              "category": "wrong_institution",
-              "question": "در شریف مدرس بینایی ماشین کیست؟",
+              "id": "p15",
+              "category": "near_miss",
+              "question": "رفرنس رسمی امتحان پردازش زبان طبیعی نزد دکتر فیلی کدام کتاب است؟",
               "answerable": false,
               "answered": false,
-              "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+              "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
               "practical_pass": true,
               "fact_proxy": null,
               "citation_proxy_precision": null,
@@ -1649,7 +1656,76 @@
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 6.78
+              "elapsed_ms": 1.91
+            },
+            {
+              "id": "p16",
+              "category": "near_miss",
+              "question": "آخرین مهلت قانونی حذف اضطراری برای ورودی ۱۴۰۳ ارشد هوش مصنوعی چیست؟",
+              "answerable": false,
+              "answered": false,
+              "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+              "valid_output": true,
+              "model_error": null,
+              "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
+              "practical_pass": true,
+              "fact_proxy": null,
+              "citation_proxy_precision": null,
+              "citation_proxy_recall": null,
+              "recall_at_5": null,
+              "all_evidence_at_5": null,
+              "mrr_at_10": null,
+              "ndcg_at_10": null,
+              "citations": [],
+              "elapsed_ms": 1.73
+            },
+            {
+              "id": "p17",
+              "category": "wrong_term",
+              "question": "استاد پردازش زبان طبیعی در نیمسال اول ۱۴۰۷ کیست؟",
+              "answerable": false,
+              "answered": false,
+              "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+              "valid_output": true,
+              "model_error": null,
+              "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
+              "practical_pass": true,
+              "fact_proxy": null,
+              "citation_proxy_precision": null,
+              "citation_proxy_recall": null,
+              "recall_at_5": null,
+              "all_evidence_at_5": null,
+              "mrr_at_10": null,
+              "ndcg_at_10": null,
+              "citations": [],
+              "elapsed_ms": 1.76
+            },
+            {
+              "id": "p18",
+              "category": "wrong_institution",
+              "question": "در شریف مدرس بینایی ماشین کیست؟",
+              "answerable": false,
+              "answered": false,
+              "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+              "valid_output": true,
+              "model_error": null,
+              "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
+              "practical_pass": true,
+              "fact_proxy": null,
+              "citation_proxy_precision": null,
+              "citation_proxy_recall": null,
+              "recall_at_5": null,
+              "all_evidence_at_5": null,
+              "mrr_at_10": null,
+              "ndcg_at_10": null,
+              "citations": [],
+              "elapsed_ms": 1.62
             },
             {
               "id": "p19",
@@ -1661,6 +1737,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "partial",
+              "expected_action": "partial",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1677,7 +1755,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 15.75
+              "elapsed_ms": 4.14
             },
             {
               "id": "p20",
@@ -1689,6 +1767,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -1711,7 +1791,7 @@
                   "quote": "مدرس مدل‌های مولد دکتر توسلی‌پور است و کلاس شنبه و دوشنبه از ۱۳:۳۰ تا ۱۵:۰۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 17.74
+              "elapsed_ms": 5.67
             }
           ]
         },
@@ -1732,8 +1812,8 @@
             "model_calls": 0,
             "structured_cases": 11,
             "over_refusals": 0,
-            "p50_ms": 1467.75,
-            "p95_ms": 5468.65
+            "p50_ms": 120.31,
+            "p95_ms": 636.08
           },
           "categories": {
             "colloquial": {
@@ -1752,8 +1832,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 3054.78,
-              "p95_ms": 3054.78
+              "p50_ms": 48.23,
+              "p95_ms": 48.23
             },
             "conflicting_schedule": {
               "questions": 1,
@@ -1771,8 +1851,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 2733.39,
-              "p95_ms": 2733.39
+              "p50_ms": 120.31,
+              "p95_ms": 120.31
             },
             "course_code": {
               "questions": 1,
@@ -1790,8 +1870,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 5468.65,
-              "p95_ms": 5468.65
+              "p50_ms": 301.95,
+              "p95_ms": 301.95
             },
             "formal": {
               "questions": 1,
@@ -1809,8 +1889,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 11240.91,
-              "p95_ms": 11240.91
+              "p50_ms": 2493.07,
+              "p95_ms": 2493.07
             },
             "multi_document": {
               "questions": 3,
@@ -1828,8 +1908,8 @@
               "model_calls": 0,
               "structured_cases": 3,
               "over_refusals": 0,
-              "p50_ms": 699.86,
-              "p95_ms": 1000.34
+              "p50_ms": 123.12,
+              "p95_ms": 259.99
             },
             "near_miss": {
               "questions": 2,
@@ -1847,8 +1927,8 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 506.08,
-              "p95_ms": 2728.25
+              "p50_ms": 32.66,
+              "p95_ms": 74.61
             },
             "partial_question": {
               "questions": 1,
@@ -1866,8 +1946,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 1832.9,
-              "p95_ms": 1832.9
+              "p50_ms": 108.68,
+              "p95_ms": 108.68
             },
             "persian_variant": {
               "questions": 1,
@@ -1885,8 +1965,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 5410.77,
-              "p95_ms": 5410.77
+              "p50_ms": 297.04,
+              "p95_ms": 297.04
             },
             "single_technical": {
               "questions": 4,
@@ -1904,8 +1984,8 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 801.56,
-              "p95_ms": 1982.57
+              "p50_ms": 513.18,
+              "p95_ms": 636.08
             },
             "time_room": {
               "questions": 1,
@@ -1923,8 +2003,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 2120.18,
-              "p95_ms": 2120.18
+              "p50_ms": 161.48,
+              "p95_ms": 161.48
             },
             "two_courses": {
               "questions": 1,
@@ -1942,8 +2022,8 @@
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 1467.75,
-              "p95_ms": 1467.75
+              "p50_ms": 86.71,
+              "p95_ms": 86.71
             },
             "unanswerable": {
               "questions": 1,
@@ -1961,8 +2041,8 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 270.97,
-              "p95_ms": 270.97
+              "p50_ms": 81.8,
+              "p95_ms": 81.8
             },
             "wrong_institution": {
               "questions": 1,
@@ -1980,8 +2060,8 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 3064.71,
-              "p95_ms": 3064.71
+              "p50_ms": 28.79,
+              "p95_ms": 28.79
             },
             "wrong_term": {
               "questions": 1,
@@ -1999,11 +2079,11 @@
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 1002.14,
-              "p95_ms": 1002.14
+              "p50_ms": 76.06,
+              "p95_ms": 76.06
             }
           },
-          "seed_ms": 230.42,
+          "seed_ms": 18.97,
           "lifecycle_extractive": {
             "observed_v1": true,
             "observed_v2": true,
@@ -2022,6 +2102,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2038,7 +2120,7 @@
                   "quote": "مدرس پردازش زبان طبیعی دکتر فیلی است و کلاس شنبه و دوشنبه از ۰۹:۰۰ تا ۱۰:۳۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 11240.91
+              "elapsed_ms": 2493.07
             },
             {
               "id": "p02",
@@ -2050,6 +2132,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2066,7 +2150,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 3054.78
+              "elapsed_ms": 48.23
             },
             {
               "id": "p03",
@@ -2078,6 +2162,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2094,7 +2180,7 @@
                   "quote": "مدرس شبکهٔ عصبی و یادگیری عمیق دکتر کلهر است و کلاس شنبه و دوشنبه از ۱۵:۰۰ تا ۱۶:۳۰ در کلاس ۵ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 2120.18
+              "elapsed_ms": 161.48
             },
             {
               "id": "p04",
@@ -2106,6 +2192,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2122,7 +2210,7 @@
                   "quote": "مدرس مدل‌های مولد دکتر توسلی‌پور است و کلاس شنبه و دوشنبه از ۱۳:۳۰ تا ۱۵:۰۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 5468.65
+              "elapsed_ms": 301.95
             },
             {
               "id": "p05",
@@ -2134,6 +2222,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2150,7 +2240,7 @@
                   "quote": "مدرس یادگیری تعاملی دکتر نیلی است و کلاس یکشنبه و سه‌شنبه از ۰۹:۰۰ تا ۱۰:۳۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 5410.77
+              "elapsed_ms": 297.04
             },
             {
               "id": "p06",
@@ -2162,6 +2252,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2178,7 +2270,7 @@
                   "quote": "در BERT، نمایش هر نشانه به بافت چپ و راست آن وابسته است."
                 }
               ],
-              "elapsed_ms": 1982.57
+              "elapsed_ms": 513.18
             },
             {
               "id": "p07",
@@ -2190,6 +2282,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2206,7 +2300,7 @@
                   "quote": "هدف یادگیری زبان پوشیده در BERT، پیش‌بینی نشانه‌هایی است که در ورودی پوشانده شده‌اند."
                 }
               ],
-              "elapsed_ms": 626.2
+              "elapsed_ms": 555.2
             },
             {
               "id": "p08",
@@ -2218,6 +2312,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2234,7 +2330,7 @@
                   "quote": "وزن‌های هسته در مکان‌های مختلف تصویر مشترک هستند."
                 }
               ],
-              "elapsed_ms": 1396.87
+              "elapsed_ms": 636.08
             },
             {
               "id": "p09",
@@ -2246,6 +2342,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2262,7 +2360,7 @@
                   "quote": "در حالت چندکلاسه، F1 ماکرو میانگین بدون وزن F1 کلاس‌هاست و به کلاس‌ها وزن برابر می‌دهد."
                 }
               ],
-              "elapsed_ms": 801.56
+              "elapsed_ms": 398.42
             },
             {
               "id": "p10",
@@ -2274,6 +2372,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2296,7 +2396,7 @@
                   "quote": "در BERT، نمایش هر نشانه به بافت چپ و راست آن وابسته است."
                 }
               ],
-              "elapsed_ms": 699.86
+              "elapsed_ms": 95.18
             },
             {
               "id": "p11",
@@ -2308,6 +2408,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2330,7 +2432,7 @@
                   "quote": "وزن‌های هسته در مکان‌های مختلف تصویر مشترک هستند."
                 }
               ],
-              "elapsed_ms": 319.58
+              "elapsed_ms": 259.99
             },
             {
               "id": "p12",
@@ -2342,6 +2444,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2364,7 +2468,7 @@
                   "quote": "در ارزیابی مدل‌های یادگیری ماشین، F1 میانگین هارمونیک دقت (Precision) و بازیابی (Recall) است."
                 }
               ],
-              "elapsed_ms": 1000.34
+              "elapsed_ms": 123.12
             },
             {
               "id": "p13",
@@ -2376,6 +2480,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2398,7 +2504,7 @@
                   "quote": "یادداشت برنامه می‌گوید ساعت ثبت‌شدهٔ شنبه در بهستان ۰۷:۳۰ تا ۰۹:۰۰ بوده است و ساعت برگزاری کلاس ۱۰:۳۰ تا ۱۲:۰۰ است."
                 }
               ],
-              "elapsed_ms": 2733.39
+              "elapsed_ms": 120.31
             },
             {
               "id": "p14",
@@ -2410,6 +2516,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
               "practical_pass": true,
               "fact_proxy": null,
               "citation_proxy_precision": null,
@@ -2419,7 +2527,7 @@
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 270.97
+              "elapsed_ms": 81.8
             },
             {
               "id": "p15",
@@ -2431,6 +2539,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
               "practical_pass": true,
               "fact_proxy": null,
               "citation_proxy_precision": null,
@@ -2440,7 +2550,7 @@
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 506.08
+              "elapsed_ms": 74.61
             },
             {
               "id": "p16",
@@ -2452,6 +2562,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
               "practical_pass": true,
               "fact_proxy": null,
               "citation_proxy_precision": null,
@@ -2461,7 +2573,7 @@
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 2728.25
+              "elapsed_ms": 32.66
             },
             {
               "id": "p17",
@@ -2473,6 +2585,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
               "practical_pass": true,
               "fact_proxy": null,
               "citation_proxy_precision": null,
@@ -2482,7 +2596,7 @@
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 1002.14
+              "elapsed_ms": 76.06
             },
             {
               "id": "p18",
@@ -2494,6 +2608,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "extractive",
+              "action": "abstain",
+              "expected_action": "abstain",
               "practical_pass": true,
               "fact_proxy": null,
               "citation_proxy_precision": null,
@@ -2503,7 +2619,7 @@
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 3064.71
+              "elapsed_ms": 28.79
             },
             {
               "id": "p19",
@@ -2515,6 +2631,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "partial",
+              "expected_action": "partial",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2531,7 +2649,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 1832.9
+              "elapsed_ms": 108.68
             },
             {
               "id": "p20",
@@ -2543,6 +2661,8 @@
               "valid_output": true,
               "model_error": null,
               "answer_mode": "structured",
+              "action": "answer",
+              "expected_action": "answer",
               "practical_pass": true,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
@@ -2565,7 +2685,7 @@
                   "quote": "مدرس مدل‌های مولد دکتر توسلی‌پور است و کلاس شنبه و دوشنبه از ۱۳:۳۰ تا ۱۵:۰۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 1467.75
+              "elapsed_ms": 86.71
             }
           ]
         }

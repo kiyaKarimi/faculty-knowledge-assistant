@@ -1,4 +1,5 @@
 """Select verified fields from the indexed, row-preserving schedule excerpts."""
+from dataclasses import dataclass
 import re
 
 from .scope import contains, normalize
@@ -13,7 +14,8 @@ TECHNICAL_PART = re.compile(r"\s+و\s+(?=(?:مدل\s+)?(?:[a-z][a-z0-9-]*|در\s
 ROW_TITLE = re.compile(r"مدرس (.+?) دکتر|جدول درس ([^،,]+)")
 STRUCTURED_ROW = re.compile(r"^درس (.+?) با کد درس (\d{7,9}) و گروه (\d+|در سند مشخص نشده)(?:؛|\.$)")
 SENTENCES = re.compile(r"(?<=[.!؟])\s+")
-SECTION = re.compile(r"\bگروه\s+(\d{1,2})\b")
+SECTIONS = re.compile(r"\bگروه(?: های?)?\s+(\d{1,2}\b(?:\s*(?:،|,|و|یا)\s*(?:گروه\s+)?\d{1,2}\b)*)")
+ALL_SECTIONS = re.compile(r"\b(?:(?:همه(?: ی)?|تمام(?:ی)?) گروه ها|هر (?:دو|سه|چهار|چند) گروه)\b")
 FIELDS = (
     (INSTRUCTOR, "مدرس"),
     (re.compile(r"اتاق|کلاس[^؟.!]*\b(?:کجاست|کجاس|چنده|چند است)|(?:کدام|کدوم) کلاس"), "کلاس"),
@@ -24,13 +26,21 @@ FIELDS = (
 )
 
 
+@dataclass(frozen=True)
+class ScheduleMatch:
+    rows: tuple[tuple[Chunk, str], ...]
+    missing: bool
+    clarify_groups: tuple[str, ...] = ()
+    conflict: bool = False
+
+
 def structured_rows(chunk: Chunk):
     for line in SENTENCES.split(chunk.text):
         if match := STRUCTURED_ROW.match(normalize(line)):
             yield match, line
 
 
-def evidence_for_structured_schedule(question: str, chunks: list[Chunk]) -> tuple[list[tuple[Chunk, str]], bool] | None:
+def evidence_for_structured_schedule(question: str, chunks: list[Chunk]) -> ScheduleMatch | None:
     """Keep row provenance and require explicit cell values for requested fields."""
     query = normalize(question)
     if UNSUPPORTED.search(query):
@@ -40,29 +50,52 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk]) -> tupl
         requested.discard("زمان")
     if not requested:
         return None
-    section = SECTION.search(query)
+    sections = {int(group) for match in SECTIONS.finditer(query) for group in re.findall(r"\d+", match[1])}
     results = []
     seen = set()
     matched_course = False
     missing = False
+    course_codes = set()
+    observed_sections = set()
+    section_values = {}
+    offering_values = {}
     for chunk in chunks:
         for match, line in structured_rows(chunk):
             title, code, group = match.groups()
+            if group.isdigit():
+                group = f"{int(group):02d}"
             if not (contains(code, query) or (title != "عنوان نامشخص" and contains(title, query))):
                 continue
             matched_course = True
-            if section and (not group.isdigit() or int(group) != int(section[1])):
+            if sections and (not group.isdigit() or int(group) not in sections):
                 continue
             fields = normalize(line).split("؛ ")[1:]
-            available = {label for label in requested if any(part.startswith(label + " ") for part in fields)}
-            missing |= available != requested
+            available = {label: part.removeprefix(label + " ") for label in sorted(requested) for part in fields
+                         if part.startswith(label + " ")}
+            missing |= available.keys() != requested
             if not available:
                 continue
-            key = (code, group, *(part for part in fields if any(part.startswith(label + " ") for label in requested)))
+            course_codes.add(code)
+            track = next((part.removeprefix("گرایش ") for part in fields if part.startswith("گرایش ")), "")
+            context = (normalize(chunk.metadata.institution), normalize(chunk.metadata.term), code, group, track)
+            for label, value in available.items():
+                offering_values.setdefault((context, label), set()).add(value)
+                if group.isdigit():
+                    observed_sections.add(int(group))
+                    section_values.setdefault((code, label), {}).setdefault(group, set()).add(value)
+            key = (context[:4], *available.items())
             if key not in seen:
                 seen.add(key)
                 results.append((chunk, line))
-    return (results, missing or bool(PRIVATE.search(query))) if matched_course else None
+    if not matched_course:
+        return None
+    clarify = set()
+    if not sections and len(course_codes) == 1 and not ALL_SECTIONS.search(query):
+        for by_section in section_values.values():
+            if len(by_section) > 1 and len({frozenset(values) for values in by_section.values()}) > 1:
+                clarify.update(by_section)
+    return ScheduleMatch(tuple(results), missing or bool(sections - observed_sections) or bool(PRIVATE.search(query)),
+                         tuple(sorted(clarify, key=int)), any(len(values) > 1 for values in offering_values.values()))
 
 
 def evidence_for_schedule(question: str, chunks: list[Chunk]) -> tuple[list[tuple[Chunk, str]], str | None] | None:

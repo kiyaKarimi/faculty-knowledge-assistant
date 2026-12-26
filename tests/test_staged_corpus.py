@@ -1,9 +1,9 @@
 from pathlib import Path
 
-from faculty_assistant.answering import answer
+from faculty_assistant.answering import AnswerTrace, answer
 from faculty_assistant.pilot import seed_pilot
 from faculty_assistant.retrieval import rank
-from faculty_assistant.storage import KnowledgeBase
+from faculty_assistant.storage import KnowledgeBase, SourceMetadata
 
 ROOT = Path(__file__).resolve().parents[1]
 CANDIDATE = ROOT / "data/tehran-expanded"
@@ -75,3 +75,37 @@ def test_staged_regulation_retains_scope_and_original_page(tmp_path):
 
     result = answer(kb, "قیمت بلیت مترو دانشگاه تهران چقدر است؟", generate=unexpected_generate)
     assert not result.citations and not result.invalid
+
+
+def test_staged_schedule_clarifies_only_when_group_changes_answer(tmp_path):
+    kb = KnowledgeBase(tmp_path / "groups.sqlite3")
+    seed_pilot(kb, CANDIDATE / "manifest.csv")
+
+    trace = AnswerTrace()
+    uncertain = answer(kb, "استاد فرآیندهای اتفاقی کیست؟", trace=trace)
+    assert uncertain.action == "clarify" and not uncertain.citations
+    assert "01، 02" in uncertain.text
+    assert {candidate.chunk.page for candidate in trace.structured_candidates} == {3, 4}
+
+    selected = answer(kb, "استاد فرآیندهای اتفاقی گروه ۲ کیست؟")
+    assert selected.action == "answer"
+    assert "دکتر سرافراز" in selected.text and "دکتر الفت" not in selected.text
+    pair = answer(kb, "استاد فرآیندهای اتفاقی در گروه‌های ۱ و ۲ کیست؟")
+    assert pair.action == "answer"
+    assert "دکتر سرافراز" in pair.text and "دکتر الفت" in pair.text
+    assert answer(kb, "استاد هر دو گروه فرآیندهای اتفاقی کیست؟").action == "answer"
+    assert answer(kb, "درس فرآیندهای اتفاقی چند واحد دارد؟").action == "answer"
+    assert answer(kb, "استاد فرآیندهای اتفاقی گروه ۱ و ۹۹ کیست؟").action == "partial"
+
+
+def test_same_offering_reports_conflicting_sources(tmp_path):
+    kb = KnowledgeBase(tmp_path / "conflicting.sqlite3")
+    term = "نیمسال اول ۱۴۰۵"
+    for page, instructor in ((1, "الف"), (2, "ب")):
+        metadata = SourceMetadata(institution="دانشگاه تهران", term=term, source_page=page, source_kind="schedule")
+        row = f"درس آزمایشی با کد درس 1234567 و گروه 01؛ گرایش آزمون؛ واحد 3؛ مدرس {instructor}."
+        kb.put(f"fixture-{page}", "schedule.txt", row.encode(), metadata=metadata)
+    conflict = answer(kb, "مدرس درس آزمایشی در گروه ۰۱ کیست؟")
+    assert conflict.action == "conflict" and "مقادیر متفاوتی" in conflict.text
+    assert {citation.chunk.page for citation in conflict.citations} == {1, 2}
+    assert answer(kb, "درس آزمایشی چند واحد دارد؟").action == "answer"

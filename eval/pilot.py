@@ -59,7 +59,7 @@ def measure(kb, method, case, generate=None):
     text = normalized(result.text)
     checks = case["checks"]
     fact_matches = sum(normalized(check) in text for check in checks)
-    partial_notice = any(marker in text for marker in ("شواهد کافی", "موجود نیست", "پیدا نشد"))
+    expected_action = case.get("action") or ("partial" if case.get("partial") else "answer" if gold else "abstain")
     source_checks = [any(covered(e, cite.chunk, cite.quote) for e in gold) for cite in result.citations]
     credited = sum(any(covered(e, cite.chunk, cite.quote) for cite in result.citations) for e in gold)
     hit_recall = (len(gold) - remaining_at_five) / len(gold) if gold else None
@@ -72,9 +72,9 @@ def measure(kb, method, case, generate=None):
         "id": case["id"], "category": case["category"], "question": case["question"],
         "answerable": case["answerable"], "answered": bool(result.citations), "answer": result.text,
         "valid_output": not result.invalid, "model_error": model_error, "answer_mode": result.mode,
-        "practical_pass": (fact_matches == len(checks) and credited == len(gold)
-                           and all(source_checks) and (not case.get("partial") or partial_notice))
-        if gold else not result.citations and not result.invalid,
+        "action": result.action, "expected_action": expected_action,
+        "practical_pass": (result.action == expected_action and fact_matches == len(checks)
+                           and credited == len(gold) and all(source_checks)),
         "fact_proxy": (1.0 if fact_matches == len(checks) else 0.5 if fact_matches else 0.0) if checks else None,
         "citation_proxy_precision": sum(source_checks) / len(source_checks) if source_checks else None,
         "citation_proxy_recall": credited / len(gold) if gold else None,
@@ -93,16 +93,16 @@ def summarize(rows):
         return round(mean(values), 4) if values else None
 
     times = sorted(r["elapsed_ms"] for r in rows)
-    negatives = sum(not r["answerable"] for r in rows)
-    correct_refusals = sum(not r["answerable"] and not r["answered"] and r["valid_output"] for r in rows)
-    refusals = sum(not r["answered"] and r["valid_output"] for r in rows)
+    negatives = sum(r["expected_action"] == "abstain" for r in rows)
+    correct_refusals = sum(r["expected_action"] == r["action"] == "abstain" for r in rows)
+    refusals = sum(r["action"] == "abstain" for r in rows)
     return {
         "questions": len(rows), "practical_passes": sum(r["practical_pass"] for r in rows),
         **{key: average(key) for key in ("recall_at_5", "all_evidence_at_5", "mrr_at_10",
                                        "ndcg_at_10", "fact_proxy", "citation_proxy_precision",
                                        "citation_proxy_recall")},
         "abstention_f1": round(2 * correct_refusals / (negatives + refusals), 4) if negatives + refusals else None,
-        "false_answers_unanswerable": sum(not r["answerable"] and r["answered"] for r in rows),
+        "false_answers_unanswerable": sum(r["expected_action"] == "abstain" and r["action"] in {"answer", "partial"} for r in rows),
         "invalid_outputs": sum(not r["valid_output"] for r in rows),
         "model_calls": sum(r["answer_mode"] == "model" for r in rows),
         "structured_cases": sum(r["answer_mode"] == "structured" for r in rows),
