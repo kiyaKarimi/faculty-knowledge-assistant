@@ -41,6 +41,56 @@ def test_streamlit_displays_document_markup_as_text_in_highlight(tmp_path, monke
     assert "<b>" not in evidence
 
 
+def test_streamlit_source_scope_applies_to_the_uploaded_version(tmp_path, monkeypatch):
+    root = Path(__file__).resolve().parents[1]
+    db = tmp_path / "scoped.sqlite3"
+    monkeypatch.setenv("FACULTY_DB", str(db))
+    for name in ("LLM_BASE_URL", "LLM_MODEL", "FACULTY_LLM_URL", "FACULTY_LLM_MODEL"):
+        monkeypatch.delenv(name, raising=False)
+    app = AppTest.from_file(str(root / "ui/streamlit_app.py")).run()
+
+    def field(elements, label):
+        return next(element for element in elements if element.label == label)
+
+    field(app.text_input, "نام منبع").set_value("آیین‌نامهٔ ساختگی")
+    field(app.text_input, "نیمسال").set_value("نیمسال اول ۱۴۰۵")
+    field(app.text_input, "سال‌های ورود").set_value("۱۴۰۳")
+    field(app.selectbox, "نوع سند").select("regulation")
+    app.file_uploader[0].upload("first.txt", "مهلت اعتراض نمره تا ۲۵ خرداد است.".encode(), "text/plain")
+    field(app.button, "افزودن").click().run()
+    assert any("دانشگاه را وارد کنید" in item.value for item in app.error)
+    assert not KnowledgeBase(db).documents()
+    field(app.text_input, "دانشگاه").set_value("دانشگاه تهران")
+    field(app.button, "افزودن").click().run()
+    assert any("نسخهٔ 1" in item.value for item in app.success)
+    doc, = KnowledgeBase(db).documents()
+    assert doc.metadata.source_kind == "regulation" and doc.metadata.entry_years == "۱۴۰۳"
+
+    def ask(year):
+        field(app.text_input, "پرسش فارسی").set_value(
+            f"مهلت اعتراض نمره دانشگاه تهران در نیمسال اول ۱۴۰۵ برای ورودی {year} چیست؟"
+        )
+        field(app.button, "پاسخ را پیدا کن").click().run()
+        assert not app.exception and not app.error
+
+    ask("۱۴۰۳")
+    assert any("۲۵ خرداد" in item.value for item in app.text)
+    assert any("سال ورود ۱۴۰۳" in item.value for item in app.caption)
+    ask("۱۴۰۴")
+    assert any("شواهد کافی برای سال ورود" in item.value for item in app.info)
+
+    field(app.radio, "عملیات").set_value("جایگزینی").run()
+    field(app.selectbox, "منبع و نسخه").select((doc.source, 1))
+    app.file_uploader[0].upload("second.txt", "مهلت اعتراض نمره تا ۳۰ تیر است.".encode(), "text/plain")
+    app.checkbox[0].set_value(True)
+    field(app.button, "جایگزینی").click().run()
+    assert any("نسخهٔ 2" in item.value for item in app.success)
+    replacement, = KnowledgeBase(db).documents()
+    assert not replacement.metadata.entry_years and not replacement.metadata.term
+    ask("۱۴۰۳")
+    assert any("شواهد کافی برای سال ورود" in item.value for item in app.info)
+
+
 def test_streamlit_accepts_short_reply_to_group_clarification(tmp_path, monkeypatch):
     root = Path(__file__).resolve().parents[1]
     db = tmp_path / "groups.sqlite3"

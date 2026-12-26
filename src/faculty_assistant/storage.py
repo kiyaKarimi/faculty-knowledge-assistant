@@ -167,7 +167,9 @@ class KnowledgeBase:
                 )
             if metadata is None:
                 metadata = SourceMetadata(**json.loads(row[2])) if active_version else SourceMetadata()
-                if metadata.source_url or metadata.source_page is not None or metadata.source_version_date:
+                if metadata.source_status == "operator_supplied":
+                    metadata = SourceMetadata()
+                elif metadata.source_url or metadata.source_page is not None or metadata.source_version_date:
                     metadata = replace(
                         metadata, source_url="", source_page=None, source_version_date="",
                         source_status="unverified_replacement", permission_note="",

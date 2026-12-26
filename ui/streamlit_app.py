@@ -5,7 +5,15 @@ import streamlit as st
 
 from faculty_assistant.answering import answer, llm_from_env
 from faculty_assistant.config import ROOT, load_embedding_settings, local_environment
-from faculty_assistant.storage import KnowledgeBase
+from faculty_assistant.storage import KnowledgeBase, SourceMetadata
+
+SOURCE_KINDS = {
+    "": "تشخیص خودکار یا متن عمومی",
+    "schedule": "برنامهٔ کلاس‌ها",
+    "curriculum": "چارت درسی",
+    "regulation": "آیین‌نامه",
+    "learning": "منبع آموزشی",
+}
 
 st.set_page_config(page_title="دستیار دانش دانشکده", page_icon="📚")
 st.markdown("""
@@ -65,7 +73,11 @@ with qa:
                     page = f" · صفحهٔ {chunk.page}" if chunk.page is not None else ""
                     with st.expander(f"[{i}] {chunk.source} · نسخهٔ {chunk.version}{page}"):
                         st.text(chunk.filename)
-                        context = " · ".join(filter(None, (chunk.metadata.institution, chunk.metadata.term)))
+                        entry_years = chunk.metadata.entry_years
+                        context = " · ".join(filter(None, (
+                            chunk.metadata.institution, chunk.metadata.term,
+                            f"سال ورود {entry_years}" if entry_years else "",
+                        )))
                         if context:
                             st.caption(context)
                         if chunk.metadata.source_url:
@@ -78,6 +90,8 @@ with qa:
                             st.caption("دادهٔ موقت از آینهٔ عمومی · نیازمند ممیزی کامل و تأیید دامنه")
                         elif chunk.metadata.source_status == "unverified_replacement":
                             st.caption("سند جایگزین · مأخذ و شمارهٔ صفحهٔ نسخهٔ پیشین اعتبار ندارند.")
+                        elif chunk.metadata.source_status == "operator_supplied":
+                            st.caption("دامنهٔ سند را ثبت‌کننده وارد کرده است.")
                         before, evidence, after = chunk.text.partition(citation.quote) if citation.quote else ("", "", "")
                         if evidence:
                             st.caption("عبارت پشتیبان در متن نمایه‌شده")
@@ -105,7 +119,10 @@ with admin:
     st.subheader("اسناد فعال")
     if docs:
         for doc in docs.values():
-            st.text(f"{doc.source} · {doc.filename} · نسخهٔ {doc.version}")
+            details = [doc.source, doc.filename, f"نسخهٔ {doc.version}", doc.metadata.institution, doc.metadata.term]
+            if doc.metadata.entry_years:
+                details.append(f"سال ورود {doc.metadata.entry_years}")
+            st.text(" · ".join(filter(None, details)))
     else:
         st.caption("هنوز سندی وارد نشده است.")
 
@@ -122,6 +139,12 @@ with admin:
                 confirmed = st.checkbox(f"عملیات «{action}» روی نسخهٔ انتخاب‌شده را تأیید می‌کنم.")
             if action != "حذف":
                 upload = st.file_uploader("فایل سند", type=["pdf", "txt", "md", "markdown"], max_upload_size=kb.settings.max_file_mib)
+                with st.expander("دامنهٔ سند (اختیاری)"):
+                    institution = st.text_input("دانشگاه", max_chars=120)
+                    term = st.text_input("نیمسال", placeholder="نیمسال اول ۱۴۰۵", max_chars=80)
+                    entry_years = st.text_input("سال‌های ورود", placeholder="۱۴۰۳، ۱۴۰۴", max_chars=100)
+                    source_kind = st.selectbox("نوع سند", list(SOURCE_KINDS), format_func=SOURCE_KINDS.__getitem__)
+                    st.caption("اگر دامنه را دستی وارد می‌کنید، هنگام جایگزینی مقادیر معتبر نسخهٔ تازه را دوباره ثبت کنید.")
             save = st.form_submit_button(action)
         if save:
             warnings = []
@@ -137,7 +160,15 @@ with admin:
                 else:
                     if upload is None:
                         raise ValueError("یک فایل انتخاب کنید.")
-                    saved = kb.put(source, upload.name, upload.getvalue(), replace_version=version, warnings=warnings)
+                    institution, term, entry_years = (value.strip() for value in (institution, term, entry_years))
+                    if (term or entry_years) and not institution:
+                        raise ValueError("برای ثبت نیمسال یا سال ورود، دانشگاه را وارد کنید.")
+                    metadata = None
+                    if any((institution, term, entry_years, source_kind)):
+                        metadata = SourceMetadata(institution=institution, term=term, entry_years=entry_years,
+                                                  source_kind=source_kind, source_status="operator_supplied")
+                    saved = kb.put(source, upload.name, upload.getvalue(), replace_version=version, warnings=warnings,
+                                   metadata=metadata)
                     st.session_state.pdf_warnings = warnings
                     st.session_state.notice = f"سند ذخیره شد. نسخهٔ {saved.version}"
                 st.rerun()
