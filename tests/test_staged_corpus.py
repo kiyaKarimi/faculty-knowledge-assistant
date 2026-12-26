@@ -84,6 +84,33 @@ def test_staged_regulation_retains_scope_and_original_page(tmp_path):
     assert not result.citations and not result.invalid
 
 
+def test_curriculum_fields_are_grounded_in_the_named_row(tmp_path):
+    kb = KnowledgeBase(tmp_path / "curriculum.sqlite3")
+    curriculum = SourceMetadata(source_kind="curriculum", institution="دانشگاه تهران", source_page=11)
+    kb.put("chart-1", "chart.txt", "درس معماری آزمایشی؛ تعداد واحد 3؛ پیش‌نیاز -.".encode(),
+           metadata=curriculum)
+    kb.put("chart-2", "chart.txt", "درس معماری دیگر؛ تعداد واحد 2؛ پیش‌نیاز طراحی؛ هم‌نیاز تمرین.".encode(),
+           metadata=curriculum)
+    kb.put("chart-short-title", "chart.txt", "درس معماری؛ تعداد واحد 1؛ پیش‌نیاز طراحی.".encode(),
+           metadata=curriculum)
+    units = answer(kb, "طبق چارت درس معماریآزمایشی چند واحد دارد؟")
+    assert units.action == "answer" and "تعداد واحد 3" in units.text
+    assert {citation.chunk.source for citation in units.citations} == {"chart-1"}
+    comparison = answer(kb, "طبق چارت درس معماری و معماری آزمایشی چند واحد دارند؟")
+    assert {citation.chunk.source for citation in comparison.citations} == {"chart-1", "chart-short-title"}
+    both = answer(kb, "طبق چارت پیش‌نیاز و هم‌نیاز درس معماری آزمایشی چیست؟")
+    assert both.action == "partial" and "خط تیره درج شده است" in both.text
+    assert "پیش نیاز ندارد" not in both.text and "تمرین" not in both.text
+    assert both.citations[0].chunk.page == 11 and "پیش‌نیاز -" in both.citations[0].quote
+    assert answer(kb, "طبق چارت هم‌نیاز درس معماری آزمایشی چیست؟").action == "abstain"
+    assert answer(kb, "طبق چارت پیش‌نیاز درس ناموجود چیست؟").action == "abstain"
+
+    kb.put("chart-revised", "other.txt", "درس معماری آزمایشی؛ تعداد واحد 3؛ پیش‌نیاز طراحی.".encode(),
+           metadata=curriculum)
+    conflict = answer(kb, "پیش‌نیاز درس معماری آزمایشی چیست؟")
+    assert conflict.action == "conflict" and len(conflict.citations) == 2
+
+
 def test_staged_schedule_clarifies_only_when_group_changes_answer(tmp_path):
     kb = KnowledgeBase(tmp_path / "groups.sqlite3")
     seed_pilot(kb, CANDIDATE / "manifest.csv")

@@ -6,6 +6,7 @@ from time import monotonic
 from urllib import error, request
 
 from .config import Settings, load_model_settings, load_settings
+from .curriculum import CURRICULUM_FIELDS, match_curriculum
 from .embeddings import hybrid_retriever
 from .interfaces import LLM, Retriever
 from .retrieval import lexical_retriever, tokens
@@ -264,6 +265,26 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         return Answer(message="در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.")
     normalized_question = normalize(question)
     asks_curriculum = bool(CURRICULUM_REQUEST.search(normalized_question))
+    unspecified_offering = not re.search(r"(?:نیمسال|ترم|گروه|مدرس|استاد|امتحان|اتاق|ساعت)", normalized_question)
+    if asks_curriculum or (selected_section is None and unspecified_offering and PREREQUISITE.search(normalized_question)):
+        curriculum = match_curriculum(normalized_question, snapshot)
+        if curriculum is not None:
+            references = tuple(Citation(chunk, quote, display) for chunk, quote, display in curriculum.rows)
+            if trace is not None:
+                trace.structured_candidates.extend(references)
+            if not references:
+                return Answer(mode="structured", message="فیلد خواسته‌شده برای این درس در چارت مشخص نشده است.")
+            if kb.index_revision() != revision:
+                return Answer(message="اسناد هنگام پاسخ تغییر کردند. پرسش را دوباره بفرستید.")
+            if curriculum.conflict:
+                return Answer(references, mode="structured", followup="conflict",
+                              message="چارت‌های فعال برای یکی از فیلدهای خواسته‌شده متفاوت‌اند.")
+            return Answer(references, mode="structured", partial=curriculum.partial,
+                          message="برای همهٔ بخش‌های پرسش شواهد کافی پیدا نشد.")
+        if asks_curriculum and contains("درس", normalized_question) and any(
+            pattern.search(normalized_question) for pattern, _ in CURRICULUM_FIELDS
+        ):
+            return Answer(message="برای درس خواسته‌شده سطر قابل استناد در چارت پیدا نشد.")
     structured = None if asks_curriculum else evidence_for_structured_schedule(
         question, snapshot, selected_section=selected_section,
     )

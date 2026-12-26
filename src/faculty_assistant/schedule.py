@@ -35,12 +35,15 @@ class ScheduleMatch:
     conflict: bool = False
 
 
-def title_matches(title: str, query: str) -> bool:
-    if contains(title, query):
-        return True
+def title_spans(title: str, query: str):
     title = title.translate(TITLE_LETTERS)
     pattern = r"\s*".join(map(re.escape, "".join(title.split())))
-    return bool(title and re.search(rf"(?<!\w){pattern}(?!\w)", query.translate(TITLE_LETTERS)))
+    if pattern:
+        yield from (match.span() for match in re.finditer(rf"(?<!\w){pattern}(?!\w)", query.translate(TITLE_LETTERS)))
+
+
+def title_matches(title: str, query: str) -> bool:
+    return contains(title, query) or next(title_spans(title, query), None) is not None
 
 
 def structured_rows(chunk: Chunk):

@@ -88,6 +88,8 @@ This combines the timetable, three Architecture MSc curriculum development excer
 
 The administration tab imports text PDFs up to 120 pages. Timetable extraction validates the weekday, start/end and field headers before assigning text to cells. It was checked with the 1405 first-semester timetable and both 1404 timetables, plus a compatible page with a different checksum. Incompatible grids and scanned pages require review. The recognized 104-page curriculum PDF is parsed directly on development pages 3, 11 and 12. Remaining pages stay outside that development import. For an older database that indexed the prior summaries, select **Replace**, choose the existing curriculum document and upload the same PDF again to refresh its excerpts.
 
+A curriculum question naming a course can cite its unit count, prerequisite or co-requisite directly from the extracted row. An explicit dash is reported as printed. A blank field yields insufficient evidence. If active sources disagree, the answer presents the conflicting citations. These answers describe the cited document. Confirm applicability to the student's entry year separately.
+
 The downloadable release ZIP includes `faculty-knowledge-assistant.git.bundle` at its root. Extract the ZIP and use `git clone faculty-knowledge-assistant.git.bundle recovered-project` to recreate a working checkout with its history.
 
 ## Verification
