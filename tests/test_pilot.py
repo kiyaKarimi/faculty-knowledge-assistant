@@ -27,6 +27,9 @@ def test_pilot_question_combines_university_and_learning_sources(tmp_path):
     response = answer(kb, "زمان کلاس یادگیری ماشین در جدول چیست و F1 از دقت و بازیابی چطور ساخته می‌شود؟")
     assert "۱۰:۳۰ تا ۱۲:۰۰" in response.text and "میانگین هارمونیک" in response.text
     assert {c.chunk.source for c in response.citations} == {"ut-4051-p5", "sklearn-f1"}
+    bert = answer(kb, "استاد پردازش زبان طبیعی کیست و BERT به چه بافتی نگاه می‌کند؟")
+    assert "دکتر فیلی" in bert.text and "بافت چپ و راست" in bert.text
+    assert {c.chunk.source for c in bert.citations} == {"ut-4051-p5", "d2l-bert"}
 
 
 def test_schedule_pdf_quality_flags():

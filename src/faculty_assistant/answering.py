@@ -145,7 +145,8 @@ def extract_learning(question: str, chunks: list[Chunk]) -> Answer:
     words = set(tokens(question))
     anchors = {word for word in words if re.fullmatch(r"[a-z][a-z0-9-]+", word)}
     concepts = words - anchors - {"مدل", "چیست", "چطور", "میکند", "کند", "نگاه", "انجام", "کاری"}
-    best = (0, None)
+    best_score = (0, 0)
+    best = None
     for chunk in chunks:
         if chunk.metadata.source_kind != "learning":
             continue
@@ -153,16 +154,19 @@ def extract_learning(question: str, chunks: list[Chunk]) -> Answer:
         if anchors and not anchors & chunk_words:
             continue
         for sentence in sentences(chunk):
-            vocabulary = set(tokens(sentence))
+            sentence_tokens = tokens(sentence)
+            vocabulary = set(sentence_tokens)
             def matches(word):
                 return word in vocabulary or (len(word) >= 4 and (
                     word.removesuffix("ی") in vocabulary
                     or any(word + suffix in vocabulary for suffix in ("ی", "ها", "های"))
                 ))
             count = sum(matches(word) for word in concepts)
-            if count >= (1 if anchors else 2) and count > best[0]:
-                best = (count, Citation(chunk, sentence))
-    return Answer((best[1],)) if best[1] else Answer()
+            score = (count, int(bool(anchors & set(sentence_tokens[:3]))))
+            if count >= (1 if anchors else 2) and score > best_score:
+                best_score = score
+                best = Citation(chunk, sentence)
+    return Answer((best,)) if best else Answer()
 
 
 
