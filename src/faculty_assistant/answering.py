@@ -243,6 +243,8 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
                 excerpt = sentence[:settings.llm_max_excerpt_chars]
                 if len(excerpt) >= settings.llm_min_excerpt_chars and subject & set(tokens(excerpt)):
                     excerpts.append(Citation(chunk, excerpt))
+        excerpts.sort(key=lambda citation: -len(subject & set(tokens(citation.quote))))
+        excerpts = list(dict.fromkeys(excerpts))[:settings.llm_max_citations + 1]
         candidates = dict(enumerate(excerpts, start=1))
         if not candidates:
             return Answer()
