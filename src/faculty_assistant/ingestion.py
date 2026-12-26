@@ -6,8 +6,9 @@ from pathlib import Path
 
 import pymupdf
 
-from .config import ROOT, Settings, load_settings
-from .timetable_pdf import PINNED, extract_schedule_page
+from .config import Settings, load_settings
+from .curriculum_pdf import DEVELOPMENT_PAGES, extract_curriculum_page
+from .timetable_pdf import SNAPSHOTS, extract_schedule_page
 
 CURRICULUM_SNAPSHOT = "a149dd98d002923a8a5a5c2d3869acf9947212f4def11a320e2cb5def5911c69"
 
@@ -18,13 +19,6 @@ def clean(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def pdf_pages(data: bytes, max_pages: int) -> list[tuple[int, str]]:
-    with pymupdf.open(stream=data, filetype="pdf") as pdf:
-        if pdf.needs_pass or len(pdf) > max_pages:
-            raise ValueError("PDF outside page limit or password-protected.")
-        return [(index, page.get_text()) for index, page in enumerate(pdf, start=1)]
-
-
 def page_flags(text: str) -> tuple[str, ...]:
     if not text.strip():
         return ("empty",)
@@ -32,7 +26,9 @@ def page_flags(text: str) -> tuple[str, ...]:
     if re.search(r"\(cid:\d+\)|\ufffd", text):
         flags.append("unmapped")
     labels = unicodedata.normalize("NFKC", text).translate(str.maketrans("يك", "یک"))
-    if labels.count("شروع") >= 3 and labels.count("پایان") >= 3 and len(re.findall(r"\d+:\d{2}", labels)) >= 8:
+    if labels.count("شروع") >= 3 and labels.count("پایان") >= 3 and (
+        "شماره درس" in labels or len(re.findall(r"\d+:\d{2}", labels)) >= 8
+    ):
         flags.append("schedule_grid")
     letters = [char for char in text if char.isalpha()]
     persian = sum(unicodedata.bidirectional(char) == "AL" for char in letters)
@@ -49,12 +45,15 @@ def parse(filename: str, data: bytes, settings: Settings | None = None,
     suffix = Path(filename).suffix.lower()
     if suffix == ".pdf":
         digest = sha256(data).hexdigest()
-        if digest == PINNED:
-            return pinned_timetable(data, settings, warnings)
-        if digest == CURRICULUM_SNAPSHOT:
-            pages = development_curriculum(settings.max_pdf_pages, warnings)
-        else:
-            pages = generic_pdf(data, settings.max_pdf_pages, warnings)
+        try:
+            if digest in SNAPSHOTS:
+                return timetable(data, settings, warnings)
+            if digest == CURRICULUM_SNAPSHOT:
+                pages = development_curriculum(data, settings.max_pdf_pages, warnings)
+            else:
+                pages = generic_pdf(data, settings.max_pdf_pages, warnings)
+        except RuntimeError as exc:
+            raise ValueError("خواندن صفحه‌های PDF کامل نشد.") from exc
     elif suffix in {".txt", ".md", ".markdown"}:
         try:
             pages = [(None, data.decode("utf-8-sig"))]
@@ -81,51 +80,64 @@ def parse(filename: str, data: bytes, settings: Settings | None = None,
 
 
 def generic_pdf(data: bytes, max_pages: int, warnings: list[str] | None):
-    try:
-        extracted = pdf_pages(data, max_pages)
-    except Exception as exc:
-        # PDF libraries may raise multiple parser-specific exceptions.
-        raise ValueError(f"PDF خوانده نشد. یک PDF متنی، بدون رمز و حداکثر {max_pages} صفحه وارد کنید.") from exc
     labels = {
         "empty": "صفحهٔ بدون متن، احتمال نیاز به OCR",
         "unmapped": "نویسه‌های خراب در استخراج",
         "low_persian_ratio": "نسبت پایین حروف فارسی، نیازمند بازبینی",
-        "schedule_grid": "قالب جدول زمانی هنوز پشتیبانی نمی‌شود و نیاز به بازبینی سطرها دارد",
     }
     pages = []
-    for number, content in extracted:
-        flags = page_flags(content)
-        if flags and warnings is not None:
-            warnings.append(f"صفحهٔ {number} · " + " / ".join(labels[flag] for flag in flags))
-        if not {"empty", "unmapped", "schedule_grid"}.intersection(flags):
-            pages.append((number, content))
+    with open_pdf(data, max_pages) as pdf:
+        for page in pdf:
+            number = page.number + 1
+            content = page.get_text()
+            flags = page_flags(content)
+            if "schedule_grid" in flags:
+                try:
+                    pages.extend(schedule_rows(page, warnings))
+                except ValueError:
+                    if warnings is not None:
+                        warnings.append(f"صفحهٔ {number} · قالب جدول زمانی شناخته نشد و به بازبینی نیاز دارد.")
+                continue
+            if flags and warnings is not None:
+                warnings.append(f"صفحهٔ {number} · " + " / ".join(labels[flag] for flag in flags))
+            if not {"empty", "unmapped"}.intersection(flags):
+                pages.append((number, content))
     return pages
 
 
-def development_curriculum(max_pages: int, warnings: list[str] | None):
-    if max_pages < 104:
-        raise ValueError(f"PDF از سقف {max_pages} صفحه بیشتر است.")
-    if warnings is not None:
-        warnings.append("برای این نسخه فقط خلاصه‌های موجود صفحات ۳، ۱۱ و ۱۲ وارد نمایه شدند. دامنهٔ اعتبار چارت هنوز تأیید نشده است.")
-    staged = ROOT / "data/tehran-expanded/pilot"
+def open_pdf(data: bytes, max_pages: int):
     try:
-        return [(page, (staged / f"ut-ca-curriculum-p{page:02}.md").read_text(encoding="utf-8"))
-                for page in (3, 11, 12)]
-    except OSError as exc:
-        raise ValueError("خلاصه‌های بازبینی‌شدهٔ چارت در پوشهٔ داده‌های پروژه پیدا نشدند.") from exc
+        pdf = pymupdf.open(stream=data, filetype="pdf")
+    except (ValueError, RuntimeError) as exc:
+        raise ValueError("ساختار فایل PDF خوانده نشد.") from exc
+    if pdf.needs_pass or len(pdf) > max_pages:
+        pdf.close()
+        raise ValueError(f"یک PDF بدون رمز و حداکثر {max_pages} صفحه وارد کنید.")
+    return pdf
 
 
-def pinned_timetable(data: bytes, settings: Settings, warnings: list[str] | None):
-    with pymupdf.open(stream=data, filetype="pdf") as pdf:
-        if len(pdf) > settings.max_pdf_pages:
-            raise ValueError(f"PDF از سقف {settings.max_pdf_pages} صفحه بیشتر است.")
-        extracted = []
+def development_curriculum(data: bytes, max_pages: int, warnings: list[str] | None):
+    with open_pdf(data, max_pages) as pdf:
+        pages = [(number, extract_curriculum_page(pdf[number - 1])) for number in DEVELOPMENT_PAGES]
+    if warnings is not None:
+        warnings.append("متن واقعی صفحات توسعهٔ ۳، ۱۱ و ۱۲ از PDF استخراج شد. صفحات دیگر وارد نمایه نشدند و دامنهٔ اعتبار چارت هنوز تأیید نشده است.")
+    return pages
+
+
+def schedule_rows(page, warnings):
+    rows, issues = extract_schedule_page(page)
+    if not rows:
+        raise ValueError("سطر قابل نمایه‌سازی پیدا نشد.")
+    if warnings is not None:
+        warnings.extend(f"صفحهٔ {page.number + 1} · {issue}" for issue in issues)
+    return [(page.number + 1, sentence) for _, _, _, sentence, _ in rows]
+
+
+def timetable(data: bytes, settings: Settings, warnings: list[str] | None):
+    extracted = []
+    with open_pdf(data, settings.max_pdf_pages) as pdf:
         for page in pdf:
-            number = page.number + 1
-            rows, issues = extract_schedule_page(page)
-            extracted.extend((number, sentence) for _, _, _, sentence, _ in rows)
-            if warnings is not None:
-                warnings.extend(f"صفحهٔ {number} · {issue}" for issue in issues)
+            extracted.extend(schedule_rows(page, warnings))
     if not extracted:
         raise ValueError("جدول شناخته شد اما سطر قابل نمایه‌سازی پیدا نشد.")
     if sum(len(text) for _, text in extracted) > settings.max_document_chars:

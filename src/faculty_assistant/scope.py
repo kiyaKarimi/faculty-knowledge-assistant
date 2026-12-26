@@ -59,7 +59,10 @@ def academic_scope(question: str, chunks: list[Chunk]) -> tuple[list[Chunk], boo
         if requested and normalize(metadata.institution) not in requested:
             continue
         period = normalize(metadata.entry_years if entry_filter else metadata.term)
-        if years and not years <= set(YEAR.findall(period)):
+        period_years = YEAR.findall(period)
+        if semester and len(years) == 1 and not entry_filter:
+            period_years = period_years[:1]
+        if years and not years <= set(period_years):
             continue
         offered = SEMESTER.search(normalize(metadata.term))
         if semester and (not offered or semester != SEMESTER_NUMBER.get(offered[1], offered[1])):

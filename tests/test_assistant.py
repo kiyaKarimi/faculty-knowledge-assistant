@@ -54,6 +54,31 @@ def test_pdf_limit_accepts_104_pages_with_original_pagination(kb):
     assert (chunk.page, chunk.text) == (104, "Faculty rules on the last page")
 
 
+def test_recognized_curriculum_reads_actual_development_pages(kb, monkeypatch):
+    from hashlib import sha256
+
+    import pymupdf
+
+    with pymupdf.open() as pdf:
+        for number in range(1, 105):
+            page = pdf.new_page()
+            page.insert_text((40, 50), f"Actual document page {number}")
+        blob = pdf.tobytes()
+    monkeypatch.setattr("faculty_assistant.ingestion.CURRICULUM_SNAPSHOT", sha256(blob).hexdigest())
+    warnings = []
+    kb.put("curriculum", "curriculum.pdf", blob, warnings=warnings)
+    assert [(chunk.page, chunk.text) for chunk in kb.chunks()] == [
+        (number, f"Actual document page {number}") for number in (3, 11, 12)
+    ]
+    assert any("متن واقعی" in warning for warning in warnings)
+    with kb.connect() as conn:
+        conn.execute("UPDATE chunks SET text='Previously indexed summary' WHERE source='curriculum'")
+    refreshed = kb.put("curriculum", "curriculum.pdf", blob, replace_version=1)
+    assert refreshed.version == 2 and all("Actual document" in chunk.text for chunk in kb.chunks())
+    with pytest.raises(ValueError, match="قبلاً"):
+        kb.put("curriculum", "curriculum.pdf", blob, replace_version=2)
+
+
 def test_replace_delete_restore_and_invalid_update(kb):
     original = kb.put("تقویم", "old.txt", "مهلت اعتراض نمره تا ۲۵ خرداد است.".encode())
     with pytest.raises(ValueError):

@@ -34,7 +34,7 @@ def test_verified_scope_counts_metadata_without_borrowing_another_source(tmp_pat
     kb = KnowledgeBase(tmp_path / "policy.sqlite3")
     for source, university, term, date in (
         ("eligible", "دانشگاه تهران", "نیمسال اول ۱۴۰۵", "۲۵ خرداد"),
-        ("another-term", "دانشگاه تهران", "نیمسال دوم ۱۴۰۵", "۳۰ تیر"),
+        ("another-term", "دانشگاه تهران", "۱۴۰۴–۱۴۰۵، نیمسال اول", "۳۰ تیر"),
         ("another-university", "دانشگاه صنعتی شریف", "نیمسال اول ۱۴۰۵", "۱۲ مرداد"),
     ):
         kb.put(source, "policy.txt", f"مهلت ثبت درخواست آزمایشی تا {date} است.".encode(),

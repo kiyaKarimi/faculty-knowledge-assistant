@@ -16,6 +16,7 @@ STRUCTURED_ROW = re.compile(r"^درس (.+?) با کد درس (\d{7,9}) و گرو
 SENTENCES = re.compile(r"(?<=[.!؟])\s+")
 SECTIONS = re.compile(r"\bگروه(?: های?)?\s+(\d{1,2}\b(?:\s*(?:،|,|و|یا)\s*(?:گروه\s+)?\d{1,2}\b)*)")
 ALL_SECTIONS = re.compile(r"\b(?:(?:همه(?: ی)?|تمام(?:ی)?) گروه ها|هر (?:دو|سه|چهار|چند) گروه)\b")
+TITLE_LETTERS = str.maketrans("آأإٱ", "اااا")
 FIELDS = (
     (INSTRUCTOR, "مدرس"),
     (re.compile(r"اتاق|کلاس[^؟.!]*\b(?:کجاست|کجاس|چنده|چند است)|(?:کدام|کدوم) کلاس"), "کلاس"),
@@ -28,10 +29,18 @@ FIELDS = (
 
 @dataclass(frozen=True)
 class ScheduleMatch:
-    rows: tuple[tuple[Chunk, str], ...]
+    rows: tuple[tuple[Chunk, str, str], ...]
     missing: bool
     clarify_groups: tuple[str, ...] = ()
     conflict: bool = False
+
+
+def title_matches(title: str, query: str) -> bool:
+    if contains(title, query):
+        return True
+    title = title.translate(TITLE_LETTERS)
+    pattern = r"\s*".join(map(re.escape, "".join(title.split())))
+    return bool(title and re.search(rf"(?<!\w){pattern}(?!\w)", query.translate(TITLE_LETTERS)))
 
 
 def structured_rows(chunk: Chunk):
@@ -67,7 +76,7 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
             title, code, group = match.groups()
             if group.isdigit():
                 group = f"{int(group):02d}"
-            if not (contains(code, query) or (title != "عنوان نامشخص" and contains(title, query))):
+            if not (contains(code, query) or (title != "عنوان نامشخص" and title_matches(title, query))):
                 continue
             matched_course = True
             if sections and (not group.isdigit() or int(group) not in sections):
@@ -89,7 +98,10 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
             key = (context[:4], *available.items())
             if key not in seen:
                 seen.add(key)
-                results.append((chunk, line))
+                heading, *original_fields = line.removesuffix(".").split("؛ ")
+                relevant = [part for part in original_fields
+                            if any(normalize(part).startswith(label + " ") for label in requested | {"گرایش"})]
+                results.append((chunk, line, "؛ ".join([heading, *relevant]) + "."))
     if not matched_course:
         return None
     clarify = set()
@@ -117,7 +129,7 @@ def evidence_for_schedule(question: str, chunks: list[Chunk]) -> tuple[list[tupl
         for line in re.split(r"(?<=[.!؟؛])\s+", chunk.text):
             plain = normalize(line)
             title = ROW_TITLE.search(plain)
-            if title and contains(title[1] or title[2], query):
+            if title and title_matches(title[1] or title[2], query):
                 if (asks_instructor and title[1]) or (asks_time and re.search(r"\d{1,2}:\d{2}", plain)):
                     found.append((chunk, line))
             elif asks_time and "بهستان" in query and "بهستان" in plain and found and found[-1][0].id == chunk.id:

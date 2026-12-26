@@ -8,7 +8,7 @@ import sqlite3
 
 from .config import Settings, database_path, load_settings
 from .ingestion import CURRICULUM_SNAPSHOT, parse
-from .timetable_pdf import PINNED, URL as TIMETABLE_URL
+from .timetable_pdf import SNAPSHOTS
 
 
 @dataclass(frozen=True)
@@ -140,14 +140,22 @@ class KnowledgeBase:
                 (digest,),
             ).fetchone()
             if duplicate:
-                raise ValueError(f"این فایل قبلاً با نام «{duplicate[0]}» در پایگاه دانش فعال شده است.")
+                same_document = duplicate[0] == source
+                current = conn.execute(
+                    "SELECT page, text FROM chunks WHERE source=? ORDER BY id", (source,),
+                ).fetchall() if same_document else []
+                source_page = json.loads(row[2]).get("source_page") if same_document else None
+                refreshed = [(page if page is not None else source_page, text) for page, text in parsed]
+                if not same_document or current == refreshed:
+                    raise ValueError(f"این فایل قبلاً با نام «{duplicate[0]}» در پایگاه دانش فعال شده است.")
             version = row[0] + 1 if row else 1
-            if metadata is None and digest == PINNED and Path(filename).suffix.lower() == ".pdf":
+            if metadata is None and digest in SNAPSHOTS and Path(filename).suffix.lower() == ".pdf":
+                url, term, version_date = SNAPSHOTS[digest]
                 metadata = SourceMetadata(
                     institution="دانشگاه تهران", faculty="مهندسی برق و کامپیوتر",
-                    degree="تحصیلات تکمیلی", term="۱۴۰۵–۱۴۰۶، نیمسال اول",
-                    source_url=TIMETABLE_URL, source_kind="schedule", source_status="staged_mirror",
-                    source_version_date="۱۴۰۵/۰۶/۰۴",
+                    degree="تحصیلات تکمیلی", term=term,
+                    source_url=url, source_kind="schedule", source_status="staged_mirror",
+                    source_version_date=version_date,
                     permission_note="Derived academic facts from a public mirror.",
                 )
             if metadata is None and digest == CURRICULUM_SNAPSHOT and Path(filename).suffix.lower() == ".pdf":
@@ -155,7 +163,7 @@ class KnowledgeBase:
                     institution="دانشگاه تهران", faculty="مهندسی برق و کامپیوتر",
                     degree="کارشناسی ارشد", source_kind="curriculum", source_status="staged_mirror",
                     source_url="https://github.com/Mohammad-Khoshroo/UT-PLAN/blob/main/curriculums/CA-MSc-Curriculum-402.pdf",
-                    permission_note="Development excerpts from a public mirror. Approval and entry years unverified.",
+                    permission_note="Development pages extracted from a public mirror. Approval and entry years unverified.",
                 )
             if metadata is None:
                 metadata = SourceMetadata(**json.loads(row[2])) if active_version else SourceMetadata()

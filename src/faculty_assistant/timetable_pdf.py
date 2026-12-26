@@ -1,4 +1,4 @@
-"""Extract the pinned University of Tehran timetable by PDF cell coordinates."""
+"""Extract compatible timetables by PDF cell coordinates and verified headers."""
 import re
 import unicodedata
 
@@ -10,6 +10,15 @@ from .text import VARIANTS
 PINNED = "ecda4f8bdf230c9f03a36fb47b7572cbd975fd34017a68736b20a1bf7b8df51f"
 DAYS = ("چهارشنبه", "سه‌شنبه", "دوشنبه", "یکشنبه", "شنبه")
 URL = "https://github.com/Mohammad-Khoshroo/UT-PLAN/blob/main/official-semester-course-schedules/master%201405-06-1.pdf"
+SNAPSHOTS = {
+    PINNED: (URL, "۱۴۰۵–۱۴۰۶، نیمسال اول", "۱۴۰۵/۰۶/۰۴"),
+    "559f16fe3a3e961f02356a0bdca2e46a1c49c2bb617cf9a4e20c15883f7b83a5": (
+        URL.replace("1405-06-1", "1404-05-1"), "۱۴۰۴–۱۴۰۵، نیمسال اول", "۱۴۰۴/۰۷/۱۴",
+    ),
+    "63e5ff2b0dd1fd1236277a15c8728751335d80f053598fda799251f4c04b8f3d": (
+        URL.replace("1405-06-1", "1404-05-2"), "۱۴۰۴–۱۴۰۵، نیمسال دوم", "۱۴۰۴/۱۱/۲۴",
+    ),
+}
 CLOCK = re.compile(r"(?:[01]?\d|2[0-3]):[0-5]\d")
 
 
@@ -102,17 +111,29 @@ def page_glyphs(page):
             for line in block.get("lines", []) for span in line["spans"] for g in span["chars"]]
 
 
-def note_column_label(table, glyphs):
+def header_at_column(table, glyphs, column, *, last_column=None, top=1, bottom=3):
     # The PDF merges some header cells across columns. Use the body column's
     # horizontal bounds to read its own portion of the header.
-    x0, _, x1, _ = next(row.cells[0] for row in table.rows[3:] if row.cells[0])
-    y0, y1 = table.rows[1].bbox[1], table.rows[3].bbox[1]
+    rect = next((row.cells[column] for row in table.rows[3:] if row.cells[column]), None)
+    if rect is None:
+        return ""
+    x0, _, x1, _ = rect
+    if last_column is not None:
+        right = next((row.cells[last_column] for row in table.rows[3:] if row.cells[last_column]), None)
+        if right is None:
+            return ""
+        x1 = right[2]
+    y0, y1 = table.rows[top].bbox[1], table.rows[bottom].bbox[1]
     header_glyphs = []
     for glyph in glyphs:
         x, y = glyph_center(glyph)
         if x0 <= x < x1 and y0 <= y < y1:
             header_glyphs.append(glyph)
-    heading = cell_text(header_glyphs)
+    return cell_text(header_glyphs)
+
+
+def note_column_label(table, glyphs):
+    heading = header_at_column(table, glyphs, 0)
     if heading == "توضیحات":
         return heading
     if "نیاز" in heading:
@@ -153,9 +174,21 @@ def rows_for_page(page, *, table=None, glyphs=None):
 
 
 def extract_schedule_page(page):
-    """Return row sentences and their extraction observations for the known layout."""
-    table, = page.find_tables().tables
+    """Return row sentences and extraction observations for a compatible layout."""
+    tables = [t for t in page.find_tables().tables if t.col_count == 19 and t.row_count >= 4]
+    if len(tables) != 1:
+        raise ValueError(f"Unexpected timetable layout on page {page.number + 1}")
+    table, = tables
     glyphs = page_glyphs(page)
+    headings = {1: "تاریخ امتحان", 2: "گرایش", 3: "کلاس", 14: "مدرس",
+                15: "واحد", 16: "گروه", 17: "شماره درس", 18: "نام درس"}
+    if any(header_at_column(table, glyphs, column) != label for column, label in headings.items()):
+        raise ValueError(f"Unexpected timetable column headings on page {page.number + 1}")
+    for column, day in zip(range(4, 14, 2), DAYS):
+        if (header_at_column(table, glyphs, column, last_column=column + 1, bottom=2) != day.replace("\u200c", " ")
+                or header_at_column(table, glyphs, column, top=2) != "پایان"
+                or header_at_column(table, glyphs, column + 1, top=2) != "شروع"):
+            raise ValueError(f"Unexpected weekday columns on page {page.number + 1}")
     label = note_column_label(table, glyphs)
     issues = ["note column heading not recognized"] if label == "یادداشت جدول" else []
     rows = []

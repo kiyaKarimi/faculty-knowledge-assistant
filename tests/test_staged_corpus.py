@@ -43,6 +43,10 @@ def test_staged_schedule_answers_all_requested_fields_from_one_row(tmp_path):
     assert citation.chunk.source == "ut-4051-stage-p05" and citation.chunk.page == 5
     assert all(fact in citation.quote for fact in ("دکتر فیلی", "کلاس 219", "05/10/28 صبح"))
     assert not result.partial
+    tight = answer(kb, "استاد ابزاردقیق پیشرفته کیست؟")
+    assert tight.action == "answer"
+    assert "دکتر مشیری" in tight.text and "کلاس 211" not in tight.text
+    assert "کلاس 211" in tight.citations[0].quote
 
     note = answer(kb, "پیش‌نیاز درس ۸۱۰۱۹۶۳ چیست؟")
     assert "فرآیند اتفاقی + DSP" in note.text
@@ -68,6 +72,9 @@ def test_staged_regulation_retains_scope_and_original_page(tmp_path):
     assert citation.chunk.page == 2
     assert citation.chunk.metadata.source_kind == "regulation"
     assert citation.chunk.metadata.source_url.startswith("https://academics.ut.ac.ir/")
+    appeal = answer(kb, "مهلت اعتراض نمره در دانشگاه تهران چقدر است؟")
+    assert "استاد هنگام ثبت نمره بازهٔ بازبینی را در سامانه مشخص می‌کند" in appeal.text
+    assert "تاریخ ثابتی" in appeal.text and appeal.citations[0].chunk.page == 4
     assert not answer(kb, "مهلت حذف اضطراری کارشناسی ارشد دانشگاه صنعتی شریف چقدر است؟").citations
 
     def unexpected_generate(prompt):
@@ -85,6 +92,7 @@ def test_staged_schedule_clarifies_only_when_group_changes_answer(tmp_path):
     uncertain = answer(kb, "استاد فرآیندهای اتفاقی کیست؟", trace=trace)
     assert uncertain.action == "clarify" and not uncertain.citations
     assert "01، 02" in uncertain.text
+    assert answer(kb, "استاد فرایندهای اتفاقی کیست؟").action == "clarify"
     assert {candidate.chunk.page for candidate in trace.structured_candidates} == {3, 4}
 
     selected = answer(kb, "استاد فرآیندهای اتفاقی گروه ۲ کیست؟")

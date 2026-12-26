@@ -21,6 +21,7 @@ from .schedule import (
 class Citation:
     chunk: Chunk
     quote: str
+    display: str | None = None
 
 
 @dataclass(frozen=True)
@@ -53,7 +54,7 @@ class Answer:
 
     @property
     def text(self) -> str:
-        lines = [f"{citation.quote} [{i}]" for i, citation in enumerate(self.citations, start=1)]
+        lines = [f"{citation.display or citation.quote} [{i}]" for i, citation in enumerate(self.citations, start=1)]
         if not lines or self.partial or self.followup:
             lines.append(self.message)
         return "\n".join(lines)
@@ -82,7 +83,9 @@ MODEL_GENERIC_TERMS = set(
 COURSE_UNITS_QUESTION = re.compile(r"\bدرس (.+?) چند واحد\b")
 UNITS_VALUE = re.compile(r"\b(?:\d+|یک|دو|سه|چهار|پنج|شش) واحد\b|\bواحد \d+\b")
 EXAM_REFERENCE = re.compile(r"(?:رفرنس|منبع|کتاب).{0,30}امتحان|امتحان.{0,30}(?:رفرنس|منبع|کتاب)")
+CURRICULUM_REQUEST = re.compile(r"\b(?:چارت|برنامه درسی)\b")
 SECTION_REPLY = re.compile(r"(?:گروه\s*)?([0-9]{1,2})[؟.!،]*")
+DEPENDENT_RULE = re.compile(r"در همان (?:مهلت|بازه)|^این بند\b")
 
 
 def ask_for_section(clarification: SectionClarification) -> Answer:
@@ -158,8 +161,17 @@ def validate(raw: str, candidates: dict[int, Citation], *, max_citations: int) -
 
 
 def sentences(chunk: Chunk) -> list[str]:
-    return [excerpt for line in re.split(r"(?<=[.!؟])\s+", chunk.text)
-            for excerpt in ([line] if STRUCTURED_ROW.match(normalize(line)) else re.split(r"(?<=؛)\s+", line))]
+    result = []
+    for line in re.split(r"(?<=[.!؟])\s+", chunk.text):
+        if result and chunk.metadata.source_kind == "regulation" and DEPENDENT_RULE.search(normalize(line)):
+            result[-1] += " " + line
+        elif STRUCTURED_ROW.match(normalize(line)) or (
+            chunk.metadata.source_kind == "curriculum" and line.startswith("درس ") and "؛ تعداد واحد " in line
+        ):
+            result.append(line)
+        else:
+            result.extend(re.split(r"(?<=؛)\s+", line))
+    return result
 
 
 def extract(question: str, chunks: list[Chunk], settings: Settings,
@@ -250,10 +262,13 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         trace.verified_scope_terms = sorted(verified_scope_terms)
     if scope_missing:
         return Answer(message="در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.")
-    structured = evidence_for_structured_schedule(question, snapshot, selected_section=selected_section)
+    normalized_question = normalize(question)
+    asks_curriculum = bool(CURRICULUM_REQUEST.search(normalized_question))
+    structured = None if asks_curriculum else evidence_for_structured_schedule(
+        question, snapshot, selected_section=selected_section,
+    )
     if selected_section is not None and structured is None:
         return Answer()
-    normalized_question = normalize(question)
     _, *technical = TECHNICAL_PART.split(normalized_question, maxsplit=1)
     method = method or settings.retrieval_method
     chunks = []
@@ -264,6 +279,8 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         pool = snapshot
         if structured is not None:
             pool = [chunk for chunk in snapshot if chunk.metadata.source_kind == "learning"]
+        elif asks_curriculum:
+            pool = [chunk for chunk in snapshot if chunk.metadata.source_kind == "curriculum"]
         elif PREREQUISITE.search(normalized_question) or UNSUPPORTED.search(normalized_question):
             pool = [chunk for chunk in snapshot if chunk.metadata.source_kind != "schedule"]
         if verified_scope_terms and not technical:
@@ -281,7 +298,7 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
             trace.ranked_chunks = ranked_chunks
     query = set(tokens(question))
     if structured is not None:
-        citations = tuple(Citation(chunk, quote) for chunk, quote in structured.rows)
+        citations = tuple(Citation(chunk, quote, display) for chunk, quote, display in structured.rows)
         if trace is not None:
             trace.structured_candidates.extend(citations)
         if structured.clarify_groups:
