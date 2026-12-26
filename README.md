@@ -108,6 +108,8 @@ python eval/custodian_run.py --questions QUESTIONS.jsonl --db FROZEN.sqlite3 --o
 
 Each input line contains the two strings `id` and `question`. The output contains ranked passages, scoped candidate IDs, model input when enabled, returned citations, latency, answer action, and hashes of the question file and active corpus. It uses a read-only copy of the supplied SQLite snapshot. Keep the output with the custodian because it contains questions and evidence text. Use `--system-ref` to identify a locked source archive without Git metadata. Add `--llm` only for an endpoint approved to receive those questions. The capture records system output for later independent grading.
 
+The custodian can then score the saved trace offline with `eval/custodian_score.py`. The scorer verifies the file hashes and human judgments and exports aggregate and slice metrics. [Gold and judgment schemas, commands and metric definitions](docs/TEHRAN_CUSTODIAN_SCORING.md)
+
 An alternate package index can be selected with `PIP_INDEX_URL`. The application can run offline with local model files and endpoints.
 
 ## معرفی فارسی
