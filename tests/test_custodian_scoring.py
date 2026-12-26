@@ -129,6 +129,8 @@ def test_scoring_keeps_ranking_citations_and_abstention_separate(scoring_files):
     assert metrics["false_answer_rate"]["value"] == 0.5
     assert metrics["system_errors"] == 1
     assert report["paired_human_correctness"]["interval_95"] == [0, 0]
+    assert report["baseline_overall"] == metrics
+    assert report["baseline_slices"] == report["slices"]
     assert "items" not in report and "records" not in report
 
 
@@ -138,3 +140,42 @@ def test_scoring_rejects_judgments_for_changed_run(scoring_files):
     result = call_scorer(scoring_files)
     assert result.returncode != 0 and "different run file" in result.stderr
     assert not score.exists()
+
+
+def test_retrieval_only_comparison_checks_recorded_run_conditions(scoring_files):
+    run, _, judgments, score = scoring_files
+    other_run = run.with_name("baseline.json")
+    other_judgments = judgments.with_name("baseline-judgments.json")
+    trace = json.loads(run.read_bytes())
+    reviews = json.loads(judgments.read_bytes())
+    git = {"commit": "a" * 40, "dirty": False}
+    settings = {"retrieval_limit": 8, "retrieval_method": "bm25"}
+    trace.update(git=git, settings=settings, model="fixture-model", system_prompt="fixture prompt")
+    write_json(judgments, {**reviews, "run_sha256": write_json(run, trace)})
+    baseline = {**trace, "retrieval_method": "hybrid", "embedding_model": "fixture-embedding"}
+    flags = ("--baseline-run", str(other_run), "--baseline-judgments", str(other_judgments),
+             "--require-retrieval-only")
+
+    def compare(other):
+        digest = write_json(other_run, other)
+        write_json(other_judgments, {**reviews, "run_sha256": digest})
+        return call_scorer(scoring_files, *flags)
+
+    for changed, message in (
+        ({"git": {**git, "dirty": True}}, "same clean Git revision"),
+        ({"git": {**git, "commit": "b" * 40}}, "same clean Git revision"),
+        ({"settings": {**settings, "retrieval_limit": 3}}, "matching recorded settings"),
+        ({"model": "another-model"}, "same answer model and system prompt"),
+        ({"system_prompt": "changed prompt"}, "same answer model and system prompt"),
+        ({"retrieval_method": "bm25"}, "different retrieval methods"),
+    ):
+        rejected = compare({**baseline, **changed})
+        assert rejected.returncode == 2 and message in rejected.stderr
+        assert not score.exists()
+    accepted = compare({**baseline, "settings": {**settings, "retrieval_method": "hybrid"}})
+    assert accepted.returncode == 0, accepted.stderr
+    report = json.loads(score.read_bytes())
+    assert report["comparison_kind"] == "retrieval_only"
+    assert report["identity"]["settings_sha256"] == report["baseline_identity"]["settings_sha256"]
+    assert report["baseline_identity"]["embedding_model"] == "fixture-embedding"
+    assert "fixture prompt" not in score.read_text()

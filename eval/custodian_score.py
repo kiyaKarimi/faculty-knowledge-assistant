@@ -170,11 +170,21 @@ def score_saved(run_bytes, gold_bytes, judgments_bytes):
     require(bool(records) and records.keys() == items.keys() == grades.keys(),
             "Each run item must have exactly one gold item and one human judgment.")
     rows = [score_item(record, items[cid], grades[cid], chunks) for cid, record in records.items()]
+    settings = run.get("settings")
+    if settings is not None:
+        require(isinstance(settings, dict), "The recorded settings must be an object.")
+        settings = {key: value for key, value in settings.items() if key != "retrieval_method"}
     return rows, {
         "run_sha256": judgments["run_sha256"], "gold_sha256": judgments["gold_sha256"],
         "judgments_sha256": sha256(judgments_bytes).hexdigest(), "corpus_sha256": run["corpus_sha256"],
         "question_file_sha256": run["question_file_sha256"], "retrieval_method": run["retrieval_method"],
         "gold_version": gold.get("version"),
+        "system_ref": run.get("system_ref"),
+        "git": run.get("git"),
+        "model": run.get("model"),
+        "embedding_model": run.get("embedding_model"),
+        "settings_sha256": sha256(encoded(settings)).hexdigest() if settings is not None else None,
+        "system_prompt_sha256": sha256(encoded(run["system_prompt"])).hexdigest() if run.get("system_prompt") else None,
     }
 
 
@@ -249,27 +259,59 @@ def paired_correctness(rows, baseline, seed=35, draws=2000):
             "interval_95": [round(ordered[ceil(q * draws) - 1], 6) for q in (0.025, 0.975)]}
 
 
+def verify_retrieval_only_comparison(primary, baseline):
+    a, b = primary["git"] or {}, baseline["git"] or {}
+    if a.get("commit") or b.get("commit"):
+        require(a.get("commit") == b.get("commit") and a.get("dirty") is False and b.get("dirty") is False,
+                "A retrieval-only comparison requires the same clean Git revision.")
+    else:
+        require(primary["system_ref"] and primary["system_ref"] == baseline["system_ref"],
+                "A retrieval-only archive comparison requires the same recorded system reference.")
+    require(primary["settings_sha256"] and primary["settings_sha256"] == baseline["settings_sha256"],
+            "A retrieval-only comparison requires matching recorded settings.")
+    require(primary["model"] == baseline["model"]
+            and primary["system_prompt_sha256"] == baseline["system_prompt_sha256"],
+            "A retrieval-only comparison requires the same answer model and system prompt.")
+    require(primary["retrieval_method"] != baseline["retrieval_method"],
+            "A retrieval-only comparison requires different retrieval methods.")
+
+
+def metrics_by_slice(rows):
+    slices = defaultdict(list)
+    for row in rows:
+        slices[row["slice"]].append(row)
+    return {category: aggregate(slices[category]) for category in sorted(slices)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("run", "gold", "judgments", "out"):
         parser.add_argument("--" + name, required=True, type=Path)
     parser.add_argument("--baseline-run", type=Path)
     parser.add_argument("--baseline-judgments", type=Path)
+    parser.add_argument("--require-retrieval-only", action="store_true",
+                        help="Require a controlled comparison changing only the retrieval method.")
     args = parser.parse_args()
     if bool(args.baseline_run) != bool(args.baseline_judgments):
         parser.error("Provide both baseline files for a paired comparison.")
+    if args.require_retrieval_only and not args.baseline_run:
+        parser.error("--require-retrieval-only requires a paired baseline.")
     if args.out.exists():
         parser.error("--out must identify a new file.")
     try:
         labels = args.gold.read_bytes()
         rows, identity = score_saved(args.run.read_bytes(), labels, args.judgments.read_bytes())
         report = {"format": "faculty-custodian-score-v1", "identity": identity, "overall": aggregate(rows),
-                  "slices": {category: aggregate([r for r in rows if r["slice"] == category])
-                             for category in sorted({r["slice"] for r in rows})}}
+                  "slices": metrics_by_slice(rows)}
         if args.baseline_run:
             baseline, baseline_identity = score_saved(args.baseline_run.read_bytes(), labels,
                                                       args.baseline_judgments.read_bytes())
+            if args.require_retrieval_only:
+                verify_retrieval_only_comparison(identity, baseline_identity)
+            report["comparison_kind"] = "retrieval_only" if args.require_retrieval_only else "paired_systems"
             report["baseline_identity"] = baseline_identity
+            report["baseline_overall"] = aggregate(baseline)
+            report["baseline_slices"] = metrics_by_slice(baseline)
             report["paired_human_correctness"] = paired_correctness(rows, baseline)
         with args.out.open("x", encoding="utf-8") as destination:
             json.dump(report, destination, ensure_ascii=False, indent=2, allow_nan=False)

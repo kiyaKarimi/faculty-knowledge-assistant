@@ -15,6 +15,8 @@ Record the hash and full commit at the independent freeze. Keep the database, qu
 
 For a paired comparison, add `--baseline-run BASELINE_RUN.json --baseline-judgments BASELINE_JUDGMENTS.json`. Both runs must use the same question bytes, active corpus and gold file. Create separate human judgments for each run. Keep the questions, run traces, gold and judgments in the custodian's workspace. The scorer exports aggregate and slice results plus file checksums. Small slices and small fact-family counts should be reported descriptively.
 
+Add `--require-retrieval-only` for the controlled baseline comparison at defense. The scorer requires different retrieval methods, the same clean Git revision or verified archive reference, and matching recorded settings, answer model name and system prompt. The selected retriever is compared using the explicit method recorded in the run. The report includes both sets of metrics, the paired correctness difference and checksums for the settings and prompt. The custodian still records endpoint and model artifact versions because the scorer compares the model names recorded by the runner.
+
 ## Gold and human judgments
 
 `GOLD.json` contains `version` if one is assigned, `question_file_sha256`, `corpus_sha256`, and `items`. For each item, provide:
