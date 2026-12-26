@@ -1,6 +1,6 @@
 """Record answer traces for a custodian-supplied question file without labels."""
 import argparse
-from contextlib import closing
+from contextlib import closing, contextmanager
 from dataclasses import asdict
 from hashlib import sha256
 import json
@@ -98,15 +98,8 @@ def make_record(kb, item, method, retrieve, generate, snapshot):
     }
 
 
-def run(question_bytes, database, method, use_model, system_ref):
-    questions = read_questions(question_bytes)
-    settings = load_settings()
-    model = load_model_settings() if use_model else None
-    embeddings = load_embedding_settings() if method == "hybrid" else None
-    generate = llm_from_env(settings) if use_model else None
-    if use_model and generate is None:
-        raise ValueError("--llm requires a configured model endpoint.")
-    retrieve = hybrid_retriever(settings) if method == "hybrid" else lexical_retriever(method, settings)
+@contextmanager
+def corpus_snapshot(database, settings):
     with TemporaryDirectory() as work:
         copy_path = Path(work) / "corpus.sqlite3"
         source_uri = database.resolve().as_uri() + "?mode=ro"
@@ -117,13 +110,34 @@ def run(question_bytes, database, method, use_model, system_ref):
         if not snapshot:
             raise ValueError("The supplied database has no active corpus.")
         chunks = [asdict(chunk) for chunk in snapshot]
+        yield kb, revision, snapshot, chunks, sha256(encoded(chunks)).hexdigest()
+
+
+def run(question_bytes, database, method, use_model, system_ref, *,
+        expected_commit=None, expected_corpus=None):
+    identity = git_identity()
+    if expected_commit is not None and (identity["commit"] != expected_commit or identity["dirty"] is not False):
+        raise ValueError("Expected the pinned Git commit in a clean checkout.")
+    questions = read_questions(question_bytes)
+    settings = load_settings()
+    with corpus_snapshot(database, settings) as (kb, revision, snapshot, chunks, corpus_hash):
+        if expected_corpus is not None and expected_corpus != corpus_hash:
+            raise ValueError("The active corpus does not match the pinned SHA-256.")
+        model = load_model_settings() if use_model else None
+        embeddings = load_embedding_settings() if method == "hybrid" else None
+        generate = llm_from_env(settings) if use_model else None
+        if use_model and generate is None:
+            raise ValueError("--llm requires a configured model endpoint.")
+        retrieve = hybrid_retriever(settings) if method == "hybrid" else lexical_retriever(method, settings)
         records = [make_record(kb, item, method, retrieve, generate, snapshot) for item in questions]
         if kb.index_revision() != revision:
             raise RuntimeError("The corpus changed during the evaluation.")
+    if expected_commit is not None and git_identity() != identity:
+        raise RuntimeError("The Git checkout changed during the evaluation.")
     return {
-        "format": "faculty-custodian-run-v1", "system_ref": system_ref, "git": git_identity(),
+        "format": "faculty-custodian-run-v1", "system_ref": system_ref, "git": identity,
         "question_file_sha256": sha256(question_bytes).hexdigest(),
-        "corpus_sha256": sha256(encoded(chunks)).hexdigest(), "corpus_revision": revision,
+        "corpus_sha256": corpus_hash, "corpus_revision": revision,
         "retrieval_method": method, "model": model.model if model else None,
         "embedding_model": embeddings.model if embeddings else None,
         "system_prompt": SYSTEM_PROMPT if use_model else None,
@@ -134,17 +148,29 @@ def run(question_bytes, database, method, use_model, system_ref):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--questions", required=True, type=Path, help="UTF-8 JSONL containing only id and question.")
+    parser.add_argument("--questions", type=Path, help="UTF-8 JSONL containing only id and question.")
     parser.add_argument("--db", required=True, type=Path, help="SQLite corpus supplied by the evaluation custodian.")
-    parser.add_argument("--out", required=True, type=Path, help="New results JSON file in the custodian's workspace.")
+    parser.add_argument("--out", type=Path, help="New results JSON file in the custodian's workspace.")
+    parser.add_argument("--corpus-sha256-only", action="store_true", help="Print the active corpus hash without evaluating questions.")
+    parser.add_argument("--expect-commit", help="Require a clean checkout at this full Git commit.")
+    parser.add_argument("--expect-corpus-sha256", help="Require this active corpus hash before answering.")
     parser.add_argument("--system-ref", help="Locked build ID or revision when running an exported source archive.")
     parser.add_argument("--method", default="bm25", choices=("bm25", "char3", "hybrid"))
     parser.add_argument("--llm", action="store_true", help="Enable the configured model endpoint.")
     args = parser.parse_args()
-    if args.out.exists():
-        parser.error("--out must identify a new file.")
     try:
-        data = run(args.questions.read_bytes(), args.db, args.method, args.llm, args.system_ref)
+        if args.corpus_sha256_only:
+            if any((args.questions, args.out, args.expect_commit, args.expect_corpus_sha256, args.llm)):
+                parser.error("--corpus-sha256-only requires only --db.")
+            with corpus_snapshot(args.db, load_settings()) as (_, _, _, _, corpus_hash):
+                print(corpus_hash)
+            return
+        if args.questions is None or args.out is None:
+            parser.error("--questions and --out are required for an evaluation run.")
+        if args.out.exists():
+            parser.error("--out must identify a new file.")
+        data = run(args.questions.read_bytes(), args.db, args.method, args.llm, args.system_ref,
+                   expected_commit=args.expect_commit, expected_corpus=args.expect_corpus_sha256)
         with args.out.open("x", encoding="utf-8") as destination:
             json.dump(data, destination, ensure_ascii=False, indent=2, allow_nan=False)
             destination.write("\n")

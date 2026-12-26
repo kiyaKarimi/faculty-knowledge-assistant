@@ -6,7 +6,35 @@ import sys
 
 import pytest
 
+from faculty_assistant.storage import KnowledgeBase
+
 SCORER = Path(__file__).resolve().parents[1] / "eval/custodian_score.py"
+RUNNER = SCORER.with_name("custodian_run.py")
+
+
+def test_runner_checks_pinned_corpus_and_commit(tmp_path):
+    database = tmp_path / "synthetic.sqlite"
+    kb = KnowledgeBase(database)
+    kb.put("fixture", "fixture.txt", "در آزمایش ساختگی شمارهٔ اتاق ۱۲ است.".encode())
+    questions = tmp_path / "questions.jsonl"
+    questions.write_text('{"id":"fixture","question":"شمارهٔ اتاق چیست؟"}\n', encoding="utf-8")
+    output = tmp_path / "run.json"
+    command = [sys.executable, str(RUNNER), "--db", str(database)]
+    fingerprint = subprocess.check_output(
+        [*command, "--corpus-sha256-only"], text=True
+    ).strip()
+    command += ["--questions", str(questions), "--out", str(output)]
+    for flag, value, message in (
+        ("--expect-commit", "0" * 40, "pinned Git commit"),
+        ("--expect-corpus-sha256", "0" * 64, "pinned SHA-256"),
+    ):
+        rejected = subprocess.run([*command, flag, value], capture_output=True, text=True)
+        assert rejected.returncode == 2 and message in rejected.stderr
+        assert not output.exists()
+    subprocess.run([*command, "--expect-corpus-sha256", fingerprint], check=True)
+    data = json.loads(output.read_text(encoding="utf-8"))
+    assert data["corpus_sha256"] == fingerprint
+    assert {record["id"] for record in data["records"]} == {"fixture"}
 
 
 def write_json(path, data):

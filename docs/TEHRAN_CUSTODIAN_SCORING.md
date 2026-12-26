@@ -5,9 +5,13 @@
 The independent custodian holds the questions and gold file. A second reviewer checks the labels and source mappings. Use a fresh project copy and the agreed corpus, system revision, prompt and model configuration. See the [freeze checklist](BENCHMARK_FREEZE_CHECKLIST.md).
 
 ```text
-python eval/custodian_run.py --questions QUESTIONS.jsonl --db FROZEN.sqlite3 --out RUN.json --method bm25
+python eval/custodian_run.py --db FROZEN.sqlite3 --corpus-sha256-only
+git rev-parse HEAD
+python eval/custodian_run.py --questions QUESTIONS.jsonl --db FROZEN.sqlite3 --out RUN.json --method bm25 --expect-commit FULL_COMMIT --expect-corpus-sha256 CORPUS_HASH
 python eval/custodian_score.py --run RUN.json --gold GOLD.json --judgments JUDGMENTS.json --out SCORE.json
 ```
+
+Record the hash and full commit at the independent freeze. Keep the database, questions and results outside the clean checkout. The first command only reads the corpus snapshot and can run before questions exist. The evaluation stops before answering if the checkout is dirty, the commit differs or the active corpus hash differs. Record the agreed runtime and model settings separately. For a source archive without Git, verify the archive checksum externally and record it with `--system-ref`.
 
 For a paired comparison, add `--baseline-run BASELINE_RUN.json --baseline-judgments BASELINE_JUDGMENTS.json`. Both runs must use the same question bytes, active corpus and gold file. Create separate human judgments for each run. Keep the questions, run traces, gold and judgments in the custodian's workspace. The scorer exports aggregate and slice results plus file checksums. Small slices and small fact-family counts should be reported descriptively.
 
