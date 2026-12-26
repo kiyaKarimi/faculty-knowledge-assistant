@@ -109,3 +109,26 @@ def test_same_offering_reports_conflicting_sources(tmp_path):
     assert conflict.action == "conflict" and "مقادیر متفاوتی" in conflict.text
     assert {citation.chunk.page for citation in conflict.citations} == {1, 2}
     assert answer(kb, "درس آزمایشی چند واحد دارد؟").action == "answer"
+
+
+def test_group_followup_keeps_the_original_course_and_scope_until_revision_changes(tmp_path):
+    kb = KnowledgeBase(tmp_path / "scoped-groups.sqlite3")
+    seed_pilot(kb, CANDIDATE / "manifest.csv")
+    metadata = SourceMetadata(institution="دانشگاه تهران", term="نیمسال دوم ۱۴۰۵", source_kind="schedule")
+    kb.put("next-semester", "schedule.txt",
+           "درس فرآیندهای اتفاقی با کد درس 8101272 و گروه 02؛ مدرس دکتر آزمایشی.".encode(), metadata=metadata)
+    original = "استاد فرآیندهای اتفاقی دانشگاه تهران در نیمسال اول ۱۴۰۵ کیست؟"
+    first = answer(kb, original)
+    assert first.section_clarification is not None
+    unknown = answer(kb, "گروه ۹۹", section_clarification=first.section_clarification)
+    assert unknown.action == "clarify" and unknown.section_clarification == first.section_clarification
+    result = answer(kb, "۰۲", section_clarification=unknown.section_clarification)
+    assert result.action == "answer"
+    assert len(result.citations) == 1 and result.citations[0].chunk.page == 4
+    assert "دکتر سرافراز" in result.text
+    assert answer(kb, "گروه ۲").action == "clarify"
+
+    kb.put("new-document", "note.txt", "متن ساختگی برای تغییر نسخهٔ نمایه.".encode())
+    expired = answer(kb, "گروه ۲", section_clarification=first.section_clarification)
+    assert expired.action == "clarify" and expired.section_clarification is None
+    assert not expired.citations and "اسناد پس از پرسش قبلی تغییر کرده‌اند" in expired.text

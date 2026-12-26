@@ -24,6 +24,13 @@ class Citation:
 
 
 @dataclass(frozen=True)
+class SectionClarification:
+    question: str
+    revision: int
+    groups: tuple[str, ...]
+
+
+@dataclass(frozen=True)
 class Answer:
     citations: tuple[Citation, ...] = ()
     message: str = "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد."
@@ -32,6 +39,7 @@ class Answer:
     mode: str = "extractive"
     notice: str = ""
     followup: str | None = None
+    section_clarification: SectionClarification | None = None
 
     @property
     def action(self) -> str:
@@ -74,6 +82,13 @@ MODEL_GENERIC_TERMS = set(
 COURSE_UNITS_QUESTION = re.compile(r"\bدرس (.+?) چند واحد\b")
 UNITS_VALUE = re.compile(r"\b(?:\d+|یک|دو|سه|چهار|پنج|شش) واحد\b|\bواحد \d+\b")
 EXAM_REFERENCE = re.compile(r"(?:رفرنس|منبع|کتاب).{0,30}امتحان|امتحان.{0,30}(?:رفرنس|منبع|کتاب)")
+SECTION_REPLY = re.compile(r"(?:گروه\s*)?([0-9]{1,2})[؟.!،]*")
+
+
+def ask_for_section(clarification: SectionClarification) -> Answer:
+    choices = "، ".join(clarification.groups)
+    return Answer(mode="structured", followup="clarify", section_clarification=clarification,
+                  message=f"پاسخ به گروه درس بستگی دارد. شمارهٔ گروه را بفرستید ({choices}).")
 
 
 def llm_from_env(settings: Settings | None = None) -> LLM | None:
@@ -211,19 +226,33 @@ def direct_answer(question: str, chunks: list[Chunk], settings: Settings, verifi
 
 def answer(kb: KnowledgeBase, question: str, method: str | None = None,
            generate: LLM | None = None, *, retrieve: Retriever | None = None,
-           fallback_on_model_error: bool = False, trace: AnswerTrace | None = None) -> Answer:
+           fallback_on_model_error: bool = False, trace: AnswerTrace | None = None,
+           section_clarification: SectionClarification | None = None) -> Answer:
     settings = kb.settings
     if not question.strip() or len(question) > settings.max_question_chars:
         raise ValueError(f"طول پرسش باید بین ۱ تا {settings.max_question_chars} نویسه باشد.")
     revision, snapshot = kb.snapshot()
-    snapshot, scope_missing, verified_scope_terms = academic_scope(question, snapshot)
     if trace is not None:
         trace.revision = revision
+    selected_section = None
+    if reply := SECTION_REPLY.fullmatch(normalize(question)):
+        if section_clarification is None:
+            return Answer(followup="clarify", message="برای مشخص شدن درس، نام درس را هم بفرستید.")
+        if section_clarification.revision != revision:
+            return Answer(followup="clarify", message="اسناد پس از پرسش قبلی تغییر کرده‌اند. پرسش کامل را دوباره بفرستید.")
+        selected_section = int(reply[1])
+        if f"{selected_section:02d}" not in section_clarification.groups:
+            return ask_for_section(section_clarification)
+        question = section_clarification.question
+    snapshot, scope_missing, verified_scope_terms = academic_scope(question, snapshot)
+    if trace is not None:
         trace.scoped_chunk_ids = [chunk.id for chunk in snapshot]
         trace.verified_scope_terms = sorted(verified_scope_terms)
     if scope_missing:
         return Answer(message="در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.")
-    structured = evidence_for_structured_schedule(question, snapshot)
+    structured = evidence_for_structured_schedule(question, snapshot, selected_section=selected_section)
+    if selected_section is not None and structured is None:
+        return Answer()
     normalized_question = normalize(question)
     _, *technical = TECHNICAL_PART.split(normalized_question, maxsplit=1)
     method = method or settings.retrieval_method
@@ -256,9 +285,7 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         if trace is not None:
             trace.structured_candidates.extend(citations)
         if structured.clarify_groups:
-            choices = "، ".join(structured.clarify_groups)
-            result = Answer(mode="structured", followup="clarify",
-                            message=f"پاسخ به گروه درس بستگی دارد. لطفاً نام درس و شمارهٔ گروه را مشخص کنید ({choices}).")
+            result = ask_for_section(SectionClarification(question, revision, structured.clarify_groups))
         elif structured.conflict:
             result = Answer(citations, mode="structured", followup="conflict",
                             message="منابع فعال برای این درس و گروه مقادیر متفاوتی ثبت کرده‌اند. شواهد پایین را بررسی کنید.")

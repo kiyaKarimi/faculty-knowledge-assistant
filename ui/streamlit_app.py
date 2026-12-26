@@ -45,8 +45,12 @@ with qa:
         ask = st.form_submit_button("پاسخ را پیدا کن", type="primary")
     if ask:
         try:
+            section_clarification = st.session_state.pop("section_clarification", None)
             with st.spinner("در حال بررسی منابع…"):
-                result = answer(kb, question, method, generator, fallback_on_model_error=True)
+                result = answer(kb, question, method, generator, fallback_on_model_error=True,
+                                section_clarification=section_clarification)
+            if result.section_clarification is not None:
+                st.session_state.section_clarification = result.section_clarification
             if result.notice:
                 st.warning(result.notice)
             if result.citations:

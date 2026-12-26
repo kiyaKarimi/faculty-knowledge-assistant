@@ -40,7 +40,8 @@ def structured_rows(chunk: Chunk):
             yield match, line
 
 
-def evidence_for_structured_schedule(question: str, chunks: list[Chunk]) -> ScheduleMatch | None:
+def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
+                                     *, selected_section: int | None = None) -> ScheduleMatch | None:
     """Keep row provenance and require explicit cell values for requested fields."""
     query = normalize(question)
     if UNSUPPORTED.search(query):
@@ -51,6 +52,8 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk]) -> Sche
     if not requested:
         return None
     sections = {int(group) for match in SECTIONS.finditer(query) for group in re.findall(r"\d+", match[1])}
+    if selected_section is not None:
+        sections = {selected_section}
     results = []
     seen = set()
     matched_course = False
