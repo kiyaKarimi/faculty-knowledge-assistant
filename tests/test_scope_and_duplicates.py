@@ -1,6 +1,6 @@
 import pytest
 
-from faculty_assistant.answering import answer
+from faculty_assistant.answering import AnswerTrace, answer
 from faculty_assistant.pilot import seed_pilot
 from faculty_assistant.storage import KnowledgeBase, SourceMetadata
 
@@ -28,6 +28,26 @@ def test_correct_scope_and_metadata_based_offerings(tmp_path):
     assert len(selected.citations) == 1
     assert selected.citations[0].chunk.source == "another-schedule"
     assert "آزمایشی" in selected.text and "فیلی" not in selected.text
+
+
+def test_verified_scope_counts_metadata_without_borrowing_another_source(tmp_path):
+    kb = KnowledgeBase(tmp_path / "policy.sqlite3")
+    for source, university, term, date in (
+        ("eligible", "دانشگاه تهران", "نیمسال اول ۱۴۰۵", "۲۵ خرداد"),
+        ("another-term", "دانشگاه تهران", "نیمسال دوم ۱۴۰۵", "۳۰ تیر"),
+        ("another-university", "دانشگاه صنعتی شریف", "نیمسال اول ۱۴۰۵", "۱۲ مرداد"),
+    ):
+        kb.put(source, "policy.txt", f"مهلت ثبت درخواست آزمایشی تا {date} است.".encode(),
+               metadata=SourceMetadata(institution=university, term=term, source_kind="regulation"))
+    kb.put("general", "general.txt", "مهلت اعتراض نمره تا ۱۵ شهریور است.".encode(),
+           metadata=SourceMetadata(source_kind="learning"))
+    trace = AnswerTrace()
+    result = answer(kb, "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟", trace=trace)
+    assert result.action == "answer"
+    assert {citation.chunk.source for citation in result.citations} == {"eligible"}
+    assert all(chunk.source == "eligible" for chunk, _ in trace.ranked_chunks)
+    assert {"تهران", "1405", "اول"} <= set(trace.verified_scope_terms)
+    assert answer(kb, "مهلت اعتراض نمره در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟").action == "abstain"
 
 
 def test_duplicate_is_rejected_without_revision_change(tmp_path):

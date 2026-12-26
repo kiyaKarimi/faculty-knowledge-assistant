@@ -55,6 +55,7 @@ class Answer:
 class AnswerTrace:
     revision: int | None = None
     scoped_chunk_ids: list[int] = field(default_factory=list)
+    verified_scope_terms: list[str] = field(default_factory=list)
     retrieval_query: str | None = None
     retrieval_pool_ids: list[int] = field(default_factory=list)
     ranked_chunks: list[tuple[Chunk, float]] = field(default_factory=list)
@@ -146,9 +147,10 @@ def sentences(chunk: Chunk) -> list[str]:
             for excerpt in ([line] if STRUCTURED_ROW.match(normalize(line)) else re.split(r"(?<=؛)\s+", line))]
 
 
-def extract(question: str, chunks: list[Chunk], settings: Settings) -> Answer:
+def extract(question: str, chunks: list[Chunk], settings: Settings,
+            verified_scope_terms: set[str] | frozenset[str] = frozenset()) -> Answer:
     """Deterministic fallback and experimental answer baseline."""
-    terms = set(tokens(question))
+    terms = set(tokens(question)) - verified_scope_terms
     if not terms:
         return Answer()
     matching = []
@@ -201,10 +203,10 @@ def extract_learning(question: str, chunks: list[Chunk]) -> Answer:
 
 
 
-def direct_answer(question: str, chunks: list[Chunk], settings: Settings) -> Answer:
+def direct_answer(question: str, chunks: list[Chunk], settings: Settings, verified_scope_terms: set[str]) -> Answer:
     if any(c.metadata.source_kind == "learning" for c in chunks) and re.search(r"\b[A-Za-z][A-Za-z0-9-]+\b", question):
         return extract_learning(question, chunks)
-    return extract(question, chunks, settings)
+    return extract(question, chunks, settings, verified_scope_terms)
 
 
 def answer(kb: KnowledgeBase, question: str, method: str | None = None,
@@ -214,10 +216,11 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
     if not question.strip() or len(question) > settings.max_question_chars:
         raise ValueError(f"طول پرسش باید بین ۱ تا {settings.max_question_chars} نویسه باشد.")
     revision, snapshot = kb.snapshot()
-    snapshot, scope_missing = academic_scope(question, snapshot)
+    snapshot, scope_missing, verified_scope_terms = academic_scope(question, snapshot)
     if trace is not None:
         trace.revision = revision
         trace.scoped_chunk_ids = [chunk.id for chunk in snapshot]
+        trace.verified_scope_terms = sorted(verified_scope_terms)
     if scope_missing:
         return Answer(message="در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.")
     structured = evidence_for_structured_schedule(question, snapshot)
@@ -234,6 +237,8 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
             pool = [chunk for chunk in snapshot if chunk.metadata.source_kind == "learning"]
         elif PREREQUISITE.search(normalized_question) or UNSUPPORTED.search(normalized_question):
             pool = [chunk for chunk in snapshot if chunk.metadata.source_kind != "schedule"]
+        if verified_scope_terms and not technical:
+            pool = [chunk for chunk in pool if chunk.metadata.institution]
         if EXAM_REFERENCE.search(normalized_question):
             pool = [chunk for chunk in pool
                     if chunk.metadata.source_kind != "learning" and EXAM_REFERENCE.search(normalize(chunk.text))]
@@ -291,7 +296,7 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
             result = replace(result, message="برای بخش دیگر پرسش شواهد کافی پیدا نشد.", partial=True)
     elif generate:
         excerpts = []
-        subject = query - MODEL_GENERIC_TERMS
+        subject = query - MODEL_GENERIC_TERMS - verified_scope_terms
         if not subject:
             return Answer()
         for chunk in chunks:
@@ -324,10 +329,10 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
                 raise
             result = Answer(message=str(exc), invalid=True, mode="model")
         if fallback_on_model_error and result.invalid:
-            result = replace(direct_answer(question, chunks, settings), mode="extractive_fallback",
+            result = replace(direct_answer(question, chunks, settings, verified_scope_terms), mode="extractive_fallback",
                              notice="مدل پاسخ معتبر نداد. شواهد به‌صورت مستقیم از اسناد بررسی شد.")
     else:
-        result = direct_answer(question, chunks, settings)
+        result = direct_answer(question, chunks, settings, verified_scope_terms)
     if (result.citations or result.action == "clarify") and kb.index_revision() != revision:
         return Answer(message="اسناد هنگام پاسخ تغییر کردند. پرسش را دوباره بفرستید.")
     return result

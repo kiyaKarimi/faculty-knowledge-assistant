@@ -2,8 +2,9 @@
 import re
 import unicodedata
 
-from .retrieval import VARIANTS
+from .retrieval import tokens
 from .storage import Chunk
+from .text import VARIANTS
 
 INSTITUTION_NAMES = {
     "دانشگاه تهران": ("دانشگاه تهران",),
@@ -29,27 +30,29 @@ def contains(phrase: str, text: str) -> bool:
     return bool(re.search(rf"(?<!\w){re.escape(phrase)}(?!\w)", text))
 
 
-def academic_scope(question: str, chunks: list[Chunk]) -> tuple[list[Chunk], bool]:
-    """Return eligible chunks and indicate a requested scope with no academic evidence."""
+def academic_scope(question: str, chunks: list[Chunk]) -> tuple[list[Chunk], bool, set[str]]:
+    """Return eligible chunks, the missing-scope flag, and terms covered by verified metadata."""
     question = normalize(question)
     institutional = [chunk for chunk in chunks if chunk.metadata.institution]
     if not institutional:
-        return chunks, False
+        return chunks, False, set()
     known = {normalize(name): {normalize(alias) for alias in aliases}
              for name, aliases in INSTITUTION_NAMES.items()}
     for chunk in institutional:
         name = normalize(chunk.metadata.institution)
         known.setdefault(name, set()).add(name)
-    requested = {name for name, aliases in known.items() if any(contains(a, question) for a in aliases)}
+    matched_aliases = {name: {alias for alias in aliases if contains(alias, question)}
+                       for name, aliases in known.items()}
+    requested = {name for name, aliases in matched_aliases.items() if aliases}
     explicit = EXPLICIT_UNIVERSITY.search(question)
     if explicit and not requested and explicit[1] not in ACADEMIC_CONNECTORS:
-        return [], True
+        return [], True, set()
     entry_filter = "ورودی" in question
     years = set(YEAR.findall(question)) if PERIOD_KEYWORD.search(question) else set()
     term = SEMESTER.search(question)
     semester = SEMESTER_NUMBER.get(term[1], term[1]) if term else None
     if not requested and not years and not semester:
-        return chunks, False
+        return chunks, False, set()
     eligible = []
     for chunk in institutional:
         metadata = chunk.metadata
@@ -64,6 +67,13 @@ def academic_scope(question: str, chunks: list[Chunk]) -> tuple[list[Chunk], boo
         eligible.append(chunk)
     uncovered = requested - {normalize(chunk.metadata.institution) for chunk in eligible}
     if not eligible or uncovered:
-        return [], True
+        return [], True, set()
     eligible_ids = {chunk.id for chunk in eligible}
-    return [chunk for chunk in chunks if chunk.id in eligible_ids or chunk.metadata.source_kind == "learning"], False
+    verified_terms = {word for name in requested for alias in matched_aliases[name] for word in tokens(alias)}
+    if years:
+        verified_terms.update(years)
+        verified_terms.update(word for marker in PERIOD_KEYWORD.findall(question) for word in tokens(marker))
+    if term:
+        verified_terms.update(tokens(term[0]))
+    scoped = [chunk for chunk in chunks if chunk.id in eligible_ids or chunk.metadata.source_kind == "learning"]
+    return scoped, False, verified_terms
