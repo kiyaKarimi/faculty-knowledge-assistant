@@ -106,6 +106,32 @@ def test_model_never_receives_fixture_directive_or_date_disavowal(kb):
     assert result.action == "answer" and [c.chunk.source for c in result.citations] == ["rule"]
 
 
+def test_timetable_qualifiers_keep_the_named_course_and_unknown_courses_fail_closed(kb):
+    kb.put("exam", "exam.txt", (
+        "درس زبان آزمایشی با کد درس 8109004 و گروه 01؛ امتحان طبق جدول 05/10/28 عصر. "
+        "درس مدار آزمایشی با کد درس 8109005 و گروه 01؛ زمان دوشنبه از 09:00 تا 10:30. "
+        "درس روش تحقیق با کد درس 8109006 و گروه 01؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+    ).encode(), metadata=SourceMetadata(source_kind="schedule"))
+    kb.put("legacy", "legacy.txt", "مدرس پردازش آزمایشی دکتر آزما است.".encode(),
+           metadata=SourceMetadata(source_kind="schedule"))
+    for question, field, title in (
+        ("امتحان پایان‌ترم زبان آزمایشی کی برگزار میشه؟", "05/10/28 عصر", "زبان آزمایشی"),
+        ("امتحان زبان آزمایشی پایان‌ترم کی برگزار میشه؟", "05/10/28 عصر", "زبان آزمایشی"),
+        ("کلاس مدار آزمایشی دوشنبه ساعت چنده؟", "09:00", "مدار آزمایشی"),
+    ):
+        result = answer(kb, question)
+        assert result.action == "answer" and field in result.text
+        assert len(result.citations) == 1 and title in result.citations[0].quote
+
+    def unexpected(*args):
+        pytest.fail("An unidentified course must not reach retrieval or the model.")
+
+    for question in ("امتحان پایان‌ترم هندسه کوانتومی کیه؟", "کلاس مدار آزمایشی پیشرفته ساعت چنده؟",
+                     "میان‌ترم زبان آزمایشی کی برگزار میشه؟"):
+        result = answer(kb, question, retrieve=unexpected, generate=unexpected)
+        assert result.action == "abstain" and not result.citations
+
+
 def test_syllabus_of_one_course_never_comes_from_another(kb):
     kb.put("syllabus", "syllabus.txt", (
         "سرفصل درس پردازش زبان های نمونه؛ 1․ برچسب گذاری.\n\n"

@@ -7,6 +7,11 @@ from .storage import Chunk
 
 INSTRUCTOR = re.compile(r"استاد|مدرس|تدریس|(?:درس|ارائه) ?(?:رو |را )?می ?(?:ده|دهد|دن|دهند|کنه|کند)")
 TIME = re.compile(r"ساعت|زمان|برگزار|اتاق|کدوم کلاس|کدام کلاس|چه روز")
+EXAM = re.compile(r"\b(?:امتحان(?:ش)?|آزمون|پایان ?ترم|میان ?ترم)\b")
+MIDTERM = re.compile(r"\bمیان ?ترم\b")
+TIMETABLE_FIELD = re.compile(r"\b(?:کلاس(?:ش|م|ی)?(?!\s*(?:ها|بندی)\b)|اتاق(?:ش|م)?|ساعت|برگزار(?:ی)?)\b")
+WEEKDAYS = ("شنبه", "یکشنبه", "دوشنبه", "سه شنبه", "چهارشنبه", "پنجشنبه", "جمعه")
+CLASS_LINE = re.compile(r"^کلاس درس (.+?)\s+(?:" + "|".join(WEEKDAYS) + r")\s+ساعت\s+\d")
 PRIVATE = re.compile(r"ایمیل|پست الکترونیکی|شماره تماس|شماره (?:موبایل|تلفن)|موبایل شخصی|نشانی خصوصی")
 PREREQUISITE = re.compile(r"پیش ?نیاز|هم ?نیاز")
 UNSUPPORTED = re.compile(r"آیین نامه|منبع رسمی|رفرنس|تکلیف|سرفصل")
@@ -30,10 +35,13 @@ AFTER_TITLE = set("""رو را ی که کی کیه کیست کیا کیان چی
 گروه استاد استادش مدرس امتحان کلاس ساعت زمان تاریخ اتاق اتاقش اتاقم واحد چند چنده پیش پیشنیاز هم همنیاز نیمسال ترم طبق می برگزار
 درس تدریس ارائه ارایه روز روزهای هفته سرفصل مباحث چارت برنامه ظرفیت داره دارد دارند یا گرایش چطور چگونه مال برای
 دانشگاه دانشکده مقطع ارشد دکتری رشته این آن همین همون میخوام میخواهم میخواستم لطفاً امسال فعلی جدید الان ازمون امتحانش کلاسش کلاسم استادمون استادشون چیکار بگو لطفا شامل میده میدهد مهر بهمن گروهه کتبی کتبیه شفاهی حضوری چیاست""".split())
+for adjacent in (BEFORE_TITLE, AFTER_TITLE):
+    adjacent.update(" ".join(WEEKDAYS).split())
+    adjacent.update({"یک", "دو", "چهار", "پنج", "پایان", "میان", "ترم", "پایانترم", "میانترم"})
 FIELDS = (
     (INSTRUCTOR, "مدرس"),
     (re.compile(r"اتاق|کلاس[^؟.!]*\b(?:کجاست|کجاس|چنده|چند است)|(?:کدام|کدوم) کلاس|چه کلاسی"), "کلاس"),
-    (re.compile(r"امتحان|آزمون"), "امتحان طبق جدول"),
+    (EXAM, "امتحان طبق جدول"),
     (re.compile(r"ساعت|زمان|چه روز"), "زمان"),
     (re.compile(r"واحد"), "واحد"),
     (PREREQUISITE, "یادداشت ستون پیش نیاز و هم نیاز"),
@@ -82,6 +90,8 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
     if UNSUPPORTED.search(query):
         return None
     requested = {label for pattern, label in FIELDS if pattern.search(query)}
+    if "زمان" in requested and not re.search(r"اتاق|کجاست|کجاس|(?:شماره|کدام|کدوم|چه) کلاس", query):
+        requested.discard("کلاس")
     if "امتحان طبق جدول" in requested and not re.search(r"زمان کلاس|ساعت کلاس|روز کلاس", query):
         requested.discard("زمان")
     if not requested:
@@ -113,6 +123,8 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
             fields = normalize(line).split("؛ ")[1:]
             available = {label: part.removeprefix(label + " ") for label in sorted(requested) for part in fields
                          if part.startswith(label + " ")}
+            if MIDTERM.search(query) and not MIDTERM.search(available.get("امتحان طبق جدول", "")):
+                available.pop("امتحان طبق جدول", None)
             missing |= available.keys() != requested
             if not available:
                 continue
@@ -136,7 +148,7 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
                 seen.add(key)
                 heading, *original_fields = line.removesuffix(".").split("؛ ")
                 relevant = [part for part in original_fields
-                            if any(normalize(part).startswith(label + " ") for label in requested | {"گرایش"})]
+                            if any(normalize(part).startswith(label + " ") for label in available.keys() | {"گرایش"})]
                 results.append((chunk, line, "؛ ".join([heading, *relevant]) + "."))
     if not matched_course:
         return None
@@ -157,18 +169,19 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
 def evidence_for_schedule(question: str, chunks: list[Chunk]) -> tuple[list[tuple[Chunk, str]], str | None] | None:
     query = normalize(question)
     asks_instructor = bool(INSTRUCTOR.search(query))
-    asks_time = bool(TIME.search(query))
-    if not (asks_instructor or asks_time or PRIVATE.search(query)):
+    asks_time = bool(TIME.search(query) or TIMETABLE_FIELD.search(query))
+    if EXAM.search(query) or not (asks_instructor or asks_time or PRIVATE.search(query)):
         return None
 
     found = []
-    if not any(chunk.metadata.source_kind == "schedule" for chunk in chunks):
-        return None
     for chunk in chunks:
-        if chunk.metadata.source_kind != "schedule":
-            continue
         for line in re.split(r"(?<=[.!؟؛])\s+", chunk.text):
             plain = normalize(line)
+            if asks_time and (class_line := CLASS_LINE.match(plain)) and title_matches(class_line[1], query):
+                found.append((chunk, line))
+                continue
+            if chunk.metadata.source_kind != "schedule":
+                continue
             title = ROW_TITLE.search(plain)
             if title and title_matches(title[1] or title[2], query):
                 if (asks_instructor and title[1]) or (asks_time and re.search(r"\d{1,2}:\d{2}", plain)):

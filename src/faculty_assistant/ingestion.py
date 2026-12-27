@@ -12,7 +12,6 @@ from .timetable_pdf import SNAPSHOTS, extract_schedule_page
 
 RUNNING_HEADER = re.compile(r"(?m)^کارشناسی ارشد مهندسی کامپیوتر گرایش معمار[یي] سیستم[^\n]{0,30}?/ \d+")
 CURRICULUM_SNAPSHOT = "a149dd98d002923a8a5a5c2d3869acf9947212f4def11a320e2cb5def5911c69"
-DEVELOPMENT_PAGES = (3, 11, 12)
 
 
 def clean(text: str) -> str:
@@ -51,7 +50,7 @@ def parse(filename: str, data: bytes, settings: Settings | None = None,
             if digest in SNAPSHOTS:
                 return timetable(data, settings, warnings)
             if digest == CURRICULUM_SNAPSHOT:
-                pages = development_curriculum(data, settings.max_pdf_pages, warnings)
+                pages = recognized_curriculum(data, settings.max_pdf_pages, warnings)
             else:
                 pages = generic_pdf(data, settings.max_pdf_pages, warnings, curriculum=source_kind == "curriculum")
         except RuntimeError as exc:
@@ -131,16 +130,16 @@ def curriculum_page(page, category: str):
     return "\n\n".join([*syllabus, text]), rows + len(syllabus), category
 
 
-def development_curriculum(data: bytes, max_pages: int, warnings: list[str] | None):
+def recognized_curriculum(data: bytes, max_pages: int, warnings: list[str] | None):
     pages = []
     category = ""
     with open_pdf(data, max_pages) as pdf:
-        for number in DEVELOPMENT_PAGES:
-            content, _, category = curriculum_page(pdf[number - 1], category)
+        for page in pdf:
+            content, _, category = curriculum_page(page, category)
             if content.strip():
-                pages.append((number, content))
+                pages.append((page.number + 1, content))
     if warnings is not None:
-        warnings.append("متن واقعی صفحات توسعهٔ ۳، ۱۱ و ۱۲ استخراج شد. دامنهٔ اعتبار چارت هنوز تأیید نشده است.")
+        warnings.append("همهٔ صفحه‌های چارت برای استخراج متن بررسی شدند. دامنهٔ اعتبار چارت هنوز تأیید نشده است.")
     return pages
 
 

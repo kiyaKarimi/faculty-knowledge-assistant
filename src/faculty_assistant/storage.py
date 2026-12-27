@@ -164,7 +164,7 @@ class KnowledgeBase:
                     institution="دانشگاه تهران", faculty="مهندسی برق و کامپیوتر",
                     degree="کارشناسی ارشد", source_kind="curriculum", source_status="staged_mirror",
                     source_url="https://github.com/Mohammad-Khoshroo/UT-PLAN/blob/main/curriculums/CA-MSc-Curriculum-402.pdf",
-                    permission_note="Development pages extracted from a public mirror. Approval and entry years unverified.",
+                    permission_note="Text extracted from a public mirror. Approval and entry years unverified.",
                 )
             if metadata is None:
                 metadata = SourceMetadata(**json.loads(row[2])) if active_version else SourceMetadata()

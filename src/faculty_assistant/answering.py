@@ -13,7 +13,7 @@ from .retrieval import lexical_retriever, tokens
 from .storage import Chunk, KnowledgeBase
 from .scope import ENTRY_COHORT, academic_scope, contains, normalize
 from .schedule import (
-    FIELDS as SCHEDULE_FIELDS, PREREQUISITE, STRUCTURED_ROW, TECHNICAL_PART, UNSUPPORTED,
+    EXAM, FIELDS as SCHEDULE_FIELDS, PREREQUISITE, STRUCTURED_ROW, TECHNICAL_PART, TIMETABLE_FIELD, UNSUPPORTED,
     evidence_for_schedule, evidence_for_structured_schedule, structured_rows, title_matches,
 )
 
@@ -453,8 +453,15 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
     )
     if selected_section is not None and structured is None:
         return Answer()
+    requires_timetable = (not EXAM_REFERENCE.search(normalized_question) and not REGULATION_TOPIC.search(normalized_question)
+                          and (EXAM.search(normalized_question) or TIMETABLE_FIELD.search(normalized_question)))
+    legacy = None
+    if structured is None and requires_timetable and not asks_curriculum:
+        legacy = evidence_for_schedule(question, snapshot)
+    if structured is None and requires_timetable and legacy is None:
+        return Answer(message="برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.")
     if structured is None and not asks_curriculum and OFFERING_FIELD.search(normalized_question) \
-            and has_only_structured_schedule(snapshot):
+            and legacy is None and has_only_structured_schedule(snapshot):
         return Answer(message="درسی با این نام در برنامه‌های فعال پیدا نشد. نام کامل یا کد درس را بفرستید.")
     _, *technical = TECHNICAL_PART.split(normalized_question, maxsplit=1)
     method = method or settings.retrieval_method
@@ -507,6 +514,26 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
             result = Answer(citations, mode="structured")
             if partial and citations:
                 result = replace(result, partial=True, message="برای همهٔ بخش‌های پرسش شواهد کافی پیدا نشد.")
+    elif legacy is not None:
+        selected, technical = legacy
+        citations = [Citation(chunk, quote) for chunk, quote in selected]
+        if trace is not None:
+            trace.structured_candidates.extend(citations)
+        if technical is not None:
+            extra = extract_learning(technical, chunks)
+        elif PREREQUISITE.search(normalized_question):
+            witnesses = []
+            for chunk in snapshot:
+                for sentence in evidence_sentences(chunk):
+                    named = re.search(r"(?:پیش ?نیاز|هم ?نیاز) درس ([^،؛.]+)[،؛]", normalize(sentence))
+                    if named and title_matches(named[1], normalized_question):
+                        witnesses.append(Citation(chunk, sentence))
+            extra = Answer(tuple(witnesses))
+        else:
+            extra = None
+        result = Answer(tuple(citations) + (extra.citations if extra else ()), mode="structured",
+                        partial=extra is not None and not extra.citations,
+                        message="برای بخش دیگر پرسش شواهد کافی پیدا نشد.")
     elif not chunks or (method != "hybrid" and not query & set(tokens(" ".join(c.text for c in chunks)))):
         return Answer()
     elif units_question := COURSE_UNITS_QUESTION.search(normalized_question):

@@ -86,7 +86,7 @@ python -m faculty_assistant.pilot --db .runtime/tehran-expanded.sqlite3 --manife
 
 This combines the timetable, three Architecture MSc curriculum development excerpts, RISC-V notes, and three summaries from the university's published education procedures. Set `FACULTY_DB=.runtime/tehran-expanded.sqlite3` before starting Streamlit to use the same database. The [freeze checklist](docs/BENCHMARK_FREEZE_CHECKLIST.md) tracks independent sign-off and outstanding scope decisions.
 
-The administration tab imports text PDFs up to 120 pages. Timetable extraction validates the weekday, start/end and field headers before assigning text to cells. It was checked with the 1405 first-semester timetable and both 1404 timetables, plus a compatible page with a different checksum. Incompatible grids and scanned pages require review. The recognized 104-page curriculum PDF is parsed directly on development pages 3, 11 and 12. Remaining pages stay outside that development import. For an older database that indexed the prior summaries, select **Replace**, choose the existing curriculum document and upload the same PDF again to refresh its excerpts.
+The administration tab imports text PDFs up to 120 pages. Timetable extraction validates the weekday, start/end and field headers before assigning text to cells. It was checked with the 1405 first-semester timetable and both 1404 timetables, plus a compatible page with a different checksum. Incompatible grids and scanned pages require review. The recognized 104-page curriculum PDF is read page by page and its available text retains the original page numbers. For a database that indexed a partial copy, select **Replace**, choose the existing curriculum document and upload the same PDF again to refresh its excerpts.
 
 A curriculum question naming a course can cite its unit count, prerequisite or co-requisite directly from the extracted row. An explicit dash is reported as printed. A blank field yields insufficient evidence. If active sources disagree, the answer presents the conflicting citations. These answers describe the cited document. Confirm applicability to the student's entry year separately.
 
@@ -101,6 +101,8 @@ For a question with an explicit entry year, the assistant requires matching entr
 In the administration form, open the optional scope section to register an institution, term, entry years and source type for an upload. Citations identify manually registered scope. When replacing such a file, enter the new version's scope again. Leave the section blank for automatic metadata on recognized PDF snapshots.
 
 A university- or term-specific question requires eligible source metadata. An unverified replacement cannot support that scope. Tehran's compact semester codes are accepted in questions, for example `نیمسال ۴۰۵۱` for the first semester of 1405.
+
+Questions about a course's exam, class time or classroom require evidence for the named course or code. When the course has no matching timetable entry, the assistant asks for the complete name or course code.
 
 If active terms give different values for a requested timetable field, the assistant lists the terms and asks for the complete question with an exact term. Group clarification takes place within the available term.
 

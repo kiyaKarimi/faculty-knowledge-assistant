@@ -56,7 +56,7 @@ def test_pdf_limit_accepts_104_pages_with_original_pagination(kb):
     assert (chunk.page, chunk.text) == (104, "Faculty rules on the last page")
 
 
-def test_recognized_curriculum_reads_actual_development_pages(kb, monkeypatch):
+def test_recognized_curriculum_refreshes_all_pages_of_a_previously_partial_import(kb, monkeypatch):
     from hashlib import sha256
 
     import pymupdf
@@ -70,13 +70,13 @@ def test_recognized_curriculum_reads_actual_development_pages(kb, monkeypatch):
     warnings = []
     kb.put("curriculum", "curriculum.pdf", blob, warnings=warnings)
     assert [(chunk.page, chunk.text) for chunk in kb.chunks()] == [
-        (number, f"Actual document page {number}") for number in (3, 11, 12)
+        (number, f"Actual document page {number}") for number in range(1, 105)
     ]
-    assert any("متن واقعی" in warning for warning in warnings)
+    assert any("همهٔ صفحه‌های چارت" in warning for warning in warnings)
     with kb.connect() as conn:
-        conn.execute("UPDATE chunks SET text='Previously indexed summary' WHERE source='curriculum'")
+        conn.execute("DELETE FROM chunks WHERE source='curriculum' AND page NOT IN (3, 11, 12)")
     refreshed = kb.put("curriculum", "curriculum.pdf", blob, replace_version=1)
-    assert refreshed.version == 2 and all("Actual document" in chunk.text for chunk in kb.chunks())
+    assert refreshed.version == 2 and {chunk.page for chunk in kb.chunks()} == set(range(1, 105))
     with pytest.raises(ValueError, match="قبلاً"):
         kb.put("curriculum", "curriculum.pdf", blob, replace_version=2)
 
