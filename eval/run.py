@@ -1,4 +1,4 @@
-"""Compare two retrieval strategies on held-out, fictional questions."""
+"""Compare two retrieval strategies on fictional development questions."""
 import argparse
 import json
 from pathlib import Path

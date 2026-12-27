@@ -1,5 +1,7 @@
 # Tehran benchmark freeze checklist
 
+> This checklist covers the human-graded benchmark, which has not been run. The AI-authored held-out sets are separate and documented in [HELDOUT_EVALUATION_FA.md](HELDOUT_EVALUATION_FA.md).
+
 **Blind-test custodian · Not yet named. Must be a person outside development. No blind questions or labels are to be created until this person is confirmed.**
 
 **Second reviewer · Not yet named.** The protocol author and the audit author are not assigned either role by their feedback.
