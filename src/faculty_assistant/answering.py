@@ -17,7 +17,7 @@ from engines.evidence import (
     REGULATION_TOPIC, direct_answer, evidence_sentences, extract, extract_learning, required_evidence,
     sentences, supports_required_fact, verified_fact,
 )
-from engines.policy import policy_signals, supports_attributes
+from engines.policy import policy_signals, side_attributes, supports_attributes
 from .retrieval import lexical_retriever, tokens
 from .storage import Chunk, KnowledgeBase
 from .scope import ENTRY_COHORT, academic_scope, contains, normalize
@@ -341,6 +341,77 @@ def answer_prerequisite_instructor(question: str, chunks: list[Chunk]) -> Answer
                   message="برای مدرس این پیش‌نیاز شاهد یکتایی پیدا نشد. در صورت نیاز نیمسال و گروه را مشخص کنید.")
 
 
+VERSION_REQUEST = re.compile(
+    r"(?:در |طبق |مطابق |بر ?اساس )?نسخه(?: ی)? (?:(?:شماره )?(?P<number>\d{1,4})|قبلی|پیشین|قدیمی(?: ?تر)?)(?: (?:سند|آن|این سند))?"
+)
+
+
+class VersionView:
+    """Read-only knowledge base restricted to one stored version of each document."""
+
+    def __init__(self, kb: KnowledgeBase, number: int | None):
+        self.kb, self.settings = kb, kb.settings
+        self.revision, self._chunks = kb.version_snapshot(number)
+
+    def snapshot(self) -> tuple[int, list[Chunk]]:
+        return self.revision, self._chunks
+
+    def chunks(self) -> list[Chunk]:
+        return self._chunks
+
+    def index_revision(self) -> int:
+        return self.kb.index_revision()
+
+
+def answer_from_version(kb: KnowledgeBase, question: str, request: re.Match, method, generate, **options) -> Answer:
+    number = int(request["number"]) if request["number"] else None
+    view = VersionView(kb, number)
+    if not view.chunks():
+        return Answer(mode="structured", message="نسخهٔ خواسته‌شده در پایگاه دانش نگه‌داری نشده است.")
+    plain = normalize(question)
+    rest = " ".join((plain[:request.start()] + " " + plain[request.end():]).split())
+    result = answer(view, rest, method, generate, **options)
+    if not result.citations:
+        return result
+    current = {document.source: document.version for document in kb.documents()}
+    old = [c for c in result.citations if c.chunk.version != current.get(c.chunk.source)]
+    if not old:
+        return result
+    notice = "این پاسخ از نسخهٔ بایگانی‌شده است و ممکن است دیگر معتبر نباشد."
+    return replace(result, notice=" ".join(filter(None, (result.notice, notice))))
+
+
+def answer_side_attributes(kb: KnowledgeBase, question: str, courses: dict[str, str], side, snapshot: list[Chunk],
+                           revision: int, method: str | None, trace: AnswerTrace | None) -> Answer:
+    """Cite an explicit statement about the named course, or say which attribute is undocumented."""
+    found = {}
+    for chunk in snapshot:
+        for sentence in evidence_sentences(chunk):
+            plain = normalize(sentence)
+            about_course = any(contains(code, plain) or title_matches(title, plain) for code, title in courses.items())
+            if about_course and all(witness.search(plain) for _, witness in side):
+                found.setdefault(plain, Citation(chunk, sentence))
+    if found:
+        citations = tuple(found.values())[:kb.settings.extract_max_citations]
+        if trace is not None:
+            trace.structured_candidates.extend(citations)
+        if kb.index_revision() != revision:
+            return Answer(message="اسناد هنگام پاسخ تغییر کردند. پرسش را دوباره بفرستید.")
+        return Answer(citations, mode="structured")
+    missing = f"دربارهٔ {'، '.join(label for label, _ in side)} این درس در اسناد فعال شاهدی پیدا نشد."
+    # "Who teaches X and what is its textbook?" still has one answerable part.
+    clauses = re.split(r"\s+و\s+", normalize(question))
+    supported = [clause for clause in clauses if not side_attributes(clause)]
+    rest = " و ".join(supported)
+    if supported and len(supported) < len(clauses) and any(pattern.search(rest) for pattern, _ in SCHEDULE_FIELDS):
+        if not mentioned_courses(rest, snapshot):
+            rest = f"{rest.rstrip(' ؟?')} درس {next(iter(courses))}"
+        partial = answer(kb, rest, method, trace=trace)
+        if partial.citations:
+            return replace(partial, partial=True, message=missing)
+    return Answer(mode="structured", message=missing)
+
+
 def answer(kb: KnowledgeBase, question: str, method: str | None = None,
            generate: LLM | None = None, *, retrieve: Retriever | None = None,
            fallback_on_model_error: bool = False, fallback_on_model_abstention: bool = False,
@@ -354,6 +425,11 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         return Answer(mode="structured", message=fixed)
     question = strip_politeness(canonicalize_question(question))
     plain_question = normalize(question)
+    if isinstance(kb, KnowledgeBase) and (request := VERSION_REQUEST.search(plain_question)):
+        return answer_from_version(kb, question, request, method, generate, retrieve=retrieve,
+                                   fallback_on_model_error=fallback_on_model_error,
+                                   fallback_on_model_abstention=fallback_on_model_abstention,
+                                   trace=trace, synthesize=synthesize)
     if previous_course and FOLLOWUP.search(plain_question):
         if not mentioned_courses(plain_question, kb.snapshot()[1]):
             question = f"{question.rstrip(' ؟?')} درس {previous_course}"
@@ -408,6 +484,8 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
             return Answer(message="اسناد هنگام پاسخ تغییر کردند. پرسش را دوباره بفرستید.")
         return replace(grounded, mode="structured")
     courses = mentioned_courses(normalized_question, snapshot)
+    if courses and (side := side_attributes(without_titles(normalized_question, snapshot))):
+        return answer_side_attributes(kb, question, courses, side, snapshot, revision, method, trace)
     if selected_section is None and not any(pattern.search(normalized_question) for pattern in (
             REGULATION_TOPIC, CURRICULUM_REQUEST, UNSUPPORTED, COMPARISON)):
         has_field = any(pattern.search(normalized_question) for pattern in (TIMETABLE_FIELD, OFFERING_FIELD, EXAM))

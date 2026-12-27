@@ -42,11 +42,36 @@ ATTRIBUTES = (
 )
 
 
+# Course attributes that timetable columns do not cover. Each needs its own explicit evidence:
+# a row about the right course is not an answer to "which textbook?" or "how many seats?".
+COURSE_SIDE_ATTRIBUTES = (
+    ("کتاب یا منبع", re.compile(r"\b(?:کتاب(?! ?خ(?:انه|ونه))\S*|رفرنس\S*|جزوه\S*|(?:منبع|منابع|مرجع)(?: (?:درسی|درس|اصلی))?\b)"),
+     re.compile(r"کتاب(?! ?خ)|رفرنس|جزوه|منبع|منابع|مرجع")),
+    ("دستیار یا حل تمرین", re.compile(r"دستیار|حل ?تمرین|\bتی ?ای\b"), re.compile(r"دستیار|حل ?تمرین")),
+    ("تکلیف", re.compile(r"تکلیف|تکالیف|(?<!حل )(?<!حل)\bتمرین(?: ?ها\S*)?\b|پروژه (?:درس|پایانی)"), re.compile(r"تکلیف|تکالیف|تمرین|پروژه")),
+    ("ظرفیت", re.compile(r"ظرفیت|چند نفر"), re.compile(r"ظرفیت|\d+ نفر")),
+    ("آمار ثبت‌نام", re.compile(r"(?:تعداد|چند(?: ?تا)?) دانشجو\S*|ثبت ?نامی"), re.compile(r"\d+ دانشجو|ثبت ?نامی")),
+    ("نمره", re.compile(r"نمره (?:قبولی|پاس\S*)|(?:میانگین|متوسط) نمر\S*|بارم|نمره ?دهی"),
+     re.compile(r"نمره (?:قبولی|پاس)|میانگین نمر|بارم|نمره ?دهی")),
+    ("زبان تدریس", re.compile(r"چه زبانی|زبان (?:تدریس|ارائه)"), re.compile(r"زبان (?:تدریس|ارائه)|به زبان")),
+    ("لینک یا کلاس مجازی", re.compile(r"\bلینک\S*|آنلاین|مجازی|وب ?سایت|کانال|تلگرام"), re.compile(r"لینک|آنلاین|مجازی|سایت|کانال|تلگرام")),
+    ("راه تماس", re.compile(r"ایمیل|تلفن|شماره تماس|پست الکترونیک\S*|ساعت ?(?:های )?مراجعه|\bدفتر\b"),
+     re.compile(r"ایمیل|تلفن|شماره تماس|پست الکترونیک|مراجعه|دفتر")),
+)
+
+
+def side_attributes(question: str) -> tuple[tuple[str, re.Pattern], ...]:
+    """Requested attributes outside the timetable schema, with the witness each one needs."""
+    return tuple((label, witness) for label, requested, witness in COURSE_SIDE_ATTRIBUTES if requested.search(question))
+
+
 def supports_attributes(question: str, evidence: str, degree: str = "") -> bool:
     """Check requested value types independently of the question's subject."""
     for requested, witness in ATTRIBUTES:
         if requested.search(question) and not witness.search(evidence):
             return False
+    if any(not witness.search(evidence) for _, witness in side_attributes(question)):
+        return False
     if GPA.search(question) and MINIMUM.search(question) and not MINIMUM.search(evidence):
         return False
     qualification = evidence + " " + degree

@@ -51,7 +51,7 @@ with qa:
                else "پاسخ‌گو: گزیدهٔ مستقیم از سند")
     with st.form("ask"):
         question = st.text_input("پرسش فارسی", max_chars=kb.settings.max_question_chars, placeholder="پیش‌نیاز یادگیری عمیق چیست؟")
-        labels = {"bm25": "BM25 · واژه‌ها", "char3": "شباهت سه‌حرفی"}
+        labels = {"bm25": "BM25 · واژه‌ها", "char3": "شباهت سه‌حرفی", "fusion": "ادغام رتبهٔ واژه و سه‌حرفی"}
         try:
             if load_embedding_settings():
                 labels["hybrid"] = "ترکیبی · بردار چندزبانه و BM25"
@@ -137,10 +137,13 @@ with admin:
         docs = {doc.source: doc for doc in kb.documents()}
         st.subheader("اسناد فعال")
         if docs:
+            archived = kb.archived_versions()
             for doc in docs.values():
                 details = [doc.source, doc.filename, f"نسخهٔ {doc.version}", doc.metadata.institution, doc.metadata.term]
                 if doc.metadata.entry_years:
                     details.append(f"سال ورود {doc.metadata.entry_years}")
+                if doc.source in archived:
+                    details.append("بایگانی: نسخهٔ " + "، ".join(map(str, archived[doc.source])))
                 st.text(" · ".join(filter(None, details)))
         else:
             st.caption("هنوز سندی وارد نشده است.")

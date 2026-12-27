@@ -74,6 +74,13 @@ class KnowledgeBase:
                 )
             """)
             conn.execute("CREATE INDEX IF NOT EXISTS chunks_source ON chunks(source)")
+            # Replaced versions stay readable for explicit version questions, never for ordinary search.
+            conn.execute("""
+                CREATE TABLE IF NOT EXISTS archived_chunks (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT, source TEXT NOT NULL, version INTEGER NOT NULL,
+                    filename TEXT NOT NULL, metadata TEXT NOT NULL, page INTEGER, text TEXT NOT NULL
+                )
+            """)
             conn.execute("""
                 CREATE TABLE IF NOT EXISTS index_state (
                     id INTEGER PRIMARY KEY CHECK(id=1), revision INTEGER NOT NULL
@@ -119,6 +126,34 @@ class KnowledgeBase:
     def chunks(self) -> list[Chunk]:
         return self.snapshot()[1]
 
+    def version_snapshot(self, number: int | None) -> tuple[int, list[Chunk]]:
+        """Chunks of version `number`, or of the version before the active one when it is None."""
+        with self.connect() as conn:
+            conn.execute("BEGIN")
+            revision = self._revision(conn)
+            rows = conn.execute("""
+                SELECT -a.id, a.source, a.filename, a.version, a.page, a.text, a.metadata
+                FROM archived_chunks a JOIN documents d USING(source)
+                WHERE d.active=1 AND a.version = COALESCE(
+                    ?, (SELECT MAX(version) FROM archived_chunks b WHERE b.source=a.source))
+                ORDER BY a.id
+            """, (number,)).fetchall()
+            archived = [Chunk(*row[:-1], SourceMetadata(**json.loads(row[-1]))) for row in rows]
+        if number is None:
+            return revision, archived
+        active_revision, active = self.snapshot()
+        if active_revision != revision:
+            return self.version_snapshot(number)
+        return revision, archived + [chunk for chunk in active if chunk.version == number]
+
+    def archived_versions(self) -> dict[str, list[int]]:
+        with self.connect() as conn:
+            versions = {}
+            for source, version in conn.execute(
+                    "SELECT DISTINCT source, version FROM archived_chunks ORDER BY source, version"):
+                versions.setdefault(source, []).append(version)
+            return versions
+
     def put(self, source: str, filename: str, data: bytes,
             *, replace_version: int | None = None, metadata: SourceMetadata | None = None,
             warnings: list[str] | None = None) -> Document:
@@ -150,6 +185,12 @@ class KnowledgeBase:
                 if not same_document or current == refreshed:
                     raise ValueError(f"این فایل قبلاً با نام «{duplicate[0]}» در پایگاه دانش فعال شده است.")
             version = row[0] + 1 if row else 1
+            if active_version:
+                conn.execute("""
+                    INSERT INTO archived_chunks(source, version, filename, metadata, page, text)
+                    SELECT c.source, d.version, d.filename, d.metadata, c.page, c.text
+                    FROM chunks c JOIN documents d USING(source) WHERE c.source=? ORDER BY c.id
+                """, (source,))
             if metadata is None and digest in SNAPSHOTS and Path(filename).suffix.lower() == ".pdf":
                 url, term, version_date = SNAPSHOTS[digest]
                 metadata = SourceMetadata(
@@ -197,4 +238,6 @@ class KnowledgeBase:
             if not updated.rowcount:
                 raise ValueError("نسخهٔ انتخاب‌شده دیگر فعال نیست.")
             conn.execute("DELETE FROM chunks WHERE source=?", (source,))
+            # Deletion removes the document's text entirely, history included.
+            conn.execute("DELETE FROM archived_chunks WHERE source=?", (source,))
             conn.execute("UPDATE index_state SET revision=revision+1 WHERE id=1")

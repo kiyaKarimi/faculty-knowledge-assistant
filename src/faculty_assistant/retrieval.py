@@ -1,4 +1,4 @@
-"""Two CPU lexical rankers with Persian normalization and score inspection."""
+"""CPU lexical rankers and their rank fusion, with Persian normalization and score inspection."""
 from collections import Counter
 import math
 import re
@@ -9,6 +9,9 @@ from .interfaces import Retriever
 from .storage import Chunk
 from .text import VARIANTS
 
+LEXICAL_METHODS = ("bm25", "char3", "fusion")
+FUSION_DEPTH = 30
+FUSION_OFFSET = 60
 STOP_WORDS = set("از به و در برای با را که این آن است چیست چه چند چقدر کدام کی کجاست شود باید می آیا هست روز زمان".split())
 
 
@@ -28,12 +31,24 @@ def cosine(a: Counter, b: Counter) -> float:
     return 0.0 if not denominator else sum(x * b[w] for w, x in a.items()) / denominator
 
 
+def fuse(rankings: list[list[tuple[Chunk, float]]], limit: int) -> list[tuple[Chunk, float]]:
+    """Reciprocal rank fusion: words find exact terms, trigrams recover spelling variants."""
+    scores, found = Counter(), {}
+    for ranking in rankings:
+        for position, (chunk, _) in enumerate(ranking, 1):
+            scores[chunk.id] += 1 / (FUSION_OFFSET + position)
+            found[chunk.id] = chunk
+    return sorted(((found[i], score) for i, score in scores.items()), key=lambda hit: (-hit[1], hit[0].id))[:limit]
+
+
 def rank(question: str, chunks: list[Chunk], method: str, limit: int | None = None,
          *, settings: Settings | None = None) -> list[tuple[Chunk, float]]:
     settings = settings or load_settings()
     limit = settings.retrieval_limit if limit is None else limit
-    if method not in {"bm25", "char3"}:
+    if method not in LEXICAL_METHODS:
         raise ValueError("روش بازیابی نامعتبر است.")
+    if method == "fusion":
+        return fuse([rank(question, chunks, name, FUSION_DEPTH, settings=settings) for name in ("bm25", "char3")], limit)
     query = set(tokens(question))
     if not query or not chunks:
         return []

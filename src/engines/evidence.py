@@ -27,6 +27,7 @@ NO_DATE_EVIDENCE = re.compile(
 )
 CALCULATION_QUESTION = re.compile(r"حساب|محاسبه|فرمول")
 CALCULATIONS = set("میانگین محاسبه فرمول نسبت تقسیم ضرب".split())
+COURSE_CODE = re.compile(r"\b\d{7,9}\b")
 DEPENDENT_RULE = re.compile(r"در همان (?:مهلت|بازه)|^این بند\b")
 
 
@@ -100,9 +101,13 @@ def extract(question: str, chunks: list[Chunk], settings: Settings,
     terms = set(tokens(question)) - verified_scope_terms - CONVERSATIONAL_FILLER
     if not terms:
         return Answer()
+    codes = set(COURSE_CODE.findall(plain))
     matching = []
     for chunk in chunks:
         for sentence in evidence_sentences(chunk):
+            # A timetable row is evidence only for its own course.
+            if codes and (row := STRUCTURED_ROW.match(normalize(sentence))) and row[2] not in codes:
+                continue
             if not supports_attributes(plain, normalize(sentence), normalize(chunk.metadata.degree)):
                 continue
             common = terms & set(tokens(sentence))
