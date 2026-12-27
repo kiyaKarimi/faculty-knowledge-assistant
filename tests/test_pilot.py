@@ -60,7 +60,7 @@ def test_streamlit_pilot_shows_page_provenance_and_saved_report(tmp_path, monkey
     app.text_input[0].set_value("بینایی ماشین چه ساعتی و در کدام کلاس برگزار می‌شود؟")
     app.button[0].click().run()
     assert not app.exception
-    assert any("صفحهٔ 5" in expander.label for expander in app.expander)
+    assert any("صفحهٔ ۵" in item.proto.body for item in app.get("html"))
     assert any("نسخهٔ آینه‌شده" in caption.value for caption in app.caption)
     assert any("ارزیابی" in tab.label for tab in app.tabs)
 

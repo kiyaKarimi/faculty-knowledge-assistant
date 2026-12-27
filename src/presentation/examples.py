@@ -23,6 +23,6 @@ def example_questions(chunks: list[Chunk], limit: int = 3) -> list[str]:
         found.append(f"کلاس {names[1]} چه ساعتی و کجاست؟")
     if not found:
         found.extend(f"مدرس {match[1].strip()} کیست؟" for chunk in chunks if (match := TEACHER.search(chunk.text)))
-    if any(chunk.metadata.source_kind in {"", "regulation"} and "مهلت حذف اضطراری" in normalize(chunk.text) for chunk in chunks):
+    if any(chunk.metadata.source_kind in {"", "regulation"} and "حذف اضطراری" in normalize(chunk.text) for chunk in chunks):
         found.insert(1, "مهلت حذف اضطراری چه زمانی است؟")
     return found[:limit]

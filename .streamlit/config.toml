@@ -1,4 +1,4 @@
-# Navy, research blue and gold on a neutral ground. Tokens for custom HTML are in src/presentation/theme.py.
+# Ink on paper. Tokens for custom HTML are in src/presentation/theme.py; keep the two files in step.
 [server]
 enableStaticServing = true
 
@@ -6,8 +6,8 @@ enableStaticServing = true
 font = "Vazirmatn, Tahoma, sans-serif"
 headingFont = "Vazirmatn, Tahoma, sans-serif"
 baseFontSize = 16
-baseRadius = "10px"
-buttonRadius = "10px"
+baseRadius = "4px"
+buttonRadius = "4px"
 showWidgetBorder = true
 
 [[theme.fontFaces]]
@@ -24,17 +24,21 @@ url = "app/static/Vazirmatn-Bold.ttf"
 weight = 700
 
 [theme.light]
-primaryColor = "#2563EB"
-backgroundColor = "#F8FAFC"
-secondaryBackgroundColor = "#FFFFFF"
-textColor = "#0F172A"
-borderColor = "#CBD5E1"
-linkColor = "#1D4ED8"
+primaryColor = "#141414"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F4F4"
+textColor = "#141414"
+borderColor = "#8C8C8C"
+linkColor = "#141414"
+blueBackgroundColor = "#F4F4F4"
+blueTextColor = "#141414"
 
 [theme.dark]
-primaryColor = "#3B6FE0"
-backgroundColor = "#0B1526"
-secondaryBackgroundColor = "#16233A"
-textColor = "#E6ECF5"
-borderColor = "#31435F"
-linkColor = "#8FB4FF"
+primaryColor = "#EDEDED"
+backgroundColor = "#161616"
+secondaryBackgroundColor = "#242424"
+textColor = "#EDEDED"
+borderColor = "#707070"
+linkColor = "#EDEDED"
+blueBackgroundColor = "#242424"
+blueTextColor = "#EDEDED"

@@ -7,6 +7,12 @@ from faculty_assistant.pilot import seed_pilot
 from faculty_assistant.storage import KnowledgeBase
 
 
+def shown(app, *parts):
+    """Custom HTML blocks of the given kinds: "answer" and "source"."""
+    starts = tuple(f'<div class="fa-{part}' for part in parts)
+    return "".join(item.proto.body for item in app.get("html") if item.proto.body.startswith(starts))
+
+
 def test_streamlit_question_and_sources(tmp_path, monkeypatch):
     db = tmp_path / "test.sqlite3"
     seed(KnowledgeBase(db))
@@ -18,11 +24,10 @@ def test_streamlit_question_and_sources(tmp_path, monkeypatch):
     app.text_input[0].set_value("مهلت حذف اضطراری چه زمانی است؟")
     app.button[0].click().run()
     assert not app.exception
-    assert any("هفته دوازدهم" in text.value for text in app.text)
-    assert any("آیین‌نامه" in expander.label for expander in app.expander)
+    assert "هفته دوازدهم" in shown(app, "answer", "source")
+    assert "آیین‌نامه" in shown(app, "source")
     evidence = next(item.proto.body for item in app.get("html") if "<mark>" in item.proto.body)
     assert "هفته دوازدهم" in evidence.partition("<mark>")[2].partition("</mark>")[0]
-    assert "عبارت پشتیبان در متن نمایه‌شده" in [caption.value for caption in app.caption]
 
 
 def test_streamlit_displays_document_markup_as_text_in_highlight(tmp_path, monkeypatch):
@@ -59,47 +64,47 @@ def test_streamlit_source_scope_applies_to_the_uploaded_version(tmp_path, monkey
     field(app.text_input, "رمز مدیریت").set_value("wrong-password").run()
     assert not app.file_uploader
     field(app.text_input, "رمز مدیریت").set_value("test-password").run()
-    review_label = "مأخذ و محتوای این نسخه را بررسی کرده‌ام و انتشار آن را تأیید می‌کنم."
-    field(app.text_input, "نام منبع").set_value("آیین‌نامهٔ ساختگی")
+    review_label = "متن و منبع این فایل را دیده‌ام و می‌شود منتشرش کرد."
+    field(app.text_input, "نام سند").set_value("آیین‌نامهٔ ساختگی")
     field(app.text_input, "نیمسال").set_value("نیمسال اول ۱۴۰۵")
     field(app.text_input, "سال‌های ورود").set_value("۱۴۰۳")
     field(app.selectbox, "نوع سند").select("regulation")
     app.file_uploader[0].upload("first.txt", "مهلت اعتراض نمره تا ۲۵ خرداد است.".encode(), "text/plain")
-    field(app.button, "افزودن").click().run()
+    field(app.button, "سند را اضافه کن").click().run()
     assert any("دانشگاه را وارد کنید" in item.value for item in app.error)
     assert not KnowledgeBase(db).documents()
     field(app.text_input, "دانشگاه").set_value("دانشگاه تهران")
-    field(app.button, "افزودن").click().run()
-    assert any("مأخذ و محتوای همین نسخه" in item.value for item in app.error)
+    field(app.button, "سند را اضافه کن").click().run()
+    assert any("متن و منبع فایل" in item.value for item in app.error)
     assert not KnowledgeBase(db).documents()
     field(app.checkbox, review_label).set_value(True)
-    field(app.button, "افزودن").click().run()
-    assert any("نسخهٔ 1" in item.value for item in app.success)
+    field(app.button, "سند را اضافه کن").click().run()
+    assert any("نسخهٔ ۱" in item.value for item in app.success)
     doc, = KnowledgeBase(db).documents()
     assert doc.metadata.source_kind == "regulation" and doc.metadata.entry_years == "۱۴۰۳"
 
     def ask(year):
-        field(app.text_input, "پرسش فارسی").set_value(
+        field(app.text_input, "دربارهٔ درس، استاد، کلاس، امتحان یا آیین‌نامه چه می‌خواهید بدانید؟").set_value(
             f"مهلت اعتراض نمره دانشگاه تهران در نیمسال اول ۱۴۰۵ برای ورودی {year} چیست؟"
         )
-        field(app.button, "پاسخ را پیدا کن").click().run()
+        field(app.button, "بپرس").click().run()
         assert not app.exception and not app.error
 
     ask("۱۴۰۳")
-    assert any("۲۵ خرداد" in item.value for item in app.text)
+    assert "۲۵ خرداد" in shown(app, "answer", "source")
     assert any("سال ورود ۱۴۰۳" in item.value for item in app.caption)
     ask("۱۴۰۴")
     assert any("شواهد کافی برای سال ورود" in item.value for item in app.info)
 
-    field(app.radio, "عملیات").set_value("جایگزینی").run()
-    field(app.selectbox, "منبع و نسخه").select((doc.source, 1))
+    field(app.radio, "چه کار می‌کنید؟").set_value("جایگزینی").run()
+    field(app.selectbox, "کدام سند؟").select((doc.source, 1))
     app.file_uploader[0].upload("second.txt", "مهلت اعتراض نمره تا ۳۰ تیر است.".encode(), "text/plain")
-    field(app.checkbox, "عملیات «جایگزینی» روی نسخهٔ انتخاب‌شده را تأیید می‌کنم.").set_value(True)
-    field(app.button, "جایگزینی").click().run()
+    field(app.checkbox, "مطمئنم همین سند را انتخاب کرده‌ام.").set_value(True)
+    field(app.button, "نسخهٔ جدید را بگذار").click().run()
     assert KnowledgeBase(db).documents()[0].version == 1
     field(app.checkbox, review_label).set_value(True)
-    field(app.button, "جایگزینی").click().run()
-    assert any("نسخهٔ 2" in item.value for item in app.success)
+    field(app.button, "نسخهٔ جدید را بگذار").click().run()
+    assert any("نسخهٔ ۲" in item.value for item in app.success)
     replacement, = KnowledgeBase(db).documents()
     assert not replacement.metadata.entry_years and not replacement.metadata.term
     ask("۱۴۰۳")
@@ -116,7 +121,7 @@ def test_streamlit_without_password_keeps_questions_available_and_disables_docum
     assert any("مدیریت اسناد غیرفعال است" in item.value for item in app.tabs[1].info)
     app.text_input[0].set_value("مهلت حذف اضطراری چه زمانی است؟")
     app.button[0].click().run()
-    assert any("هفته دوازدهم" in item.value for item in app.tabs[0].text)
+    assert "هفته دوازدهم" in shown(app, "answer", "source")
 
 
 def test_streamlit_accepts_short_reply_to_group_clarification(tmp_path, monkeypatch):
@@ -133,8 +138,8 @@ def test_streamlit_accepts_short_reply_to_group_clarification(tmp_path, monkeypa
     app.text_input[0].set_value("گروه ۲")
     app.button[0].click().run()
     assert not app.exception and not app.error
-    assert any("دکتر سرافراز" in item.value for item in app.text)
-    assert any("صفحهٔ 4" in item.label for item in app.expander)
+    assert "دکتر سرافراز" in shown(app, "answer", "source")
+    assert "صفحهٔ ۴" in shown(app, "source")
     evidence = next(item.proto.body for item in app.get("html") if "<mark>" in item.proto.body)
     assert "دکتر سرافراز" in evidence.partition("<mark>")[2].partition("</mark>")[0]
     assert "section_clarification" not in app.session_state
@@ -160,12 +165,12 @@ def test_streamlit_followup_keeps_the_cited_offering(tmp_path, monkeypatch):
         assert not app.exception
 
     ask("استاد درس بینایی ماشین گروه ۲ نیمسال دوم ۱۴۰۵ کیه؟")
-    assert "دکتر آزما" in app.tabs[0].text[0].value
+    assert "دکتر آزما" in shown(app, "answer", "source")
     ask("کلاسش کجاست؟")
-    assert "کلاس 202" in app.tabs[0].text[0].value
+    assert "کلاس 202" in shown(app, "answer", "source")
     ask("قیمت دلار چنده؟")
     ask("کلاسش کجاست؟")
-    assert not app.tabs[0].text
+    assert not shown(app, "answer", "source")
 
 
 def test_streamlit_warns_about_an_empty_base_and_shows_heldout_results(tmp_path, monkeypatch):
@@ -173,7 +178,7 @@ def test_streamlit_warns_about_an_empty_base_and_shows_heldout_results(tmp_path,
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "ui/streamlit_app.py")).run()
     assert not app.exception
     assert any("خالی است" in warning.value for warning in app.warning)
-    run = next(box for box in app.selectbox if box.label == "اجرای ثبت‌شده")
+    run = next(box for box in app.selectbox if box.label == "کدام آزمون؟")
     for option in run.options:
         run.set_value(option).run()
         assert not app.exception
@@ -195,7 +200,7 @@ def test_example_question_button_asks_a_question_the_documents_answer(tmp_path, 
         app.button(key=f"example-{number}").click().run()
         assert not app.exception
         assert app.text_input[0].value == label
-        assert any("پاسخ با استناد" in item.proto.body for item in app.get("html"))
+        assert shown(app, "answer", "source") and "<mark>" in shown(app, "source")
 
 
 def test_theme_text_colours_meet_contrast():
@@ -206,9 +211,32 @@ def test_theme_text_colours_meet_contrast():
         r, g, b = [part / 12.92 if part <= 0.04045 else ((part + 0.055) / 1.055) ** 2.4 for part in parts]
         return 0.2126 * r + 0.7152 * g + 0.0722 * b
 
-    pairs = [("ink", "surface"), ("ink", "sunken"), ("muted", "surface"), ("on-brand", "brand"), ("on-brand-muted", "brand"),
-             ("on-mark", "mark"), ("good", "good-soft"), ("warn", "warn-soft"), ("bad", "bad-soft")]
+    pairs = [("ink", "paper"), ("muted", "paper"), ("on-mark", "mark")]
     for tokens in TOKENS.values():
         for text, ground in pairs:
             low, high = sorted((luminance(tokens[text]), luminance(tokens[ground])))
             assert (high + 0.05) / (low + 0.05) >= 4.5, (text, ground)
+
+
+def test_answer_leads_with_the_fact_and_marks_it_in_the_source(tmp_path, monkeypatch):
+    root = Path(__file__).resolve().parents[1]
+    db = tmp_path / "tehran.sqlite3"
+    for name in ("manifest.csv", "manifest-supplement.csv", "manifest-policy.csv"):
+        seed_pilot(KnowledgeBase(db), root / "data/tehran-expanded" / name)
+    monkeypatch.setenv("FACULTY_DB", str(db))
+    for name in ("LLM_BASE_URL", "LLM_MODEL"):
+        monkeypatch.delenv(name, raising=False)
+    app = AppTest.from_file(str(root / "ui/streamlit_app.py"), default_timeout=30).run()
+    app.text_input[0].set_value("استاد درس مکانیک کوانتومی کیست؟")
+    app.button[0].click().run()
+    assert '<p class="fa-fact">مدرس دکتر عبدالاحد</p>' in shown(app, "answer")
+    assert "<mark>مدرس دکتر عبدالاحد</mark>" in shown(app, "source")
+    follow = next(button for button in app.button if button.label == "کلاسش کجاست؟")
+    follow.click().run()
+    assert "کلاس 208" in shown(app, "answer", "source")
+
+    app.button(key="trial-run").click().run()
+    assert not app.exception
+    app.button(key="trial-no").click().run()
+    app.button(key="trial-skip").click().run()
+    assert any("تا اینجا ۱ پرسش" in item.value and "۰ جواب درست" in item.value for item in app.markdown)
