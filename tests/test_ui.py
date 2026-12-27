@@ -138,3 +138,31 @@ def test_streamlit_accepts_short_reply_to_group_clarification(tmp_path, monkeypa
     evidence = next(item.proto.body for item in app.get("html") if "<mark>" in item.proto.body)
     assert "دکتر سرافراز" in evidence.partition("<mark>")[2].partition("</mark>")[0]
     assert "section_clarification" not in app.session_state
+
+
+def test_streamlit_followup_keeps_the_cited_offering(tmp_path, monkeypatch):
+    from faculty_assistant.storage import SourceMetadata
+
+    db = tmp_path / "context.sqlite3"
+    kb = KnowledgeBase(db)
+    for term, group, room in (("اول", "01", "101"), ("اول", "02", "102"), ("دوم", "02", "202")):
+        kb.put(term + group, "schedule.txt", (
+            f"درس بینایی ماشین با کد درس 8109001 و گروه {group}؛ کلاس {room}؛ مدرس دکتر آزما."
+        ).encode(), metadata=SourceMetadata(
+            institution="دانشگاه تهران", term=f"نیمسال {term} ۱۴۰۵", source_kind="schedule",
+        ))
+    monkeypatch.setenv("FACULTY_DB", str(db))
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "ui/streamlit_app.py")).run()
+
+    def ask(query):
+        app.text_input[0].set_value(query)
+        app.button[0].click().run()
+        assert not app.exception
+
+    ask("استاد درس بینایی ماشین گروه ۲ نیمسال دوم ۱۴۰۵ کیه؟")
+    assert "دکتر آزما" in app.tabs[0].text[0].value
+    ask("کلاسش کجاست؟")
+    assert "کلاس 202" in app.tabs[0].text[0].value
+    ask("قیمت دلار چنده؟")
+    ask("کلاسش کجاست؟")
+    assert not app.tabs[0].text

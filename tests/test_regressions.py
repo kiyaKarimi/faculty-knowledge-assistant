@@ -274,3 +274,45 @@ def test_comparing_two_courses_shows_both(chat, question):
 ])
 def test_unavailable_information_is_said_plainly(chat, question):
     assert not answer(chat, question).citations
+
+
+def test_policy_requires_the_requested_fact_and_degree(kb):
+    kb.put("آیین‌نامه", "rules.txt", (
+        "حداقل معدل برای دفاع از پایان‌نامه ۱۴ است. "
+        "درخواست مهمانی پس از موافقت دانشگاه مبدأ ثبت می‌شود. "
+        "غیبت حداکثر در سه جلسه مجاز است. "
+        "حداکثر مدت دورهٔ کارشناسی ارشد شش نیمسال است."
+    ).encode(), metadata=SourceMetadata(source_kind="regulation"))
+    for question in ("شهریه دفاع پایان‌نامه چقدر است؟", "حداقل معدل دفاع از رسالهٔ دکتری؟",
+                     "ساعت کاری کتابخانه چیست؟"):
+        result = answer(kb, question)
+        assert result.action == "abstain" and "نام کامل" not in result.text
+    for question, fact in (("چطور مهمونی بگیرم؟", "موافقت دانشگاه مبدأ"),
+                           ("چند بار می‌تونم سر کلاس نرم؟", "سه جلسه"),
+                           ("ارشد چند ترم وقت دارم؟", "شش نیمسال")):
+        result = answer(kb, question)
+        assert result.action == "answer" and fact in result.text
+
+
+def test_prerequisite_instructor_follows_an_evidence_link(kb):
+    kb.put("چارت تکمیلی", "chart2.txt",
+           "درس معماری نمونه؛ تعداد واحد 3؛ پیش‌نیاز پردازش آزمایشی.".encode(),
+           metadata=SourceMetadata(institution="دانشگاه تهران", source_kind="curriculum"))
+    question = ("پیش‌نیاز درس معماری نمونه چیست و استاد آن پیش‌نیاز "
+                "در نیمسال اول ۱۴۰۵ چه کسی است؟")
+    result = answer(kb, question)
+    assert result.action == "answer" and "دکتر آزما" in result.text
+    assert [citation.chunk.source for citation in result.citations] == ["چارت تکمیلی", "schedule"]
+    missing = answer(kb, question.replace("اول", "دوم"))
+    assert missing.action == "partial" and len(missing.citations) == 1
+
+
+def test_legacy_partial_names_missing_instructor(tmp_path):
+    kb = KnowledgeBase(tmp_path / "legacy.sqlite3")
+    kb.put("برنامه", "schedule.txt",
+           "کلاس درس طراحی پایگاه داده چهارشنبه ساعت ۱۲ در اتاق ۲۰۰ برگزار می‌شود.".encode())
+    result = answer(kb, "استاد و زمان کلاس طراحی پایگاه داده چیست؟")
+    assert result.action == "partial" and "مدرس" in result.message and len(result.citations) == 1
+    kb.put("درس‌ها", "courses.txt", "مدرس درس طراحی پایگاه داده، دکتر آزما است.".encode())
+    result = answer(kb, "استاد و زمان کلاس طراحی پایگاه داده چیست؟")
+    assert result.action == "answer" and len(result.citations) == 2

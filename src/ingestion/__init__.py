@@ -1,0 +1,1 @@
+"""Faculty assistant ingestion layer."""

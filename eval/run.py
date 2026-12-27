@@ -12,7 +12,7 @@ from faculty_assistant.retrieval import rank
 from faculty_assistant.storage import KnowledgeBase
 
 
-def run(kb, questions, method, generate):
+def run(kb, questions, method, generate, *, synthesize=False):
     rows = []
     hybrid = hybrid_retriever(kb.settings) if method == "hybrid" else None
     for case in questions:
@@ -21,7 +21,7 @@ def run(kb, questions, method, generate):
                   else rank(case["question"], kb.chunks(), method, limit=3))
         model_error = None
         try:
-            result = answer(kb, case["question"], method, generate)
+            result = answer(kb, case["question"], method, generate, synthesize=synthesize)
         except RuntimeError as exc:
             model_error = str(exc)
             result = Answer(message=model_error, invalid=True, mode="model")
@@ -47,7 +47,7 @@ def run(kb, questions, method, generate):
         "multi_document_pass": sum(r["sources_match"] and r["facts_present"] for r in multi) / len(multi),
         "abstention": sum(r["abstained"] for r in missing) / len(missing),
         "invalid_outputs": sum(r["invalid_output"] for r in rows),
-        "model_calls": sum(r["answer_mode"] == "model" for r in rows),
+        "model_calls": sum(r["answer_mode"] in {"model", "generation"} for r in rows),
         "structured_cases": sum(r["answer_mode"] == "structured" for r in rows),
         "mean_ms": round(sum(r["ms"] for r in rows) / len(rows), 1),
         "cases": rows,
@@ -76,18 +76,20 @@ def lifecycle(kb):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--llm", action="store_true", help="Use the configured LLM instead of the extractive baseline")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--llm", action="store_true", help="Select evidence with the configured LLM")
+    modes.add_argument("--synthesize", action="store_true", help="Generate validated claims with the configured LLM")
     parser.add_argument("--hybrid", action="store_true", help="Also evaluate configured E5 embeddings fused with BM25")
     args = parser.parse_args()
-    generate = llm_from_env() if args.llm else None
-    if args.llm and not generate:
-        parser.error("--llm requires LLM_BASE_URL and LLM_MODEL")
+    generate = llm_from_env(synthesize=args.synthesize) if args.llm or args.synthesize else None
+    if (args.llm or args.synthesize) and not generate:
+        parser.error("The selected model path requires LLM_BASE_URL and LLM_MODEL")
     questions = json.loads(Path(__file__).with_name("questions.json").read_text(encoding="utf-8"))
     with tempfile.TemporaryDirectory() as directory:
         kb = KnowledgeBase(Path(directory) / "eval.sqlite3")
         seed(kb)
         methods = ("bm25", "char3", "hybrid") if args.hybrid else ("bm25", "char3")
-        results = {method: run(kb, questions, method, generate) for method in methods}
+        results = {method: run(kb, questions, method, generate, synthesize=args.synthesize) for method in methods}
         results["lifecycle_extractive"] = lifecycle(kb)
     print(json.dumps(results, ensure_ascii=False, indent=2))
 

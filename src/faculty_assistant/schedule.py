@@ -13,6 +13,8 @@ TIMETABLE_FIELD = re.compile(r"\b(?:کلاس(?:ش|م|ی)?(?!\s*(?:ها|بندی)
 WEEKDAYS = ("شنبه", "یکشنبه", "دوشنبه", "سه شنبه", "چهارشنبه", "پنجشنبه", "جمعه")
 WEEKDAY = re.compile(r"\b(?:یک ?شنبه|دو ?شنبه|سه ?شنبه|چهار ?شنبه|پنج ?شنبه|شنبه|جمعه)\b")
 CLASS_LINE = re.compile(rf"^کلاس درس (.+?)\s+{WEEKDAY.pattern}\s+ساعت\s+\d")
+INSTRUCTOR_LINE = re.compile(r"^مدرس درس (.+?)[،,]\s*دکتر\s+\S")
+ROOM_EVIDENCE = re.compile(r"\b(?:اتاق\s+\S+|کلاس\s+\d+)")
 PRIVATE = re.compile(r"ایمیل|پست الکترونیکی|شماره تماس|شماره (?:موبایل|تلفن)|موبایل شخصی|نشانی خصوصی")
 PREREQUISITE = re.compile(r"پیش ?نیاز|هم ?نیاز")
 UNSUPPORTED = re.compile(r"آیین نامه|منبع رسمی|رفرنس|تکلیف|سرفصل")
@@ -229,28 +231,53 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
                          clarify_terms=tuple(period_labels[period] for period in sorted(terms)))
 
 
-def evidence_for_schedule(question: str, chunks: list[Chunk]) -> tuple[list[tuple[Chunk, str]], str | None] | None:
+@dataclass(frozen=True)
+class LegacyScheduleMatch:
+    rows: list[tuple[Chunk, str]]
+    technical: str | None
+    missing: tuple[str, ...]
+
+
+def evidence_for_schedule(question: str, chunks: list[Chunk]) -> LegacyScheduleMatch | None:
     query = normalize(question)
     asks_instructor = bool(INSTRUCTOR.search(query))
     asks_time = bool(TIME.search(query) or TIMETABLE_FIELD.search(query))
+    asks_room = bool(re.search(r"اتاق|کدام کلاس|کدوم کلاس|کجاست|کجاس", query))
+    asks_clock = asks_time and (not asks_room or bool(re.search(r"ساعت|زمان|چه روز", query)))
     days = weekdays(query.split("؟", 1)[0]) if asks_time else set()
     if EXAM.search(query) or not (asks_instructor or asks_time or PRIVATE.search(query)):
         return None
 
     found = []
+    covered = set()
     for chunk in chunks:
         for line in re.split(r"(?<=[.!؟؛])\s+", chunk.text):
             plain = normalize(line)
+            if asks_instructor and (teacher := INSTRUCTOR_LINE.match(plain)) and title_matches(teacher[1], query):
+                found.append((chunk, line))
+                covered.add("مدرس")
+                continue
             if days and not weekdays(plain) & days:
                 continue
             if asks_time and (class_line := CLASS_LINE.match(plain)) and title_matches(class_line[1], query):
                 found.append((chunk, line))
+                covered.add("زمان")
+                if ROOM_EVIDENCE.search(plain):
+                    covered.add("اتاق")
                 continue
             if chunk.metadata.source_kind != "schedule":
                 continue
             title = ROW_TITLE.search(plain)
             if title and title_matches(title[1] or title[2], query):
-                if (asks_instructor and title[1]) or (asks_time and re.search(r"\d{1,2}:\d{2}", plain)):
+                fields = set()
+                if asks_instructor and title[1]:
+                    fields.add("مدرس")
+                if asks_time and re.search(r"\d{1,2}:\d{2}", plain):
+                    fields.add("زمان")
+                if asks_room and ROOM_EVIDENCE.search(plain):
+                    fields.add("اتاق")
+                if fields:
+                    covered.update(fields)
                     found.append((chunk, line))
             elif asks_time and "بهستان" in query and "بهستان" in plain and found and found[-1][0].id == chunk.id:
                 found.append((chunk, line))
@@ -258,6 +285,7 @@ def evidence_for_schedule(question: str, chunks: list[Chunk]) -> tuple[list[tupl
     if not found:
         return None
     _, *extra = TECHNICAL_PART.split(query, maxsplit=1)
-    if PRIVATE.search(query):
-        return found, ""
-    return found, extra[0] if extra else None
+    requested = [label for sought, label in ((asks_instructor, "مدرس"), (asks_clock, "زمان"), (asks_room, "اتاق"))
+                 if sought]
+    return LegacyScheduleMatch(found, "" if PRIVATE.search(query) else extra[0] if extra else None,
+                               tuple(label for label in requested if label not in covered))

@@ -4,7 +4,8 @@ from html import escape
 
 import streamlit as st
 
-from faculty_assistant.answering import answer, llm_from_env
+from api.conversation import ask as ask_with_context
+from faculty_assistant.answering import llm_from_env
 from faculty_assistant.config import ROOT, load_embedding_settings, local_environment
 from faculty_assistant.storage import KnowledgeBase, SourceMetadata
 
@@ -58,21 +59,25 @@ with qa:
             st.error(str(exc))
         default = kb.settings.retrieval_method if kb.settings.retrieval_method in labels else "bm25"
         method = st.selectbox("روش بازیابی", list(labels), index=list(labels).index(default), format_func=labels.__getitem__)
+        synthesize = st.checkbox("جمله‌بندی پاسخ با مدل و بررسی استناد هر گزاره") if generator else False
         ask = st.form_submit_button("پاسخ را پیدا کن", type="primary")
     if ask:
         try:
             section_clarification = st.session_state.pop("section_clarification", None)
+            if synthesize:
+                generator = llm_from_env(kb.settings, synthesize=True)
             with st.spinner("در حال بررسی منابع…"):
-                result = answer(kb, question, method, generator, fallback_on_model_error=True, fallback_on_model_abstention=True,
-                                section_clarification=section_clarification,
-                                previous_course=st.session_state.get("previous_course"))
-            if result.course:
-                st.session_state.previous_course = result.course
+                result, context = ask_with_context(kb, question, method, generator,
+                                                   section_clarification=section_clarification,
+                                                   context=st.session_state.get("course_context"), synthesize=synthesize)
+            st.session_state.course_context = context
             if result.section_clarification is not None:
                 st.session_state.section_clarification = result.section_clarification
             if result.notice:
                 st.warning(result.notice)
             if result.citations:
+                if result.mode == "generation":
+                    st.caption("پاسخ جمله‌بندی‌شده با استناد به گزیده‌ها")
                 if result.action == "conflict":
                     st.warning(result.text)
                 else:
