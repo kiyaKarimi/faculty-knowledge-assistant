@@ -196,3 +196,34 @@ def test_new_curriculum_pdf_validates_columns_on_each_page(tmp_path):
     assert [citation.chunk.page for citation in result.citations] == [1]
     assert any("صفحهٔ 2" in issue and "ستون‌های قابل تشخیص" in issue for issue in warnings)
     assert answer(kb, "طبق چارت درس نامعتبر چند واحد است؟").action == "abstain"
+
+
+def test_joint_schedule_and_curriculum_question_keeps_separate_scopes(tmp_path):
+    kb = KnowledgeBase(tmp_path / "joint.sqlite3")
+    schedule = SourceMetadata(institution="دانشگاه تهران", term="نیمسال اول ۱۴۰۵",
+                              source_kind="schedule", source_page=5)
+    kb.put("schedule", "schedule.txt", (
+        "درس معماری آزمایشی با کد درس 8109000 و گروه 01؛ مدرس دکتر آزما. "
+        "درس معماری آزمایشی با کد درس 8109000 و گروه 02؛ مدرس دکتر نمونه."
+    ).encode(), metadata=schedule)
+    for university, source, units in (("دانشگاه تهران", "chart", 3), ("دانشگاه شریف", "other-chart", 6)):
+        kb.put(source, f"{source}.txt", f"درس معماری آزمایشی؛ تعداد واحد {units}؛ پیش‌نیاز -.".encode(),
+               metadata=SourceMetadata(institution=university, source_kind="curriculum", source_page=11))
+    question = ("استاد درس معماری آزمایشی دانشگاه تهران در نیمسال اول ۱۴۰۵ کیست؟ "
+                "و طبق چارت درس معماری آزمایشی چند واحد دارد؟")
+    clarify = answer(kb, question)
+    assert clarify.action == "clarify" and clarify.section_clarification is not None
+    trace = AnswerTrace()
+    full = answer(kb, "گروه ۲", section_clarification=clarify.section_clarification, trace=trace)
+    assert full.action == "answer" and "دکتر نمونه" in full.text and "تعداد واحد 3" in full.text
+    assert [(citation.chunk.source, citation.chunk.page) for citation in full.citations] == [
+        ("schedule", 5), ("chart", 11)
+    ]
+    assert len(trace.structured_candidates) == 2 and not trace.ranked_chunks
+    assert len(trace.scoped_chunk_ids) == 2
+    partial = answer(kb, question.replace("۱۴۰۵", "۱۴۰۷"))
+    assert partial.action == "partial" and "برنامهٔ ارائهٔ درس" in partial.message
+    assert [citation.chunk.source for citation in partial.citations] == ["chart"]
+    cohort = answer(kb, question.replace("کیست؟", "گروه ۲ کیست؟").replace("دارد؟", "دارد برای ورودی ۱۴۰۳؟"))
+    assert cohort.action == "partial" and "چارت درسی" in cohort.message
+    assert [citation.chunk.source for citation in cohort.citations] == ["schedule"]

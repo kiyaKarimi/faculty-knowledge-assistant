@@ -13,7 +13,7 @@ from .retrieval import lexical_retriever, tokens
 from .storage import Chunk, KnowledgeBase
 from .scope import ENTRY_COHORT, academic_scope, contains, normalize
 from .schedule import (
-    PREREQUISITE, STRUCTURED_ROW, TECHNICAL_PART, UNSUPPORTED,
+    FIELDS as SCHEDULE_FIELDS, PREREQUISITE, STRUCTURED_ROW, TECHNICAL_PART, UNSUPPORTED,
     evidence_for_schedule, evidence_for_structured_schedule,
 )
 
@@ -86,6 +86,7 @@ COURSE_UNITS_QUESTION = re.compile(r"\bدرس (.+?) چند واحد\b")
 UNITS_VALUE = re.compile(r"\b(?:\d+|یک|دو|سه|چهار|پنج|شش) واحد\b|\bواحد \d+\b")
 EXAM_REFERENCE = re.compile(r"(?:رفرنس|منبع|کتاب).{0,30}امتحان|امتحان.{0,30}(?:رفرنس|منبع|کتاب)")
 CURRICULUM_REQUEST = re.compile(r"\b(?:چارت|برنامه درسی)\b")
+SCHEDULE_AND_CURRICULUM = re.compile(r"\s+و\s+(?=(?:طبق|در|بر اساس|براساس)\s+(?:چارت|برنامه درسی)\b)")
 SECTION_REPLY = re.compile(r"(?:گروه\s*)?([0-9]{1,2})[؟.!،]*")
 DEPENDENT_RULE = re.compile(r"در همان (?:مهلت|بازه)|^این بند\b")
 
@@ -238,6 +239,44 @@ def direct_answer(question: str, chunks: list[Chunk], settings: Settings, verifi
     return extract(question, chunks, settings, verified_scope_terms)
 
 
+def answer_schedule_and_curriculum(question: str, chunks: list[Chunk], revision: int,
+                                   selected_section: int | None, trace: AnswerTrace | None) -> Answer | None:
+    parts = SCHEDULE_AND_CURRICULUM.split(normalize(question), maxsplit=1)
+    if len(parts) != 2:
+        return None
+    offering_question, chart_question = parts
+    if not any(pattern.search(offering_question) for pattern, label in SCHEDULE_FIELDS
+               if label in {"مدرس", "کلاس", "زمان", "امتحان طبق جدول"}):
+        return None
+    if not any(pattern.search(chart_question) for pattern, _ in CURRICULUM_FIELDS):
+        return None
+    schedule_chunks, _, schedule_terms = academic_scope(offering_question, chunks)
+    chart_chunks, _, chart_terms = academic_scope(chart_question, chunks, institution_context=offering_question)
+    schedule_chunks = [chunk for chunk in schedule_chunks if chunk.metadata.source_kind == "schedule"]
+    chart_chunks = [chunk for chunk in chart_chunks if chunk.metadata.source_kind == "curriculum"]
+    schedule = evidence_for_structured_schedule(offering_question, schedule_chunks, selected_section=selected_section)
+    chart = match_curriculum(chart_question, chart_chunks)
+    schedule_refs = tuple(Citation(*row) for row in schedule.rows) if schedule else ()
+    chart_refs = tuple(Citation(*row) for row in chart.rows) if chart else ()
+    citations = schedule_refs + chart_refs
+    if trace is not None:
+        trace.scoped_chunk_ids = list(dict.fromkeys(chunk.id for chunk in schedule_chunks + chart_chunks))
+        trace.verified_scope_terms = sorted(schedule_terms | chart_terms)
+        trace.structured_candidates.extend(citations)
+    if schedule and schedule.clarify_groups:
+        return ask_for_section(SectionClarification(question, revision, schedule.clarify_groups))
+    if (schedule and schedule.conflict) or (chart and chart.conflict):
+        return Answer(citations, mode="structured", followup="conflict",
+                      message="در یکی از بخش‌های پرسش، منابع فعال مقادیر متفاوتی ثبت کرده‌اند.")
+    if not citations:
+        return Answer(mode="structured")
+    missing_schedule = not schedule_refs or schedule.missing
+    missing_chart = not chart_refs or chart.partial
+    missing = [label for label, absent in (("برنامهٔ ارائهٔ درس", missing_schedule), ("چارت درسی", missing_chart)) if absent]
+    return Answer(citations, mode="structured", partial=bool(missing),
+                  message=f"برای بخش {' و '.join(missing)} شواهد کافی پیدا نشد.")
+
+
 def answer(kb: KnowledgeBase, question: str, method: str | None = None,
            generate: LLM | None = None, *, retrieve: Retriever | None = None,
            fallback_on_model_error: bool = False, trace: AnswerTrace | None = None,
@@ -258,6 +297,10 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         if f"{selected_section:02d}" not in section_clarification.groups:
             return ask_for_section(section_clarification)
         question = section_clarification.question
+    if joint := answer_schedule_and_curriculum(question, snapshot, revision, selected_section, trace):
+        if kb.index_revision() != revision:
+            return Answer(message="اسناد هنگام پاسخ تغییر کردند. پرسش را دوباره بفرستید.")
+        return joint
     snapshot, scope_missing, verified_scope_terms = academic_scope(question, snapshot)
     if trace is not None:
         trace.scoped_chunk_ids = [chunk.id for chunk in snapshot]

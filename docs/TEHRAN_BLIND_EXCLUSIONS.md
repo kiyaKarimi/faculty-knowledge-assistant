@@ -22,6 +22,7 @@ The source audit made these facts visible to the development team. Keep question
 | Stochastic Processes examples | Both 8101272/01 and 8101272/02 offerings, including questions comparing their sections. |
 | Prerequisite example | p8 8101963/01, the documented entry in the prerequisite/co-requisite column. |
 | NLP example | 8101573/01, including the page 5 offering used in the pilot and retrieval inspection. |
+| Joint schedule and curriculum development example | 8101427/01 on pp. 6 and 9, room and instructor fields and the merged question with the Architecture MSc units on p. 11. The room was already within the structured-field audit exclusions. |
 | Technical retrieval inspection | The RV32I x0 fixed-zero register fact, including equivalent questions about the zero register. |
 | Curriculum facts mentioned in this audit | Architecture MSc curriculum pp. 11–12, tables 1–3, including the prerequisite and co-requisite dash notation and the course selection rule. |
 | Structured fields audited from images | All 30 rows in the [structured-field addendum](TEHRAN_STRUCTURED_FIELDS_AUDIT.md), limited to code, section, units, track, room, meeting days/times and exam. Apply the same exclusions to repeated facts across track pages. |
