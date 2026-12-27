@@ -11,7 +11,8 @@ EXAM = re.compile(r"\b(?:امتحان(?:ش)?|آزمون|پایان ?ترم|می�
 MIDTERM = re.compile(r"\bمیان ?ترم\b")
 TIMETABLE_FIELD = re.compile(r"\b(?:کلاس(?:ش|م|ی)?(?!\s*(?:ها|بندی)\b)|اتاق(?:ش|م)?|ساعت|برگزار(?:ی)?)\b")
 WEEKDAYS = ("شنبه", "یکشنبه", "دوشنبه", "سه شنبه", "چهارشنبه", "پنجشنبه", "جمعه")
-CLASS_LINE = re.compile(r"^کلاس درس (.+?)\s+(?:" + "|".join(WEEKDAYS) + r")\s+ساعت\s+\d")
+WEEKDAY = re.compile(r"\b(?:یک ?شنبه|دو ?شنبه|سه ?شنبه|چهار ?شنبه|پنج ?شنبه|شنبه|جمعه)\b")
+CLASS_LINE = re.compile(rf"^کلاس درس (.+?)\s+{WEEKDAY.pattern}\s+ساعت\s+\d")
 PRIVATE = re.compile(r"ایمیل|پست الکترونیکی|شماره تماس|شماره (?:موبایل|تلفن)|موبایل شخصی|نشانی خصوصی")
 PREREQUISITE = re.compile(r"پیش ?نیاز|هم ?نیاز")
 UNSUPPORTED = re.compile(r"آیین نامه|منبع رسمی|رفرنس|تکلیف|سرفصل")
@@ -83,6 +84,21 @@ def structured_rows(chunk: Chunk):
             yield match, line
 
 
+def weekdays(text: str) -> set[str]:
+    return {match[0].replace(" ", "") for match in WEEKDAY.finditer(text)}
+
+
+def matching_meetings(text: str, days: set[str]) -> tuple[str, set[str]]:
+    meetings = []
+    covered = set()
+    for cell in re.split(r"\s*[،,]\s*", text):
+        matching = weekdays(normalize(cell)) & days
+        if matching:
+            meetings.append(cell)
+            covered.update(matching)
+    return "، ".join(meetings), covered
+
+
 def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
                                      *, selected_section: int | None = None) -> ScheduleMatch | None:
     """Keep row provenance and require explicit cell values for requested fields."""
@@ -90,6 +106,9 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
     if UNSUPPORTED.search(query):
         return None
     requested = {label for pattern, label in FIELDS if pattern.search(query)}
+    days = weekdays(query.split("؟", 1)[0]) if not EXAM.search(query) else set()
+    if days and not requested and TIMETABLE_FIELD.search(query):
+        requested.add("زمان")
     if "زمان" in requested and not re.search(r"اتاق|کجاست|کجاس|(?:شماره|کدام|کدوم|چه) کلاس", query):
         requested.discard("کلاس")
     if "امتحان طبق جدول" in requested and not re.search(r"زمان کلاس|ساعت کلاس|روز کلاس", query):
@@ -125,6 +144,17 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
                          if part.startswith(label + " ")}
             if MIDTERM.search(query) and not MIDTERM.search(available.get("امتحان طبق جدول", "")):
                 available.pop("امتحان طبق جدول", None)
+            selected_meetings = ""
+            if days and requested & {"کلاس", "زمان"}:
+                original_time = next((part.removeprefix("زمان ") for part in line.removesuffix(".").split("؛ ")
+                                      if part.startswith("زمان ")), "")
+                selected_meetings, covered = matching_meetings(original_time, days)
+                missing |= covered != days
+                if not covered:
+                    available.pop("زمان", None)
+                    available.pop("کلاس", None)
+                elif "زمان" in available:
+                    available["زمان"] = normalize(selected_meetings)
             missing |= available.keys() != requested
             if not available:
                 continue
@@ -149,6 +179,9 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
                 heading, *original_fields = line.removesuffix(".").split("؛ ")
                 relevant = [part for part in original_fields
                             if any(normalize(part).startswith(label + " ") for label in available.keys() | {"گرایش"})]
+                if selected_meetings and "زمان" in available:
+                    relevant = [f"زمان {selected_meetings}" if normalize(part).startswith("زمان ") else part
+                                for part in relevant]
                 results.append((chunk, line, "؛ ".join([heading, *relevant]) + "."))
     if not matched_course:
         return None
@@ -170,6 +203,7 @@ def evidence_for_schedule(question: str, chunks: list[Chunk]) -> tuple[list[tupl
     query = normalize(question)
     asks_instructor = bool(INSTRUCTOR.search(query))
     asks_time = bool(TIME.search(query) or TIMETABLE_FIELD.search(query))
+    days = weekdays(query.split("؟", 1)[0]) if asks_time else set()
     if EXAM.search(query) or not (asks_instructor or asks_time or PRIVATE.search(query)):
         return None
 
@@ -177,6 +211,8 @@ def evidence_for_schedule(question: str, chunks: list[Chunk]) -> tuple[list[tupl
     for chunk in chunks:
         for line in re.split(r"(?<=[.!؟؛])\s+", chunk.text):
             plain = normalize(line)
+            if days and not weekdays(plain) & days:
+                continue
             if asks_time and (class_line := CLASS_LINE.match(plain)) and title_matches(class_line[1], query):
                 found.append((chunk, line))
                 continue

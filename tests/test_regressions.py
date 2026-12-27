@@ -132,6 +132,21 @@ def test_timetable_qualifiers_keep_the_named_course_and_unknown_courses_fail_clo
         assert result.action == "abstain" and not result.citations
 
 
+def test_timetable_reports_only_meetings_on_requested_weekdays(kb):
+    kb.put("weekly", "weekly.txt", (
+        "درس مدار آزمایشی با کد درس 8109005 و گروه 01؛ کلاس 212؛ "
+        "زمان شنبه از 09:00 تا 10:30، دوشنبه از 15:00 تا 16:30."
+    ).encode(), metadata=SourceMetadata(source_kind="schedule"))
+    for question in ("کلاس مدار آزمایشی سه‌شنبه ساعت چنده؟", "اتاق کلاس مدار آزمایشی سه شنبه کجاست؟"):
+        result = answer(kb, question)
+        assert result.action == "abstain" and not result.citations
+    result = answer(kb, "کلاس مدار آزمایشی دوشنبه ساعت چنده؟")
+    assert result.action == "answer" and "15:00" in result.text and "09:00" not in result.text
+    assert "09:00" in result.citations[0].quote
+    result = answer(kb, "کلاس مدار آزمایشی سه شنبه و دوشنبه چه ساعتیه؟")
+    assert result.action == "partial" and "15:00" in result.text and "09:00" not in result.text
+
+
 def test_syllabus_of_one_course_never_comes_from_another(kb):
     kb.put("syllabus", "syllabus.txt", (
         "سرفصل درس پردازش زبان های نمونه؛ 1․ برچسب گذاری.\n\n"

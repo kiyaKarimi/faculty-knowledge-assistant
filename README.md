@@ -104,6 +104,8 @@ A university- or term-specific question requires eligible source metadata. An un
 
 Questions about a course's exam, class time or classroom require evidence for the named course or code. When the course has no matching timetable entry, the assistant asks for the complete name or course code.
 
+For a classroom or meeting-time question with a named weekday, the timetable must also show a meeting on that weekday. If only some of the requested days have entries, the answer states that evidence is incomplete.
+
 If active terms give different values for a requested timetable field, the assistant lists the terms and asks for the complete question with an exact term. Group clarification takes place within the available term.
 
 The downloadable release ZIP includes `faculty-knowledge-assistant.git.bundle` at its root. Extract the ZIP and use `git clone faculty-knowledge-assistant.git.bundle recovered-project` to recreate a working checkout with its history.
