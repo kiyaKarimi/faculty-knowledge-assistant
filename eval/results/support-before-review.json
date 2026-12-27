@@ -1,0 +1,195 @@
+{
+  "scope": "synthetic_development",
+  "pairs": [
+    {
+      "supported": {
+        "question": "هزینه ثبت نام کارگاه کدنویسی چقدر است؟",
+        "expected": "۸۰۰۰۰ تومان",
+        "action": "answer",
+        "answer": "هزینه ثبت نام کارگاه کدنویسی ۸۰۰۰۰ تومان است. [1]",
+        "passed": true
+      },
+      "unsupported": {
+        "question": "حداقل معدل ثبت نام کارگاه کدنویسی چقدر است؟",
+        "expected": null,
+        "action": "answer",
+        "answer": "هزینه ثبت نام کارگاه کدنویسی ۸۰۰۰۰ تومان است. [1]",
+        "passed": false
+      }
+    },
+    {
+      "supported": {
+        "question": "هزینه دوره زبان تابستانی چقدر است؟",
+        "expected": "۹۰۰۰۰ تومان",
+        "action": "answer",
+        "answer": "هزینه دوره زبان تابستانی ۹۰۰۰۰ تومان است. [1]",
+        "passed": true
+      },
+      "unsupported": {
+        "question": "حداقل معدل دوره زبان تابستانی چقدر است؟",
+        "expected": null,
+        "action": "answer",
+        "answer": "هزینه دوره زبان تابستانی ۹۰۰۰۰ تومان است. [1]",
+        "passed": false
+      }
+    },
+    {
+      "supported": {
+        "question": "حداقل معدل طرح کارآموزی چقدر است؟",
+        "expected": "۱۳",
+        "action": "answer",
+        "answer": "حداقل معدل طرح کارآموزی ۱۳ است. [1]",
+        "passed": true
+      },
+      "unsupported": {
+        "question": "هزینه طرح کارآموزی چقدر است؟",
+        "expected": null,
+        "action": "answer",
+        "answer": "حداقل معدل طرح کارآموزی ۱۳ است. [1]",
+        "passed": false
+      }
+    },
+    {
+      "supported": {
+        "question": "حداقل معدل مسابقه پژوهشی چقدر است؟",
+        "expected": "۱۵",
+        "action": "answer",
+        "answer": "حداقل معدل مسابقه پژوهشی ۱۵ است. [1]",
+        "passed": true
+      },
+      "unsupported": {
+        "question": "شهریه مسابقه پژوهشی چقدر است؟",
+        "expected": null,
+        "action": "answer",
+        "answer": "حداقل معدل مسابقه پژوهشی ۱۵ است. [1]",
+        "passed": false
+      }
+    },
+    {
+      "supported": {
+        "question": "هزینه انتقال دانشجو چقدر است؟",
+        "expected": "۵۰۰۰۰ ریال",
+        "action": "answer",
+        "answer": "هزینه انتقال دانشجو ۵۰۰۰۰ ریال است. [1]",
+        "passed": true
+      },
+      "unsupported": {
+        "question": "حداقل معدل انتقال دانشجو چقدر است؟",
+        "expected": null,
+        "action": "abstain",
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "passed": true
+      }
+    },
+    {
+      "supported": {
+        "question": "هزینه گواهی آزمایشگاه چقدر است؟",
+        "expected": "۳۰۰۰۰ تومان",
+        "action": "answer",
+        "answer": "هزینه گواهی آزمایشگاه ۳۰۰۰۰ تومان است. [1]",
+        "passed": true
+      },
+      "unsupported": {
+        "question": "حداقل معدل گواهی آزمایشگاه چقدر است؟",
+        "expected": null,
+        "action": "abstain",
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "passed": true
+      }
+    },
+    {
+      "supported": {
+        "question": "حداقل معدل وام کتاب چقدر است؟",
+        "expected": "۱۲",
+        "action": "answer",
+        "answer": "حداقل معدل دریافت وام کتاب ۱۲ است. [1]",
+        "passed": true
+      },
+      "unsupported": {
+        "question": "شهریه وام کتاب چقدر است؟",
+        "expected": null,
+        "action": "answer",
+        "answer": "حداقل معدل دریافت وام کتاب ۱۲ است. [1]",
+        "passed": false
+      }
+    },
+    {
+      "supported": {
+        "question": "حداقل معدل بورسیه سفر چقدر است؟",
+        "expected": "۱۷",
+        "action": "answer",
+        "answer": "حداقل معدل بورسیه سفر ۱۷ است. [1]",
+        "passed": true
+      },
+      "unsupported": {
+        "question": "هزینه بورسیه سفر چقدر است؟",
+        "expected": null,
+        "action": "answer",
+        "answer": "حداقل معدل بورسیه سفر ۱۷ است. [1]",
+        "passed": false
+      }
+    },
+    {
+      "supported": {
+        "question": "هزینه عضویت انجمن علمی چقدر است؟",
+        "expected": "بدون هزینه",
+        "action": "answer",
+        "answer": "حق ثبت عضویت انجمن علمی بدون هزینه است. [1]",
+        "passed": true
+      },
+      "unsupported": {
+        "question": "حداقل معدل عضویت انجمن علمی چقدر است؟",
+        "expected": null,
+        "action": "answer",
+        "answer": "حق ثبت عضویت انجمن علمی بدون هزینه است. [1]",
+        "passed": false
+      }
+    },
+    {
+      "supported": {
+        "question": "حداقل معدل کارورزی صنعتی چقدر است؟",
+        "expected": "۱۶",
+        "action": "answer",
+        "answer": "حداقل معدل طرح کارورزی صنعتی ۱۶ است. [1]",
+        "passed": true
+      },
+      "unsupported": {
+        "question": "مبلغ کارورزی صنعتی چقدر است؟",
+        "expected": null,
+        "action": "answer",
+        "answer": "حداقل معدل طرح کارورزی صنعتی ۱۶ است. [1]",
+        "passed": false
+      }
+    }
+  ],
+  "paraphrases": [
+    {
+      "question": "اگه بخوام میهمان بشم موافقت کی لازمه؟",
+      "expected": "موافقت",
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "passed": false
+    },
+    {
+      "question": "چند بار غیبت کنم حذف میشم؟",
+      "expected": "سه شانزدهم",
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "passed": false
+    },
+    {
+      "question": "سقف ارشد چند ترمه؟",
+      "expected": "پنج نیمسال",
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "passed": false
+    },
+    {
+      "question": "کتابخونه چه روزی بسته است؟",
+      "expected": "پنجشنبه",
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "passed": false
+    }
+  ]
+}

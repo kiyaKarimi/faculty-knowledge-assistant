@@ -41,3 +41,17 @@ A plain-text citation is matched using its frozen chunk identity and normalized 
 - Citation precision uses human claim–citation judgments. Citation recall checks whether an essential claim has a complete evidence group in the citations that the reviewer marked as supporting it. The tool also detects citation IDs or quotes that do not match the recorded corpus.
 - Correctness, action accuracy, abstention, latency, and errors are reported separately. An error contributes zero to correctness and does not count as an abstention. The paired correctness interval uses 2,000 resamples of fact families and reports no interval when only one family is available.
 - The report tracks denominators for each dimension and omits rates whose denominators are zero. Lifecycle, operational profiling and the course's 100-point grading rubric use separate review evidence.
+
+## Four development configurations on the frozen benchmark
+
+Once the confirmed custodian supplies their question file, run the two lexical
+retrievers in both extractive and synthesis mode from a clean checkout.
+
+```sh
+python eval/custodian_run.py --matrix --questions QUESTIONS.jsonl --db FROZEN.sqlite3 --out RUNS --expect-commit COMMIT --expect-corpus-sha256 CORPUS_SHA256
+```
+
+The new output directory contains four run files. Use the same gold labels and
+separate run-bound judgments to score each file with the scorer above.
+The [input schema](../schemas/custodian-question.schema.json) applies to each
+JSONL line. No questions or labels are included here.

@@ -1,0 +1,374 @@
+{
+  "bm25": {
+    "recall_at_3": 1.0,
+    "facts_present": 0.8571428571428571,
+    "source_set_match": 0.8571428571428571,
+    "multi_document_pass": 1.0,
+    "abstention": 1.0,
+    "invalid_outputs": 1,
+    "model_calls": 3,
+    "structured_cases": 5,
+    "mean_ms": 5041.2,
+    "cases": [
+      {
+        "id": "q01",
+        "expected": [
+          "درس‌ها و استادان"
+        ],
+        "cited": [],
+        "recall_at_3": 1.0,
+        "facts_present": false,
+        "sources_match": false,
+        "abstained": false,
+        "invalid_output": true,
+        "error": null,
+        "answer": "متن تولیدشده با شاهدهای انتخابی سازگار نبود.",
+        "answer_mode": "generation",
+        "ms": 30392.9
+      },
+      {
+        "id": "q02",
+        "expected": [
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "مدرس درس پردازش زبان طبیعی، دکتر سارا پارسا است. [1]",
+        "answer_mode": "structured",
+        "ms": 12.7
+      },
+      {
+        "id": "q03",
+        "expected": [
+          "برنامهٔ کلاس‌ها"
+        ],
+        "cited": [
+          "برنامهٔ کلاس‌ها"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "کلاس درس بینایی ماشین دوشنبه ساعت ۸ در اتاق ۱۰۵ برگزار می‌شود. [1]",
+        "answer_mode": "structured",
+        "ms": 15.5
+      },
+      {
+        "id": "q04",
+        "expected": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "cited": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "مهلت حذف اضطراری تا پایان هفته دوازدهم است. [1]",
+        "answer_mode": "generation",
+        "ms": 11678.4
+      },
+      {
+        "id": "q05",
+        "expected": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "cited": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "حداکثر واحد مجاز در نیمسال عادی کارشناسی ارشد ۱۲ واحد است. [1]",
+        "answer_mode": "generation",
+        "ms": 8288.0
+      },
+      {
+        "id": "q06",
+        "expected": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "کلاس درس بینایی ماشین دوشنبه ساعت ۸ در اتاق ۱۰۵ برگزار می‌شود. [1]\nپیش‌نیاز درس بینایی ماشین، درس پردازش تصویر است. [2]",
+        "answer_mode": "structured",
+        "ms": 7.3
+      },
+      {
+        "id": "q07",
+        "expected": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "مدرس درس یادگیری عمیق، دکتر نیلوفر فرهمند است. [1]\nکلاس درس یادگیری عمیق سه‌شنبه ساعت ۱۰ در اتاق ۲۰۳ برگزار می‌شود. [2]",
+        "answer_mode": "structured",
+        "ms": 5.2
+      },
+      {
+        "id": "q08",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "invalid_output": false,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "answer_mode": "extractive",
+        "ms": 3.7
+      },
+      {
+        "id": "q09",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "invalid_output": false,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "answer_mode": "structured",
+        "ms": 4.5
+      },
+      {
+        "id": "q10",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "invalid_output": false,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "answer_mode": "extractive",
+        "ms": 3.6
+      }
+    ]
+  },
+  "char3": {
+    "recall_at_3": 1.0,
+    "facts_present": 0.8571428571428571,
+    "source_set_match": 0.8571428571428571,
+    "multi_document_pass": 1.0,
+    "abstention": 1.0,
+    "invalid_outputs": 1,
+    "model_calls": 3,
+    "structured_cases": 5,
+    "mean_ms": 2107.2,
+    "cases": [
+      {
+        "id": "q01",
+        "expected": [
+          "درس‌ها و استادان"
+        ],
+        "cited": [],
+        "recall_at_3": 1.0,
+        "facts_present": false,
+        "sources_match": false,
+        "abstained": false,
+        "invalid_output": true,
+        "error": null,
+        "answer": "متن تولیدشده با شاهدهای انتخابی سازگار نبود.",
+        "answer_mode": "generation",
+        "ms": 7079.6
+      },
+      {
+        "id": "q02",
+        "expected": [
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "مدرس درس پردازش زبان طبیعی، دکتر سارا پارسا است. [1]",
+        "answer_mode": "structured",
+        "ms": 24.8
+      },
+      {
+        "id": "q03",
+        "expected": [
+          "برنامهٔ کلاس‌ها"
+        ],
+        "cited": [
+          "برنامهٔ کلاس‌ها"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "کلاس درس بینایی ماشین دوشنبه ساعت ۸ در اتاق ۱۰۵ برگزار می‌شود. [1]",
+        "answer_mode": "structured",
+        "ms": 6.2
+      },
+      {
+        "id": "q04",
+        "expected": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "cited": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "مهلت حذف اضطراری تا پایان هفته دوازدهم است. [1]",
+        "answer_mode": "generation",
+        "ms": 6478.3
+      },
+      {
+        "id": "q05",
+        "expected": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "cited": [
+          "آیین‌نامهٔ آموزشی"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "حداکثر واحد مجاز در نیمسال عادی کارشناسی ارشد ۱۲ واحد است. [1]",
+        "answer_mode": "generation",
+        "ms": 7420.2
+      },
+      {
+        "id": "q06",
+        "expected": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "کلاس درس بینایی ماشین دوشنبه ساعت ۸ در اتاق ۱۰۵ برگزار می‌شود. [1]\nپیش‌نیاز درس بینایی ماشین، درس پردازش تصویر است. [2]",
+        "answer_mode": "structured",
+        "ms": 40.2
+      },
+      {
+        "id": "q07",
+        "expected": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "cited": [
+          "برنامهٔ کلاس‌ها",
+          "درس‌ها و استادان"
+        ],
+        "recall_at_3": 1.0,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": false,
+        "invalid_output": false,
+        "error": null,
+        "answer": "مدرس درس یادگیری عمیق، دکتر نیلوفر فرهمند است. [1]\nکلاس درس یادگیری عمیق سه‌شنبه ساعت ۱۰ در اتاق ۲۰۳ برگزار می‌شود. [2]",
+        "answer_mode": "structured",
+        "ms": 9.2
+      },
+      {
+        "id": "q08",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "invalid_output": false,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "answer_mode": "extractive",
+        "ms": 4.0
+      },
+      {
+        "id": "q09",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "invalid_output": false,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "answer_mode": "structured",
+        "ms": 4.8
+      },
+      {
+        "id": "q10",
+        "expected": [],
+        "cited": [],
+        "recall_at_3": null,
+        "facts_present": true,
+        "sources_match": true,
+        "abstained": true,
+        "invalid_output": false,
+        "error": null,
+        "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+        "answer_mode": "extractive",
+        "ms": 4.6
+      }
+    ]
+  },
+  "lifecycle_extractive": {
+    "initial_version": true,
+    "replacement_has_new_text": true,
+    "replacement_has_new_version": true,
+    "deletion_removes_source": true
+  }
+}
