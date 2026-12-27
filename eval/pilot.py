@@ -12,7 +12,7 @@ import unicodedata
 
 from faculty_assistant.answering import Answer, AnswerTrace, answer, llm_from_env
 from faculty_assistant.config import ROOT, load_settings
-from faculty_assistant.embeddings import hybrid_retriever
+from faculty_assistant.embeddings import RRF_OFFSET, hybrid_retriever
 from faculty_assistant.pilot import seed_pilot
 from faculty_assistant.retrieval import VARIANTS, rank
 from faculty_assistant.storage import KnowledgeBase
@@ -162,6 +162,8 @@ def main():
     methods = list(dict.fromkeys(args.method or ("bm25", "char3")))
     if args.hybrid and "hybrid" not in methods:
         methods.append("hybrid")
+    if "hybrid" in methods:
+        result["hybrid_rrf_offset"] = RRF_OFFSET
     settings = load_settings()
     variants = {"configured": settings}
     if args.compare_chunking:

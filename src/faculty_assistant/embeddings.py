@@ -10,7 +10,8 @@ from .retrieval import rank
 from .storage import Chunk
 
 BATCH_SIZE = 24
-RRF_OFFSET = 60
+# Emphasize leading results when fusing the app's short candidate lists.
+RRF_OFFSET = 5
 
 
 def fetch_vectors(config: ModelSettings, texts: tuple[str, ...], timeout: int) -> tuple[tuple[float, ...], ...]:

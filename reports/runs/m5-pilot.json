@@ -18,14 +18,15 @@
             "fact_proxy": 1.0,
             "citation_proxy_precision": 1.0,
             "citation_proxy_recall": 1.0,
+            "model_candidate_recall": null,
             "abstention_f1": 1.0,
             "false_answers_unanswerable": 0,
             "invalid_outputs": 0,
             "model_calls": 0,
             "structured_cases": 11,
             "over_refusals": 0,
-            "p50_ms": 4.45,
-            "p95_ms": 8.91
+            "p50_ms": 5.1,
+            "p95_ms": 8.5
           },
           "categories": {
             "colloquial": {
@@ -38,14 +39,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 6.39,
-              "p95_ms": 6.39
+              "p50_ms": 5.14,
+              "p95_ms": 5.14
             },
             "conflicting_schedule": {
               "questions": 1,
@@ -57,14 +59,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 4.85,
-              "p95_ms": 4.85
+              "p50_ms": 4.2,
+              "p95_ms": 4.2
             },
             "course_code": {
               "questions": 1,
@@ -76,14 +79,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 4.41,
-              "p95_ms": 4.41
+              "p50_ms": 6.69,
+              "p95_ms": 6.69
             },
             "formal": {
               "questions": 1,
@@ -95,14 +99,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 9.09,
-              "p95_ms": 9.09
+              "p50_ms": 6.38,
+              "p95_ms": 6.38
             },
             "multi_document": {
               "questions": 3,
@@ -114,14 +119,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 3,
               "over_refusals": 0,
-              "p50_ms": 5.92,
-              "p95_ms": 6.85
+              "p50_ms": 6.04,
+              "p95_ms": 6.47
             },
             "near_miss": {
               "questions": 2,
@@ -133,14 +139,15 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "abstention_f1": 1.0,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 1.23,
-              "p95_ms": 4.01
+              "p50_ms": 1.77,
+              "p95_ms": 2.13
             },
             "partial_question": {
               "questions": 1,
@@ -152,14 +159,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 7.45,
-              "p95_ms": 7.45
+              "p50_ms": 8.5,
+              "p95_ms": 8.5
             },
             "persian_variant": {
               "questions": 1,
@@ -171,14 +179,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 4.45,
-              "p95_ms": 4.45
+              "p50_ms": 5.42,
+              "p95_ms": 5.42
             },
             "single_technical": {
               "questions": 4,
@@ -190,14 +199,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 5.69,
-              "p95_ms": 8.91
+              "p50_ms": 5.1,
+              "p95_ms": 5.74
             },
             "time_room": {
               "questions": 1,
@@ -209,14 +219,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 4.02,
-              "p95_ms": 4.02
+              "p50_ms": 8.6,
+              "p95_ms": 8.6
             },
             "two_courses": {
               "questions": 1,
@@ -228,14 +239,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 6.32,
-              "p95_ms": 6.32
+              "p50_ms": 4.0,
+              "p95_ms": 4.0
             },
             "unanswerable": {
               "questions": 1,
@@ -247,14 +259,15 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "abstention_f1": 1.0,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 2.5,
-              "p95_ms": 2.5
+              "p50_ms": 3.18,
+              "p95_ms": 3.18
             },
             "wrong_institution": {
               "questions": 1,
@@ -266,14 +279,15 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "abstention_f1": 1.0,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 4.32,
-              "p95_ms": 4.32
+              "p50_ms": 1.86,
+              "p95_ms": 1.86
             },
             "wrong_term": {
               "questions": 1,
@@ -285,17 +299,18 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "abstention_f1": 1.0,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 1.22,
-              "p95_ms": 1.22
+              "p50_ms": 1.7,
+              "p95_ms": 1.7
             }
           },
-          "seed_ms": 37.34,
+          "seed_ms": 16.57,
           "lifecycle_extractive": {
             "observed_v1": true,
             "observed_v2": true,
@@ -320,6 +335,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -332,7 +348,7 @@
                   "quote": "مدرس پردازش زبان طبیعی دکتر فیلی است و کلاس شنبه و دوشنبه از ۰۹:۰۰ تا ۱۰:۳۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 9.09
+              "elapsed_ms": 6.38
             },
             {
               "id": "p02",
@@ -350,6 +366,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -362,7 +379,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 6.39
+              "elapsed_ms": 5.14
             },
             {
               "id": "p03",
@@ -380,6 +397,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -392,7 +410,7 @@
                   "quote": "مدرس شبکهٔ عصبی و یادگیری عمیق دکتر کلهر است و کلاس شنبه و دوشنبه از ۱۵:۰۰ تا ۱۶:۳۰ در کلاس ۵ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 4.02
+              "elapsed_ms": 8.6
             },
             {
               "id": "p04",
@@ -410,6 +428,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -422,7 +441,7 @@
                   "quote": "مدرس مدل‌های مولد دکتر توسلی‌پور است و کلاس شنبه و دوشنبه از ۱۳:۳۰ تا ۱۵:۰۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 4.41
+              "elapsed_ms": 6.69
             },
             {
               "id": "p05",
@@ -440,6 +459,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -452,7 +472,7 @@
                   "quote": "مدرس یادگیری تعاملی دکتر نیلی است و کلاس یکشنبه و سه‌شنبه از ۰۹:۰۰ تا ۱۰:۳۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 4.45
+              "elapsed_ms": 5.42
             },
             {
               "id": "p06",
@@ -470,6 +490,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -482,7 +503,7 @@
                   "quote": "در BERT، نمایش هر نشانه به بافت چپ و راست آن وابسته است."
                 }
               ],
-              "elapsed_ms": 5.69
+              "elapsed_ms": 5.56
             },
             {
               "id": "p07",
@@ -500,6 +521,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -512,7 +534,7 @@
                   "quote": "هدف یادگیری زبان پوشیده در BERT، پیش‌بینی نشانه‌هایی است که در ورودی پوشانده شده‌اند."
                 }
               ],
-              "elapsed_ms": 7.34
+              "elapsed_ms": 4.19
             },
             {
               "id": "p08",
@@ -530,6 +552,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -542,7 +565,7 @@
                   "quote": "وزن‌های هسته در مکان‌های مختلف تصویر مشترک هستند."
                 }
               ],
-              "elapsed_ms": 8.91
+              "elapsed_ms": 5.1
             },
             {
               "id": "p09",
@@ -560,6 +583,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -572,7 +596,7 @@
                   "quote": "در حالت چندکلاسه، F1 ماکرو میانگین بدون وزن F1 کلاس‌هاست و به کلاس‌ها وزن برابر می‌دهد."
                 }
               ],
-              "elapsed_ms": 3.98
+              "elapsed_ms": 5.74
             },
             {
               "id": "p10",
@@ -590,6 +614,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -608,7 +633,7 @@
                   "quote": "در BERT، نمایش هر نشانه به بافت چپ و راست آن وابسته است."
                 }
               ],
-              "elapsed_ms": 3.38
+              "elapsed_ms": 5.03
             },
             {
               "id": "p11",
@@ -626,6 +651,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -644,7 +670,7 @@
                   "quote": "وزن‌های هسته در مکان‌های مختلف تصویر مشترک هستند."
                 }
               ],
-              "elapsed_ms": 5.92
+              "elapsed_ms": 6.47
             },
             {
               "id": "p12",
@@ -662,6 +688,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -680,7 +707,7 @@
                   "quote": "در ارزیابی مدل‌های یادگیری ماشین، F1 میانگین هارمونیک دقت (Precision) و بازیابی (Recall) است."
                 }
               ],
-              "elapsed_ms": 6.85
+              "elapsed_ms": 6.04
             },
             {
               "id": "p13",
@@ -698,6 +725,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -716,7 +744,7 @@
                   "quote": "یادداشت برنامه می‌گوید ساعت ثبت‌شدهٔ شنبه در بهستان ۰۷:۳۰ تا ۰۹:۰۰ بوده است و ساعت برگزاری کلاس ۱۰:۳۰ تا ۱۲:۰۰ است."
                 }
               ],
-              "elapsed_ms": 4.85
+              "elapsed_ms": 4.2
             },
             {
               "id": "p14",
@@ -734,12 +762,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 2.5
+              "elapsed_ms": 3.18
             },
             {
               "id": "p15",
@@ -757,12 +786,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 4.01
+              "elapsed_ms": 1.77
             },
             {
               "id": "p16",
@@ -780,12 +810,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 1.23
+              "elapsed_ms": 2.13
             },
             {
               "id": "p17",
@@ -803,12 +834,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 1.22
+              "elapsed_ms": 1.7
             },
             {
               "id": "p18",
@@ -826,12 +858,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 4.32
+              "elapsed_ms": 1.86
             },
             {
               "id": "p19",
@@ -849,6 +882,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -861,7 +895,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 7.45
+              "elapsed_ms": 8.5
             },
             {
               "id": "p20",
@@ -879,6 +913,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -897,7 +932,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 6.32
+              "elapsed_ms": 4.0
             }
           ]
         },
@@ -912,14 +947,15 @@
             "fact_proxy": 1.0,
             "citation_proxy_precision": 1.0,
             "citation_proxy_recall": 1.0,
+            "model_candidate_recall": null,
             "abstention_f1": 1.0,
             "false_answers_unanswerable": 0,
             "invalid_outputs": 0,
             "model_calls": 0,
             "structured_cases": 11,
             "over_refusals": 0,
-            "p50_ms": 7.7,
-            "p95_ms": 13.9
+            "p50_ms": 6.52,
+            "p95_ms": 8.89
           },
           "categories": {
             "colloquial": {
@@ -932,14 +968,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 13.6,
-              "p95_ms": 13.6
+              "p50_ms": 8.59,
+              "p95_ms": 8.59
             },
             "conflicting_schedule": {
               "questions": 1,
@@ -951,14 +988,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 7.7,
-              "p95_ms": 7.7
+              "p50_ms": 8.13,
+              "p95_ms": 8.13
             },
             "course_code": {
               "questions": 1,
@@ -970,14 +1008,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 13.85,
-              "p95_ms": 13.85
+              "p50_ms": 3.98,
+              "p95_ms": 3.98
             },
             "formal": {
               "questions": 1,
@@ -989,14 +1028,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 23.7,
-              "p95_ms": 23.7
+              "p50_ms": 8.89,
+              "p95_ms": 8.89
             },
             "multi_document": {
               "questions": 3,
@@ -1008,14 +1048,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 3,
               "over_refusals": 0,
-              "p50_ms": 7.24,
-              "p95_ms": 9.28
+              "p50_ms": 7.38,
+              "p95_ms": 7.39
             },
             "near_miss": {
               "questions": 2,
@@ -1027,14 +1068,15 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "abstention_f1": 1.0,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 2.58,
-              "p95_ms": 3.0
+              "p50_ms": 1.89,
+              "p95_ms": 2.12
             },
             "partial_question": {
               "questions": 1,
@@ -1046,14 +1088,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 7.7,
-              "p95_ms": 7.7
+              "p50_ms": 6.15,
+              "p95_ms": 6.15
             },
             "persian_variant": {
               "questions": 1,
@@ -1065,14 +1108,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 13.9,
-              "p95_ms": 13.9
+              "p50_ms": 7.41,
+              "p95_ms": 7.41
             },
             "single_technical": {
               "questions": 4,
@@ -1084,14 +1128,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 8.89,
-              "p95_ms": 11.92
+              "p50_ms": 6.52,
+              "p95_ms": 6.74
             },
             "time_room": {
               "questions": 1,
@@ -1103,14 +1148,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 13.43,
-              "p95_ms": 13.43
+              "p50_ms": 7.49,
+              "p95_ms": 7.49
             },
             "two_courses": {
               "questions": 1,
@@ -1122,14 +1168,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 7.81,
-              "p95_ms": 7.81
+              "p50_ms": 9.63,
+              "p95_ms": 9.63
             },
             "unanswerable": {
               "questions": 1,
@@ -1141,14 +1188,15 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "abstention_f1": 1.0,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 3.73,
-              "p95_ms": 3.73
+              "p50_ms": 3.41,
+              "p95_ms": 3.41
             },
             "wrong_institution": {
               "questions": 1,
@@ -1160,14 +1208,15 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "abstention_f1": 1.0,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 1.68,
-              "p95_ms": 1.68
+              "p50_ms": 1.77,
+              "p95_ms": 1.77
             },
             "wrong_term": {
               "questions": 1,
@@ -1179,17 +1228,18 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "abstention_f1": 1.0,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 4.54,
-              "p95_ms": 4.54
+              "p50_ms": 2.83,
+              "p95_ms": 2.83
             }
           },
-          "seed_ms": 41.14,
+          "seed_ms": 35.0,
           "lifecycle_extractive": {
             "observed_v1": true,
             "observed_v2": true,
@@ -1214,6 +1264,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1226,7 +1277,7 @@
                   "quote": "مدرس پردازش زبان طبیعی دکتر فیلی است و کلاس شنبه و دوشنبه از ۰۹:۰۰ تا ۱۰:۳۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 23.7
+              "elapsed_ms": 8.89
             },
             {
               "id": "p02",
@@ -1244,6 +1295,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1256,7 +1308,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 13.6
+              "elapsed_ms": 8.59
             },
             {
               "id": "p03",
@@ -1274,6 +1326,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1286,7 +1339,7 @@
                   "quote": "مدرس شبکهٔ عصبی و یادگیری عمیق دکتر کلهر است و کلاس شنبه و دوشنبه از ۱۵:۰۰ تا ۱۶:۳۰ در کلاس ۵ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 13.43
+              "elapsed_ms": 7.49
             },
             {
               "id": "p04",
@@ -1304,6 +1357,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1316,7 +1370,7 @@
                   "quote": "مدرس مدل‌های مولد دکتر توسلی‌پور است و کلاس شنبه و دوشنبه از ۱۳:۳۰ تا ۱۵:۰۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 13.85
+              "elapsed_ms": 3.98
             },
             {
               "id": "p05",
@@ -1334,6 +1388,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1346,7 +1401,7 @@
                   "quote": "مدرس یادگیری تعاملی دکتر نیلی است و کلاس یکشنبه و سه‌شنبه از ۰۹:۰۰ تا ۱۰:۳۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 13.9
+              "elapsed_ms": 7.41
             },
             {
               "id": "p06",
@@ -1364,6 +1419,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1376,7 +1432,7 @@
                   "quote": "در BERT، نمایش هر نشانه به بافت چپ و راست آن وابسته است."
                 }
               ],
-              "elapsed_ms": 11.92
+              "elapsed_ms": 6.55
             },
             {
               "id": "p07",
@@ -1394,6 +1450,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1406,7 +1463,7 @@
                   "quote": "هدف یادگیری زبان پوشیده در BERT، پیش‌بینی نشانه‌هایی است که در ورودی پوشانده شده‌اند."
                 }
               ],
-              "elapsed_ms": 8.91
+              "elapsed_ms": 6.52
             },
             {
               "id": "p08",
@@ -1424,6 +1481,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1436,7 +1494,7 @@
                   "quote": "وزن‌های هسته در مکان‌های مختلف تصویر مشترک هستند."
                 }
               ],
-              "elapsed_ms": 8.89
+              "elapsed_ms": 5.64
             },
             {
               "id": "p09",
@@ -1454,6 +1512,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1466,7 +1525,7 @@
                   "quote": "در حالت چندکلاسه، F1 ماکرو میانگین بدون وزن F1 کلاس‌هاست و به کلاس‌ها وزن برابر می‌دهد."
                 }
               ],
-              "elapsed_ms": 6.31
+              "elapsed_ms": 6.74
             },
             {
               "id": "p10",
@@ -1484,6 +1543,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1502,7 +1562,7 @@
                   "quote": "در BERT، نمایش هر نشانه به بافت چپ و راست آن وابسته است."
                 }
               ],
-              "elapsed_ms": 6.25
+              "elapsed_ms": 7.39
             },
             {
               "id": "p11",
@@ -1520,6 +1580,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1538,7 +1599,7 @@
                   "quote": "وزن‌های هسته در مکان‌های مختلف تصویر مشترک هستند."
                 }
               ],
-              "elapsed_ms": 9.28
+              "elapsed_ms": 5.72
             },
             {
               "id": "p12",
@@ -1556,6 +1617,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1574,7 +1636,7 @@
                   "quote": "در ارزیابی مدل‌های یادگیری ماشین، F1 میانگین هارمونیک دقت (Precision) و بازیابی (Recall) است."
                 }
               ],
-              "elapsed_ms": 7.24
+              "elapsed_ms": 7.38
             },
             {
               "id": "p13",
@@ -1592,6 +1654,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1610,7 +1673,7 @@
                   "quote": "یادداشت برنامه می‌گوید ساعت ثبت‌شدهٔ شنبه در بهستان ۰۷:۳۰ تا ۰۹:۰۰ بوده است و ساعت برگزاری کلاس ۱۰:۳۰ تا ۱۲:۰۰ است."
                 }
               ],
-              "elapsed_ms": 7.7
+              "elapsed_ms": 8.13
             },
             {
               "id": "p14",
@@ -1628,12 +1691,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 3.73
+              "elapsed_ms": 3.41
             },
             {
               "id": "p15",
@@ -1651,12 +1715,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 2.58
+              "elapsed_ms": 2.12
             },
             {
               "id": "p16",
@@ -1674,12 +1739,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 3.0
+              "elapsed_ms": 1.89
             },
             {
               "id": "p17",
@@ -1697,12 +1763,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 4.54
+              "elapsed_ms": 2.83
             },
             {
               "id": "p18",
@@ -1720,12 +1787,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 1.68
+              "elapsed_ms": 1.77
             },
             {
               "id": "p19",
@@ -1743,6 +1811,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1755,7 +1824,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 7.7
+              "elapsed_ms": 6.15
             },
             {
               "id": "p20",
@@ -1773,6 +1842,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -1791,7 +1861,7 @@
                   "quote": "مدرس مدل‌های مولد دکتر توسلی‌پور است و کلاس شنبه و دوشنبه از ۱۳:۳۰ تا ۱۵:۰۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 7.81
+              "elapsed_ms": 9.63
             }
           ]
         },
@@ -1799,21 +1869,22 @@
           "summary": {
             "questions": 20,
             "practical_passes": 20,
-            "recall_at_5": 0.9667,
-            "all_evidence_at_5": 0.9333,
-            "mrr_at_10": 0.7133,
-            "ndcg_at_10": 0.7911,
+            "recall_at_5": 1.0,
+            "all_evidence_at_5": 1,
+            "mrr_at_10": 0.7444,
+            "ndcg_at_10": 0.8192,
             "fact_proxy": 1.0,
             "citation_proxy_precision": 1.0,
             "citation_proxy_recall": 1.0,
+            "model_candidate_recall": null,
             "abstention_f1": 1.0,
             "false_answers_unanswerable": 0,
             "invalid_outputs": 0,
             "model_calls": 0,
             "structured_cases": 11,
             "over_refusals": 0,
-            "p50_ms": 583.23,
-            "p95_ms": 1054.58
+            "p50_ms": 38.92,
+            "p95_ms": 60.62
           },
           "categories": {
             "colloquial": {
@@ -1826,33 +1897,35 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 704.77,
-              "p95_ms": 704.77
+              "p50_ms": 27.69,
+              "p95_ms": 27.69
             },
             "conflicting_schedule": {
               "questions": 1,
               "practical_passes": 1,
               "recall_at_5": 1.0,
               "all_evidence_at_5": 1,
-              "mrr_at_10": 0.2,
-              "ndcg_at_10": 0.3869,
+              "mrr_at_10": 0.5,
+              "ndcg_at_10": 0.6309,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 727.39,
-              "p95_ms": 727.39
+              "p50_ms": 60.62,
+              "p95_ms": 60.62
             },
             "course_code": {
               "questions": 1,
@@ -1864,14 +1937,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 546.16,
-              "p95_ms": 546.16
+              "p50_ms": 33.21,
+              "p95_ms": 33.21
             },
             "formal": {
               "questions": 1,
@@ -1883,33 +1957,35 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 8218.66,
-              "p95_ms": 8218.66
+              "p50_ms": 1606.57,
+              "p95_ms": 1606.57
             },
             "multi_document": {
               "questions": 3,
               "practical_passes": 3,
-              "recall_at_5": 0.8333,
-              "all_evidence_at_5": 0.6667,
+              "recall_at_5": 1.0,
+              "all_evidence_at_5": 1,
               "mrr_at_10": 0.7778,
-              "ndcg_at_10": 0.8417,
+              "ndcg_at_10": 0.8569,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 3,
               "over_refusals": 0,
-              "p50_ms": 744.49,
-              "p95_ms": 788.12
+              "p50_ms": 46.89,
+              "p95_ms": 54.18
             },
             "near_miss": {
               "questions": 2,
@@ -1921,14 +1997,15 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "abstention_f1": 1.0,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 225.26,
-              "p95_ms": 441.8
+              "p50_ms": 24.94,
+              "p95_ms": 32.3
             },
             "partial_question": {
               "questions": 1,
@@ -1940,14 +2017,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 415.66,
-              "p95_ms": 415.66
+              "p50_ms": 43.96,
+              "p95_ms": 43.96
             },
             "persian_variant": {
               "questions": 1,
@@ -1959,14 +2037,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 410.12,
-              "p95_ms": 410.12
+              "p50_ms": 27.15,
+              "p95_ms": 27.15
             },
             "single_technical": {
               "questions": 4,
@@ -1978,33 +2057,35 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 824.72,
-              "p95_ms": 1054.58
+              "p50_ms": 38.92,
+              "p95_ms": 50.56
             },
             "time_room": {
               "questions": 1,
               "practical_passes": 1,
               "recall_at_5": 1.0,
               "all_evidence_at_5": 1,
-              "mrr_at_10": 0.3333,
-              "ndcg_at_10": 0.5,
+              "mrr_at_10": 0.5,
+              "ndcg_at_10": 0.6309,
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 540.59,
-              "p95_ms": 540.59
+              "p50_ms": 50.08,
+              "p95_ms": 50.08
             },
             "two_courses": {
               "questions": 1,
@@ -2016,14 +2097,15 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "abstention_f1": null,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 1,
               "over_refusals": 0,
-              "p50_ms": 583.23,
-              "p95_ms": 583.23
+              "p50_ms": 41.91,
+              "p95_ms": 41.91
             },
             "unanswerable": {
               "questions": 1,
@@ -2035,14 +2117,15 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "abstention_f1": 1.0,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 779.35,
-              "p95_ms": 779.35
+              "p50_ms": 31.52,
+              "p95_ms": 31.52
             },
             "wrong_institution": {
               "questions": 1,
@@ -2054,14 +2137,15 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "abstention_f1": 1.0,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 150.64,
-              "p95_ms": 150.64
+              "p50_ms": 15.24,
+              "p95_ms": 15.24
             },
             "wrong_term": {
               "questions": 1,
@@ -2073,17 +2157,18 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "abstention_f1": 1.0,
               "false_answers_unanswerable": 0,
               "invalid_outputs": 0,
               "model_calls": 0,
               "structured_cases": 0,
               "over_refusals": 0,
-              "p50_ms": 52.33,
-              "p95_ms": 52.33
+              "p50_ms": 23.03,
+              "p95_ms": 23.03
             }
           },
-          "seed_ms": 46.58,
+          "seed_ms": 29.61,
           "lifecycle_extractive": {
             "observed_v1": true,
             "observed_v2": true,
@@ -2108,6 +2193,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -2120,7 +2206,7 @@
                   "quote": "مدرس پردازش زبان طبیعی دکتر فیلی است و کلاس شنبه و دوشنبه از ۰۹:۰۰ تا ۱۰:۳۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 8218.66
+              "elapsed_ms": 1606.57
             },
             {
               "id": "p02",
@@ -2138,6 +2224,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -2150,7 +2237,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 704.77
+              "elapsed_ms": 27.69
             },
             {
               "id": "p03",
@@ -2168,10 +2255,11 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
-              "mrr_at_10": 0.3333333333333333,
-              "ndcg_at_10": 0.5,
+              "mrr_at_10": 0.5,
+              "ndcg_at_10": 0.6309297535714575,
               "citations": [
                 {
                   "source": "ut-4051-p5",
@@ -2180,7 +2268,7 @@
                   "quote": "مدرس شبکهٔ عصبی و یادگیری عمیق دکتر کلهر است و کلاس شنبه و دوشنبه از ۱۵:۰۰ تا ۱۶:۳۰ در کلاس ۵ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 540.59
+              "elapsed_ms": 50.08
             },
             {
               "id": "p04",
@@ -2198,6 +2286,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 0.3333333333333333,
@@ -2210,7 +2299,7 @@
                   "quote": "مدرس مدل‌های مولد دکتر توسلی‌پور است و کلاس شنبه و دوشنبه از ۱۳:۳۰ تا ۱۵:۰۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 546.16
+              "elapsed_ms": 33.21
             },
             {
               "id": "p05",
@@ -2228,6 +2317,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -2240,7 +2330,7 @@
                   "quote": "مدرس یادگیری تعاملی دکتر نیلی است و کلاس یکشنبه و سه‌شنبه از ۰۹:۰۰ تا ۱۰:۳۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 410.12
+              "elapsed_ms": 27.15
             },
             {
               "id": "p06",
@@ -2258,6 +2348,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -2270,7 +2361,7 @@
                   "quote": "در BERT، نمایش هر نشانه به بافت چپ و راست آن وابسته است."
                 }
               ],
-              "elapsed_ms": 116.55
+              "elapsed_ms": 38.08
             },
             {
               "id": "p07",
@@ -2288,6 +2379,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -2300,7 +2392,7 @@
                   "quote": "هدف یادگیری زبان پوشیده در BERT، پیش‌بینی نشانه‌هایی است که در ورودی پوشانده شده‌اند."
                 }
               ],
-              "elapsed_ms": 824.72
+              "elapsed_ms": 38.92
             },
             {
               "id": "p08",
@@ -2318,6 +2410,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -2330,7 +2423,7 @@
                   "quote": "وزن‌های هسته در مکان‌های مختلف تصویر مشترک هستند."
                 }
               ],
-              "elapsed_ms": 880.76
+              "elapsed_ms": 50.56
             },
             {
               "id": "p09",
@@ -2348,6 +2441,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 0.5,
@@ -2360,7 +2454,7 @@
                   "quote": "در حالت چندکلاسه، F1 ماکرو میانگین بدون وزن F1 کلاس‌هاست و به کلاس‌ها وزن برابر می‌دهد."
                 }
               ],
-              "elapsed_ms": 1054.58
+              "elapsed_ms": 41.22
             },
             {
               "id": "p10",
@@ -2378,6 +2472,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -2396,7 +2491,7 @@
                   "quote": "در BERT، نمایش هر نشانه به بافت چپ و راست آن وابسته است."
                 }
               ],
-              "elapsed_ms": 744.49
+              "elapsed_ms": 46.65
             },
             {
               "id": "p11",
@@ -2414,6 +2509,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 1.0,
@@ -2432,7 +2528,7 @@
                   "quote": "وزن‌های هسته در مکان‌های مختلف تصویر مشترک هستند."
                 }
               ],
-              "elapsed_ms": 669.59
+              "elapsed_ms": 46.89
             },
             {
               "id": "p12",
@@ -2450,10 +2546,11 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
-              "recall_at_5": 0.5,
-              "all_evidence_at_5": false,
+              "model_candidate_recall": null,
+              "recall_at_5": 1.0,
+              "all_evidence_at_5": true,
               "mrr_at_10": 0.3333333333333333,
-              "ndcg_at_10": 0.5249810332008933,
+              "ndcg_at_10": 0.5706417189553201,
               "citations": [
                 {
                   "source": "ut-4051-p5",
@@ -2468,7 +2565,7 @@
                   "quote": "در ارزیابی مدل‌های یادگیری ماشین، F1 میانگین هارمونیک دقت (Precision) و بازیابی (Recall) است."
                 }
               ],
-              "elapsed_ms": 788.12
+              "elapsed_ms": 54.18
             },
             {
               "id": "p13",
@@ -2486,10 +2583,11 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
-              "mrr_at_10": 0.2,
-              "ndcg_at_10": 0.38685280723454163,
+              "mrr_at_10": 0.5,
+              "ndcg_at_10": 0.6309297535714575,
               "citations": [
                 {
                   "source": "ut-4051-p5",
@@ -2504,7 +2602,7 @@
                   "quote": "یادداشت برنامه می‌گوید ساعت ثبت‌شدهٔ شنبه در بهستان ۰۷:۳۰ تا ۰۹:۰۰ بوده است و ساعت برگزاری کلاس ۱۰:۳۰ تا ۱۲:۰۰ است."
                 }
               ],
-              "elapsed_ms": 727.39
+              "elapsed_ms": 60.62
             },
             {
               "id": "p14",
@@ -2522,12 +2620,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 779.35
+              "elapsed_ms": 31.52
             },
             {
               "id": "p15",
@@ -2545,12 +2644,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 441.8
+              "elapsed_ms": 32.3
             },
             {
               "id": "p16",
@@ -2568,12 +2668,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 225.26
+              "elapsed_ms": 24.94
             },
             {
               "id": "p17",
@@ -2591,12 +2692,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 52.33
+              "elapsed_ms": 23.03
             },
             {
               "id": "p18",
@@ -2614,12 +2716,13 @@
               "fact_proxy": null,
               "citation_proxy_precision": null,
               "citation_proxy_recall": null,
+              "model_candidate_recall": null,
               "recall_at_5": null,
               "all_evidence_at_5": null,
               "mrr_at_10": null,
               "ndcg_at_10": null,
               "citations": [],
-              "elapsed_ms": 150.64
+              "elapsed_ms": 15.24
             },
             {
               "id": "p19",
@@ -2637,6 +2740,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 0.5,
@@ -2649,7 +2753,7 @@
                   "quote": "مدرس بینایی ماشین دکتر حسینی است و کلاس یکشنبه و سه‌شنبه از ۱۶:۳۰ تا ۱۸:۰۰ در کلاس ۲۰۸ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 415.66
+              "elapsed_ms": 43.96
             },
             {
               "id": "p20",
@@ -2667,6 +2771,7 @@
               "fact_proxy": 1.0,
               "citation_proxy_precision": 1.0,
               "citation_proxy_recall": 1.0,
+              "model_candidate_recall": null,
               "recall_at_5": 1.0,
               "all_evidence_at_5": true,
               "mrr_at_10": 0.5,
@@ -2685,11 +2790,12 @@
                   "quote": "مدرس مدل‌های مولد دکتر توسلی‌پور است و کلاس شنبه و دوشنبه از ۱۳:۳۰ تا ۱۵:۰۰ در کلاس ۲۱۹ برگزار می‌شود."
                 }
               ],
-              "elapsed_ms": 583.23
+              "elapsed_ms": 41.91
             }
           ]
         }
       }
     }
-  }
+  },
+  "hybrid_rrf_offset": 5
 }

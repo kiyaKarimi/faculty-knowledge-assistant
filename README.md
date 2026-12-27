@@ -59,7 +59,7 @@ For optional hybrid retrieval, configure an OpenAI-compatible embeddings endpoin
 llama-server -m multilingual-e5-small-Q8_0.gguf --alias faculty-e5 --host 127.0.0.1 --port 11436 --embedding --pooling mean --ctx-size 4096 --parallel 1
 ```
 
-In `.env`, set `EMBEDDING_BASE_URL=http://127.0.0.1:11436/v1` and `EMBEDDING_MODEL=faculty-e5`. BM25 is the default based on the development comparison.
+In `.env`, set `EMBEDDING_BASE_URL=http://127.0.0.1:11436/v1` and `EMBEDDING_MODEL=faculty-e5`. Hybrid retrieval fuses the ranks with reciprocal rank fusion at offset 5 for the app's short candidate lists. BM25 is the default based on the development comparison.
 
 The documents in `data/demo/` and questions in `eval/questions.json` were written for this project and may be reused to reproduce the demo. Consult the [source plan](docs/SOURCE_INTEGRATION_FA.md) for the university documents, supplementary sources and their licenses. PDF parsing uses PyMuPDF (AGPL or a commercial license from Artifex). Review the [upstream licensing terms](https://pymupdf.readthedocs.io/en/latest/about.html) before distributing a packaged application. Page warnings flag unreadable or table-formatted extraction. Scanned PDFs require OCR. The local demo's administration tab has no authentication.
 

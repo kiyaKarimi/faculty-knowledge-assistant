@@ -4,10 +4,12 @@ import pytest
 from pypdf import PdfWriter
 from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
 
+from faculty_assistant import embeddings
 from faculty_assistant.answering import answer
+from faculty_assistant.config import ModelSettings
 from faculty_assistant.demo import seed
 from faculty_assistant.retrieval import rank, tokens
-from faculty_assistant.storage import KnowledgeBase
+from faculty_assistant.storage import Chunk, KnowledgeBase
 
 
 @pytest.fixture
@@ -164,3 +166,15 @@ def test_model_timeout_fallback_preserves_snapshot_and_valid_abstention(kb):
 
     stale = answer(kb, question, generate=removed, fallback_on_model_error=True)
     assert not stale.citations and "تغییر کردند" in stale.text
+
+
+def test_hybrid_preserves_a_leading_lexical_match_with_short_candidate_lists(kb, monkeypatch):
+    chunks = [Chunk(i, f"source-{i}", "test.txt", 1, None, str(i)) for i in range(1, 7)]
+    monkeypatch.setattr(embeddings, "load_embedding_settings",
+                        lambda: ModelSettings("http://fixture", "fixture", None))
+    monkeypatch.setattr(embeddings, "fetch_vectors", lambda *_: ((1.0, 0.0),))
+    monkeypatch.setattr(embeddings, "document_vectors",
+                        lambda config, texts, timeout: tuple((1.0 / int(text), 0.0) for text in texts))
+    monkeypatch.setattr(embeddings, "rank", lambda *args, **kwargs: [(chunks[i], 1) for i in (5, 4, 2)])
+    ranked = embeddings.hybrid_retriever(kb.settings)("شناسهٔ آزمایشی", chunks, 2)
+    assert [chunk.id for chunk, _ in ranked] == [6, 3]

@@ -182,6 +182,7 @@ with evaluation:
     st.caption("پرسش‌های شناخته‌شدهٔ توسعه · ارزیابی مستقل در انتظار داوری")
     reports = {
         "استخراج مستقیم": "m5-pilot.json",
+        "استخراج مستقیم · ترکیب پیشین": "m5-pilot-offset60.json",
         "مدل زبانی محلی": "m5-pilot-model-current.json",
         "مدل زبانی محلی · پرامپت پیشین": "m5-pilot-model.json",
     }
@@ -193,6 +194,8 @@ with evaluation:
     except (OSError, ValueError, KeyError, TypeError):
         st.info("خروجی ثبت‌شدهٔ ارزیابی در دسترس نیست.")
     else:
+        if offset := results.get("hybrid_rrf_offset"):
+            st.caption(f"آفست ادغام رتبه‌ها در روش ترکیبی · {offset}")
         st.table([
             {
                 "روش": method,
