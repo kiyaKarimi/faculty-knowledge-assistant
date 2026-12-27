@@ -5,21 +5,34 @@ import re
 from .scope import SEMESTER, SEMESTER_NUMBER, YEAR, contains, normalize
 from .storage import Chunk
 
-INSTRUCTOR = re.compile(r"استاد|مدرس|درس می د(?:ه|هد)|تدریس")
+INSTRUCTOR = re.compile(r"استاد|مدرس|تدریس|(?:درس|ارائه) ?(?:رو |را )?می ?(?:ده|دهد|دن|دهند|کنه|کند)")
 TIME = re.compile(r"ساعت|زمان|برگزار|اتاق|کدوم کلاس|کدام کلاس|چه روز")
-PRIVATE = re.compile(r"ایمیل|پست الکترونیکی|شماره تماس|نشانی خصوصی")
+PRIVATE = re.compile(r"ایمیل|پست الکترونیکی|شماره تماس|شماره (?:موبایل|تلفن)|موبایل شخصی|نشانی خصوصی")
 PREREQUISITE = re.compile(r"پیش ?نیاز|هم ?نیاز")
 UNSUPPORTED = re.compile(r"آیین نامه|منبع رسمی|رفرنس|تکلیف|سرفصل")
-TECHNICAL_PART = re.compile(r"\s+و\s+(?=(?:مدل\s+)?(?:[a-z][a-z0-9-]*|در\s+[a-z]|وزن|برای یادگیری)\b)")
+TECHNICAL_PART = re.compile(r"\s+و\s+(?=(?:مدل\s+)?(?:[a-z][a-z0-9-]*|در\s+[a-z]|وزن|فرمول|برای یادگیری)\b)")
 ROW_TITLE = re.compile(r"مدرس (.+?) دکتر|جدول درس ([^،,]+)")
 STRUCTURED_ROW = re.compile(r"^درس (.+?) با کد درس (\d{7,9}) و گروه (\d+|در سند مشخص نشده)(?:؛|\.$)")
 SENTENCES = re.compile(r"(?<=[.!؟])\s+")
-SECTIONS = re.compile(r"\bگروه(?: های?)?\s+(\d{1,2}\b(?:\s*(?:،|,|و|یا)\s*(?:گروه\s+)?\d{1,2}\b)*)")
+GROUP_NUMBERS = {word: number for number, word in enumerate(
+    ("یک", "دو", "سه", "چهار", "پنج", "شش", "هفت", "هشت", "نه"), 1
+)}
+GROUP_VALUE = r"\d{1,2}|" + "|".join(GROUP_NUMBERS)
+SECTIONS = re.compile(rf"\bگروه(?:ه| های?)?\s+((?:{GROUP_VALUE})\b(?:\s*(?:،|,|و|یا)\s*(?:گروه\s+)?(?:{GROUP_VALUE})\b)*)")
 ALL_SECTIONS = re.compile(r"\b(?:(?:همه(?: ی)?|تمام(?:ی)?) گروه ها|هر (?:دو|سه|چهار|چند) گروه)\b")
-TITLE_LETTERS = str.maketrans("آأإٱ", "اااا")
+TITLE_LETTERS = str.maketrans("آأإٱئ", "اااای")
+# Words that may sit next to a course title without turning it into another course.
+BEFORE_TITLE = set("""درس درسه دروس استاد استادی مدرس کلاس امتحان ازمون ساعت زمان تاریخ اتاق واحد واحدهای نیاز پیشنیاز همنیاز
+سرفصل سرفصلهای ها های مباحث محتوای منابع گروه برای از در و یا که ی مال روز ارایه ارائه تدریس ظرفیت برنامه درباره مورد
+یعنی همان همین این آن اون سلام ببخشید لطفاً بگو لطفا بفرمایید بدونم چارت کد است هست ایا تعداد مشخصات استادش کی چه کسی کیه کیست""".split())
+BEFORE_TITLE.update(GROUP_NUMBERS)
+AFTER_TITLE = set("""رو را ی که کی کیه کیست کیا کیان چی چیه چیست چیا چه کدام کدوم کجا کجاست کجاس در و یا با از تا است هست هستند
+گروه استاد استادش مدرس امتحان کلاس ساعت زمان تاریخ اتاق اتاقش اتاقم واحد چند چنده پیش پیشنیاز هم همنیاز نیمسال ترم طبق می برگزار
+درس تدریس ارائه ارایه روز روزهای هفته سرفصل مباحث چارت برنامه ظرفیت داره دارد دارند یا گرایش چطور چگونه مال برای
+دانشگاه دانشکده مقطع ارشد دکتری رشته این آن همین همون میخوام میخواهم میخواستم لطفاً امسال فعلی جدید الان ازمون امتحانش کلاسش کلاسم استادمون استادشون چیکار بگو لطفا شامل میده میدهد مهر بهمن گروهه کتبی کتبیه شفاهی حضوری چیاست""".split())
 FIELDS = (
     (INSTRUCTOR, "مدرس"),
-    (re.compile(r"اتاق|کلاس[^؟.!]*\b(?:کجاست|کجاس|چنده|چند است)|(?:کدام|کدوم) کلاس"), "کلاس"),
+    (re.compile(r"اتاق|کلاس[^؟.!]*\b(?:کجاست|کجاس|چنده|چند است)|(?:کدام|کدوم) کلاس|چه کلاسی"), "کلاس"),
     (re.compile(r"امتحان|آزمون"), "امتحان طبق جدول"),
     (re.compile(r"ساعت|زمان|چه روز"), "زمان"),
     (re.compile(r"واحد"), "واحد"),
@@ -38,13 +51,22 @@ class ScheduleMatch:
 
 def title_spans(title: str, query: str):
     title = title.translate(TITLE_LETTERS)
+    query = query.translate(TITLE_LETTERS)
     pattern = r"\s*".join(map(re.escape, "".join(title.split())))
-    if pattern:
-        yield from (match.span() for match in re.finditer(rf"(?<!\w){pattern}(?!\w)", query.translate(TITLE_LETTERS)))
+    if not pattern:
+        return
+    for match in re.finditer(rf"(?<!\w){pattern}(?!\w)", query):
+        before = re.findall(r"[^\W\d_]+", query[:match.start()])
+        after = re.match(r"[^\w]*([^\W\d_]+)", query[match.end():])
+        if before and before[-1] not in BEFORE_TITLE:
+            continue
+        if after and after[1] not in AFTER_TITLE:
+            continue
+        yield match.span()
 
 
 def title_matches(title: str, query: str) -> bool:
-    return contains(title, query) or next(title_spans(title, query), None) is not None
+    return next(title_spans(title, query), None) is not None
 
 
 def structured_rows(chunk: Chunk):
@@ -64,7 +86,8 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
         requested.discard("زمان")
     if not requested:
         return None
-    sections = {int(group) for match in SECTIONS.finditer(query) for group in re.findall(r"\d+", match[1])}
+    sections = {int(group) if group.isdecimal() else GROUP_NUMBERS[group]
+                for match in SECTIONS.finditer(query) for group in re.findall(rf"\b(?:{GROUP_VALUE})\b", match[1])}
     if selected_section is not None:
         sections = {selected_section}
     results = []

@@ -7,10 +7,12 @@ from pathlib import Path
 import pymupdf
 
 from .config import Settings, load_settings
-from .curriculum_pdf import DEVELOPMENT_PAGES, extract_curriculum_page
+from .curriculum_pdf import extract_curriculum_page, syllabus_paragraphs
 from .timetable_pdf import SNAPSHOTS, extract_schedule_page
 
+RUNNING_HEADER = re.compile(r"(?m)^کارشناسی ارشد مهندسی کامپیوتر گرایش معمار[یي] سیستم[^\n]{0,30}?/ \d+")
 CURRICULUM_SNAPSHOT = "a149dd98d002923a8a5a5c2d3869acf9947212f4def11a320e2cb5def5911c69"
+DEVELOPMENT_PAGES = (3, 11, 12)
 
 
 def clean(text: str) -> str:
@@ -86,6 +88,7 @@ def generic_pdf(data: bytes, max_pages: int, warnings: list[str] | None, *, curr
         "low_persian_ratio": "نسبت پایین حروف فارسی، نیازمند بازبینی",
     }
     pages = []
+    category = ""
     with open_pdf(data, max_pages) as pdf:
         for page in pdf:
             number = page.number + 1
@@ -102,10 +105,8 @@ def generic_pdf(data: bytes, max_pages: int, warnings: list[str] | None, *, curr
                 warnings.append(f"صفحهٔ {number} · " + " / ".join(labels[flag] for flag in flags))
             if not {"empty", "unmapped"}.intersection(flags):
                 if curriculum:
-                    extracted, row_count = extract_curriculum_page(page)
-                    if row_count:
-                        content = extracted
-                    elif warnings is not None:
+                    content, row_count, category = curriculum_page(page, category)
+                    if not row_count and page.find_tables().tables and warnings is not None:
                         warnings.append(f"صفحهٔ {number} · سطر چارت با ستون‌های قابل تشخیص استخراج نشد.")
                 pages.append((number, content))
     return pages
@@ -122,11 +123,24 @@ def open_pdf(data: bytes, max_pages: int):
     return pdf
 
 
+def curriculum_page(page, category: str):
+    """Real page text, with structured course rows and the syllabus topic list."""
+    text, rows, category = extract_curriculum_page(page, category)
+    text = RUNNING_HEADER.sub("", text)
+    syllabus = syllabus_paragraphs(page)
+    return "\n\n".join([*syllabus, text]), rows + len(syllabus), category
+
+
 def development_curriculum(data: bytes, max_pages: int, warnings: list[str] | None):
+    pages = []
+    category = ""
     with open_pdf(data, max_pages) as pdf:
-        pages = [(number, extract_curriculum_page(pdf[number - 1])[0]) for number in DEVELOPMENT_PAGES]
+        for number in DEVELOPMENT_PAGES:
+            content, _, category = curriculum_page(pdf[number - 1], category)
+            if content.strip():
+                pages.append((number, content))
     if warnings is not None:
-        warnings.append("متن واقعی صفحات توسعهٔ ۳، ۱۱ و ۱۲ از PDF استخراج شد. صفحات دیگر وارد نمایه نشدند و دامنهٔ اعتبار چارت هنوز تأیید نشده است.")
+        warnings.append("متن واقعی صفحات توسعهٔ ۳، ۱۱ و ۱۲ استخراج شد. دامنهٔ اعتبار چارت هنوز تأیید نشده است.")
     return pages
 
 
