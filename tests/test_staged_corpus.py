@@ -227,3 +227,20 @@ def test_joint_schedule_and_curriculum_question_keeps_separate_scopes(tmp_path):
     cohort = answer(kb, question.replace("کیست؟", "گروه ۲ کیست؟").replace("دارد؟", "دارد برای ورودی ۱۴۰۳؟"))
     assert cohort.action == "partial" and "چارت درسی" in cohort.message
     assert [citation.chunk.source for citation in cohort.citations] == ["schedule"]
+
+
+def test_timetable_requests_a_term_only_when_requested_values_differ(tmp_path):
+    kb = KnowledgeBase(tmp_path / "periods.sqlite3")
+    for source, term, teacher in (("first", "نیمسال اول ۱۴۰۵", "الف"), ("second", "نیمسال دوم ۱۴۰۵", "ب")):
+        kb.put(source, f"{source}.txt", (
+            f"درس هندسه آزمایشی با کد درس 8109000 و گروه 01؛ مدرس دکتر {teacher}؛ کلاس 212."
+        ).encode(), metadata=SourceMetadata(institution="دانشگاه تهران", term=term, source_kind="schedule"))
+    trace = AnswerTrace()
+    result = answer(kb, "استاد درس هندسه آزمایشی گروه ۱ کیست؟", trace=trace)
+    assert result.action == "clarify" and not result.citations
+    assert "نیمسال اول ۱۴۰۵" in result.text and "نیمسال دوم ۱۴۰۵" in result.text
+    assert {candidate.chunk.source for candidate in trace.structured_candidates} == {"first", "second"}
+    resolved = answer(kb, "استاد درس هندسه آزمایشی گروه ۱ در نیمسال دوم ۱۴۰۵ کیست؟")
+    assert resolved.action == "answer"
+    assert [citation.chunk.source for citation in resolved.citations] == ["second"]
+    assert answer(kb, "اتاق درس هندسه آزمایشی گروه ۱ کجاست؟").action == "answer"

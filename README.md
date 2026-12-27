@@ -100,6 +100,8 @@ In the administration form, open the optional scope section to register an insti
 
 A university- or term-specific question requires eligible source metadata. An unverified replacement cannot support that scope. Tehran's compact semester codes are accepted in questions, for example `نیمسال ۴۰۵۱` for the first semester of 1405.
 
+If active terms give different values for a requested timetable field, the assistant lists the terms and asks for the complete question with an exact term. Group clarification takes place within the available term.
+
 The downloadable release ZIP includes `faculty-knowledge-assistant.git.bundle` at its root. Extract the ZIP and use `git clone faculty-knowledge-assistant.git.bundle recovered-project` to recreate a working checkout with its history.
 
 ## Verification

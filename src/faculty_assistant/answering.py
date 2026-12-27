@@ -97,6 +97,11 @@ def ask_for_section(clarification: SectionClarification) -> Answer:
                   message=f"پاسخ به گروه درس بستگی دارد. شمارهٔ گروه را بفرستید ({choices}).")
 
 
+def ask_for_term(terms: tuple[str, ...]) -> Answer:
+    return Answer(mode="structured", followup="clarify",
+                  message=f"پاسخ بین نیمسال‌ها فرق دارد. پرسش را با نیمسال دقیق دوباره بفرستید ({'؛ '.join(terms)}).")
+
+
 def llm_from_env(settings: Settings | None = None) -> LLM | None:
     config = load_model_settings()
     if config is None:
@@ -263,6 +268,8 @@ def answer_schedule_and_curriculum(question: str, chunks: list[Chunk], revision:
         trace.scoped_chunk_ids = list(dict.fromkeys(chunk.id for chunk in schedule_chunks + chart_chunks))
         trace.verified_scope_terms = sorted(schedule_terms | chart_terms)
         trace.structured_candidates.extend(citations)
+    if schedule and schedule.clarify_terms:
+        return ask_for_term(schedule.clarify_terms)
     if schedule and schedule.clarify_groups:
         return ask_for_section(SectionClarification(question, revision, schedule.clarify_groups))
     if (schedule and schedule.conflict) or (chart and chart.conflict):
@@ -339,7 +346,7 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
     _, *technical = TECHNICAL_PART.split(normalized_question, maxsplit=1)
     method = method or settings.retrieval_method
     chunks = []
-    if structured is None or (technical and not (structured.clarify_groups or structured.conflict)):
+    if structured is None or (technical and not (structured.clarify_terms or structured.clarify_groups or structured.conflict)):
         retriever = retrieve or (hybrid_retriever(settings) if method == "hybrid"
                                  else lexical_retriever(method, settings))
         search = technical[0] if structured is not None else question
@@ -368,7 +375,9 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         citations = tuple(Citation(chunk, quote, display) for chunk, quote, display in structured.rows)
         if trace is not None:
             trace.structured_candidates.extend(citations)
-        if structured.clarify_groups:
+        if structured.clarify_terms:
+            result = ask_for_term(structured.clarify_terms)
+        elif structured.clarify_groups:
             result = ask_for_section(SectionClarification(question, revision, structured.clarify_groups))
         elif structured.conflict:
             result = Answer(citations, mode="structured", followup="conflict",

@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 import re
 
-from .scope import contains, normalize
+from .scope import SEMESTER, SEMESTER_NUMBER, YEAR, contains, normalize
 from .storage import Chunk
 
 INSTRUCTOR = re.compile(r"استاد|مدرس|درس می د(?:ه|هد)|تدریس")
@@ -33,6 +33,7 @@ class ScheduleMatch:
     missing: bool
     clarify_groups: tuple[str, ...] = ()
     conflict: bool = False
+    clarify_terms: tuple[str, ...] = ()
 
 
 def title_spans(title: str, query: str):
@@ -74,6 +75,8 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
     observed_sections = set()
     section_values = {}
     offering_values = {}
+    period_values = {}
+    period_labels = {}
     for chunk in chunks:
         for match, line in structured_rows(chunk):
             title, code, group = match.groups()
@@ -93,8 +96,15 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
             course_codes.add(code)
             track = next((part.removeprefix("گرایش ") for part in fields if part.startswith("گرایش ")), "")
             context = (normalize(chunk.metadata.institution), normalize(chunk.metadata.term), code, group, track)
+            term = SEMESTER.search(context[1])
+            year = YEAR.search(context[1])
+            period = (year[0], SEMESTER_NUMBER.get(term[1], term[1])) if term and year else None
+            if period:
+                period_labels.setdefault(period, chunk.metadata.term)
             for label, value in available.items():
                 offering_values.setdefault((context, label), set()).add(value)
+                if period:
+                    period_values.setdefault((context[0], code, label), {}).setdefault(period, set()).add(value)
                 if group.isdigit():
                     observed_sections.add(int(group))
                     section_values.setdefault((code, label), {}).setdefault(group, set()).add(value)
@@ -107,13 +117,18 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
                 results.append((chunk, line, "؛ ".join([heading, *relevant]) + "."))
     if not matched_course:
         return None
+    terms = {period for values in period_values.values()
+             if len(values) > 1 and len({frozenset(group) for group in values.values()}) > 1
+             for period in values}
     clarify = set()
     if not sections and len(course_codes) == 1 and not ALL_SECTIONS.search(query):
         for by_section in section_values.values():
             if len(by_section) > 1 and len({frozenset(values) for values in by_section.values()}) > 1:
                 clarify.update(by_section)
     return ScheduleMatch(tuple(results), missing or bool(sections - observed_sections) or bool(PRIVATE.search(query)),
-                         tuple(sorted(clarify, key=int)), any(len(values) > 1 for values in offering_values.values()))
+                         clarify_groups=tuple(sorted(clarify, key=int)),
+                         conflict=any(len(values) > 1 for values in offering_values.values()),
+                         clarify_terms=tuple(period_labels[period] for period in sorted(terms)))
 
 
 def evidence_for_schedule(question: str, chunks: list[Chunk]) -> tuple[list[tuple[Chunk, str]], str | None] | None:
