@@ -10,6 +10,7 @@
 2. Review the two follow-up fixes against the PDF. Then complete the initial sample below. Compare the candidate against the rendered PDF, including word order, punctuation, and the column heading for notes. Record `match`, `error`, or `unclear`, and write the observed value when it differs.
 3. If any initial sample error is confirmed, review all 180 entries in the escalation table. Resolve unclear entries separately before sign-off. The AI visual pass and the OCR matches provide preliminary evidence. The review decision belongs to the independent human reviewer.
 4. Record the disposition with the reviewer name, date, any fixes, and source revision. Keep per-cell reviewer notes outside the development question set. If additional fact-specific findings are shared with development, apply the agreed fact-family exclusion rules.
+5. Record a separate decision for timetable codes, sections, rooms, meetings and other structured values in the [human structured-field worksheet](TEHRAN_STRUCTURED_FIELDS_HUMAN_REVIEW.md).
 
 ## Follow-up corrections to sign off
 
@@ -248,11 +249,16 @@ Use this full table if the initial sample reveals an error. Initial sample resul
 
 ## Return to the project owner
 
-- Independent human reviewer and date
-- Pinned PDF checksum, data revision, and pages reviewed
-- Initial sample reviewed and number of errors
-- Escalation required and completed, if applicable
-- Findings, affected cells, and evidence locations
-- Decision: approved, needs correction, or still pending
+| Field | Reviewer entry |
+| --- | --- |
+| Independent human reviewer and date | |
+| Pinned PDF checksum verified | |
+| Data revision and pages reviewed | |
+| Follow-up corrections reviewed | |
+| Initial sample totals for match, error and unclear | |
+| Escalation required and completed | |
+| Escalation totals for match, error and unclear | |
+| Findings, corrected cell IDs, and evidence locations | |
+| Decision (approved, needs correction, or pending) | |
 
 The blind-test custodian and second reviewer must also be named separately in the freeze checklist. This review packet does not appoint either person or authorize corpus freeze.

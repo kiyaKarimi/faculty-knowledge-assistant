@@ -49,6 +49,6 @@ The supplied sample reproduces exactly by sorting rows with at least one complet
 
 ## Independent review and blind-test handling
 
-For human sign-off, the independent reviewer should read the rendered source first, compare it with the staged row, and record a separate disposition for each sample row. One confirmed error requires a full structured-field check of all rows with scheduled classes. Resolve any unclear entries before sign-off.
+For human sign-off, use the [blank structured-field worksheet](TEHRAN_STRUCTURED_FIELDS_HUMAN_REVIEW.md). It contains a separate disposition for each sampled row and the additional rows required if any error is confirmed. Resolve any unclear entries before sign-off.
 
 All structured fields listed here and their repeated fact families are now development-audit material, including when a blind item would use one of those facts as part of a multi-source answer. This audit leaves fields outside its scope subject to the existing exclusion rules.
