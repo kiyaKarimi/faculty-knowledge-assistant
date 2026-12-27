@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Custodian question, one object per JSONL line",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "question"],
+  "properties": {
+    "id": {"type": "string", "pattern": "\\S"},
+    "question": {"type": "string", "pattern": "\\S"}
+  }
+}

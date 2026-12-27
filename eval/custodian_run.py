@@ -10,6 +10,7 @@ import subprocess
 from tempfile import TemporaryDirectory
 from time import perf_counter
 
+from engines import generation
 from faculty_assistant.answering import Answer, AnswerTrace, SYSTEM_PROMPT, answer, llm_from_env
 from faculty_assistant.config import ROOT, load_embedding_settings, load_model_settings, load_settings
 from faculty_assistant.embeddings import hybrid_retriever
@@ -67,12 +68,12 @@ def git_identity():
         return {"commit": None, "dirty": None}
 
 
-def make_record(kb, item, method, retrieve, generate, snapshot):
+def make_record(kb, item, method, retrieve, generate, snapshot, *, synthesize=False):
     trace = AnswerTrace()
     started = perf_counter()
     error = None
     try:
-        result = answer(kb, item["question"], method, generate, retrieve=retrieve, trace=trace)
+        result = answer(kb, item["question"], method, generate, retrieve=retrieve, trace=trace, synthesize=synthesize)
     except (RuntimeError, ValueError) as exc:
         error = str(exc)
         result = Answer(message=error, invalid=True, mode="model" if trace.model_prompt else "extractive")
@@ -114,7 +115,7 @@ def corpus_snapshot(database, settings):
 
 
 def run(question_bytes, database, method, use_model, system_ref, *,
-        expected_commit=None, expected_corpus=None):
+        expected_commit=None, expected_corpus=None, synthesize=False):
     identity = git_identity()
     if expected_commit is not None and (identity["commit"] != expected_commit or identity["dirty"] is not False):
         raise ValueError("Expected the pinned Git commit in a clean checkout.")
@@ -125,11 +126,12 @@ def run(question_bytes, database, method, use_model, system_ref, *,
             raise ValueError("The active corpus does not match the pinned SHA-256.")
         model = load_model_settings() if use_model else None
         embeddings = load_embedding_settings() if method == "hybrid" else None
-        generate = llm_from_env(settings) if use_model else None
+        generate = llm_from_env(settings, synthesize=synthesize) if use_model else None
         if use_model and generate is None:
             raise ValueError("--llm requires a configured model endpoint.")
         retrieve = hybrid_retriever(settings) if method == "hybrid" else lexical_retriever(method, settings)
-        records = [make_record(kb, item, method, retrieve, generate, snapshot) for item in questions]
+        records = [make_record(kb, item, method, retrieve, generate, snapshot, synthesize=synthesize)
+                   for item in questions]
         if kb.index_revision() != revision:
             raise RuntimeError("The corpus changed during the evaluation.")
     if expected_commit is not None and git_identity() != identity:
@@ -140,7 +142,7 @@ def run(question_bytes, database, method, use_model, system_ref, *,
         "corpus_sha256": corpus_hash, "corpus_revision": revision,
         "retrieval_method": method, "model": model.model if model else None,
         "embedding_model": embeddings.model if embeddings else None,
-        "system_prompt": SYSTEM_PROMPT if use_model else None,
+        "system_prompt": (generation.SYSTEM_PROMPT if synthesize else SYSTEM_PROMPT) if use_model else None,
         "settings": {key: value for key, value in asdict(settings).items() if key != "database_path"},
         "chunks": chunks, "records": records,
     }
@@ -156,11 +158,15 @@ def main():
     parser.add_argument("--expect-corpus-sha256", help="Require this active corpus hash before answering.")
     parser.add_argument("--system-ref", help="Locked build ID or revision when running an exported source archive.")
     parser.add_argument("--method", default="bm25", choices=("bm25", "char3", "hybrid"))
-    parser.add_argument("--llm", action="store_true", help="Enable the configured model endpoint.")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--llm", action="store_true", help="Select evidence with the configured model.")
+    modes.add_argument("--synthesize", action="store_true", help="Generate validated claims with the configured model.")
+    modes.add_argument("--matrix", action="store_true", help="Run BM25 and char3 in extractive and synthesis modes.")
     args = parser.parse_args()
     try:
         if args.corpus_sha256_only:
-            if any((args.questions, args.out, args.expect_commit, args.expect_corpus_sha256, args.llm)):
+            if any((args.questions, args.out, args.expect_commit, args.expect_corpus_sha256,
+                    args.llm, args.synthesize, args.matrix)):
                 parser.error("--corpus-sha256-only requires only --db.")
             with corpus_snapshot(args.db, load_settings()) as (_, _, _, _, corpus_hash):
                 print(corpus_hash)
@@ -169,11 +175,21 @@ def main():
             parser.error("--questions and --out are required for an evaluation run.")
         if args.out.exists():
             parser.error("--out must identify a new file.")
-        data = run(args.questions.read_bytes(), args.db, args.method, args.llm, args.system_ref,
-                   expected_commit=args.expect_commit, expected_corpus=args.expect_corpus_sha256)
-        with args.out.open("x", encoding="utf-8") as destination:
-            json.dump(data, destination, ensure_ascii=False, indent=2, allow_nan=False)
-            destination.write("\n")
+        question_bytes = args.questions.read_bytes()
+        if args.matrix:
+            if not args.expect_commit or not args.expect_corpus_sha256:
+                parser.error("--matrix requires --expect-commit and --expect-corpus-sha256.")
+            args.out.mkdir(mode=0o700)
+        jobs = ([(method, mode, args.out / f"{method}-{mode}.json")
+                 for method in ("bm25", "char3") for mode in ("extractive", "synthesis")] if args.matrix else
+                [(args.method, "synthesis" if args.synthesize else "selection" if args.llm else "extractive", args.out)])
+        for method, mode, output in jobs:
+            data = run(question_bytes, args.db, method, mode != "extractive", args.system_ref,
+                       expected_commit=args.expect_commit, expected_corpus=args.expect_corpus_sha256,
+                       synthesize=mode == "synthesis")
+            with output.open("x", encoding="utf-8") as destination:
+                json.dump(data, destination, ensure_ascii=False, indent=2, allow_nan=False)
+                destination.write("\n")
     except (OSError, ValueError, RuntimeError, sqlite3.Error) as exc:
         parser.error(str(exc))
 
