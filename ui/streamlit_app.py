@@ -206,8 +206,44 @@ with admin:
                         st.warning(issue)
 
 with evaluation:
+    st.subheader("آزمون کنارگذاشته‌شده")
+    heldout_runs = {
+        "مجموعهٔ دوم · اجرای اول روی نسخهٔ نهایی": "heldout2-first-run.json",
+        "مجموعهٔ اول · اجرای اول پیش از اصلاح": "heldout-first-run.json",
+        "مجموعهٔ اول · پس از اصلاح (دیگر کور نیست)": "heldout-after-fixes.json",
+    }
+    chosen = st.selectbox("اجرای ثبت‌شده", list(heldout_runs))
+    system_labels = {"plain_rag": "بازیابی و استخراج ساده", "full": "سامانهٔ کامل"}
+    try:
+        heldout = json.loads((ROOT / "reports/runs" / heldout_runs[chosen]).read_text(encoding="utf-8"))["methods"]
+        comparison = [
+            {
+                "بازیاب": name,
+                "Recall@1": data["retrieval"]["recall_at_1"],
+                "Recall@5": data["retrieval"]["recall_at_5"],
+                "MRR@10": data["retrieval"]["mrr_at_10"],
+                "مسیر پاسخ": label,
+                "پاسخ درست با استناد درست": f'{data[system]["summary"]["passed"]} / {data[system]["summary"]["questions"]}',
+                "بازهٔ ۹۵٪": " تا ".join(map(str, data[system]["summary"]["pass_rate_95ci"])),
+                "خودداری درست": data[system]["summary"]["correct_abstentions"],
+            }
+            for name, data in heldout.items() for system, label in system_labels.items()
+        ]
+    except (OSError, ValueError, KeyError, TypeError):
+        st.info("خروجی آزمون کنارگذاشته‌شده در دسترس نیست.")
+    else:
+        st.caption("سؤال‌ها را یک عامل هوش مصنوعیِ جدا، بدون دیدن کد و سؤال‌های توسعه نوشته است. برچسب‌ها بازبین انسانی ندارند.")
+        st.table(comparison)
+        failed_method = st.selectbox("بازیاب برای مرور خطاها", list(heldout), key="heldout_method")
+        failures = [case for case in heldout[failed_method]["full"]["cases"] if not case["passed"]]
+        st.caption(f"خطاهای سامانهٔ کامل · {len(failures)} مورد")
+        for case in failures:
+            with st.expander(f'{case["id"]} · {case["question"]}'):
+                st.caption(f'پاسخ مرجع · {case["gold_answer"] or "خودداری"}')
+                st.text(case["answer"])
+
     st.subheader("نتایج آزمون توسعه")
-    st.caption("پرسش‌های شناخته‌شدهٔ توسعه · ارزیابی مستقل در انتظار داوری")
+    st.caption("پرسش‌های شناخته‌شده‌ای که هنگام توسعه دیده شده‌اند")
     reports = {
         "استخراج مستقیم": "m5-pilot.json",
         "استخراج مستقیم · ترکیب پیشین": "m5-pilot-offset60.json",
