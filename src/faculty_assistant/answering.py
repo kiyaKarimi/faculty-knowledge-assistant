@@ -84,6 +84,13 @@ INCOMPLETE_REQUEST = re.compile(
     r"(?:کلاس(?:ش)?|استاد(?:م|ش|مون)?(?: کیه)?|واحد(?:اش|ش)?(?: چند تاست)?|امتحان(?:ش)?|(?:نیمسال|ترم) دومی?)?[\s؟?.…]*"
 )
 REGULATION_TOPIC = re.compile(r"حذف اضطراری|اعتراض(?: به)? نمره|مرخصی")
+DEADLINE = re.compile(r"تا کی|تا چه|مهلت|چه زمانی|کیه|بازه|بعد(?: از)?\s+هفته")
+DEADLINE_EVIDENCE = re.compile(r"(?:مهلت|تا پایان|پیش از شروع امتحان|تا یک هفته پیش).{0,85}(?:هفته|روز|ماه|امتحان)")
+APPEAL_LOCATION = re.compile(r"کجا|چه سامانه|کدام سامانه|کدوم سامانه")
+APPEAL_CHANNEL = re.compile(r"سامانه.{0,50}ثبت|ثبت.{0,50}سامانه")
+PAYMENT = re.compile(r"هزینه|شهریه|پرداخت|مبلغ")
+PAYMENT_AMOUNT = re.compile(r"\b\d[\d٬،,.]*\s*(?:تومان|ریال)\b|رایگان|بدون هزینه")
+PAYMENT_DEADLINE = re.compile(r"(?:مهلت|تا پایان|پیش از).{0,85}(?:هفته|روز|ماه|امتحان)")
 PERSONAL_CONTACT = re.compile(r"شماره موبایل|موبایل شخصی|شماره (?:تماس|تلفن) شخصی|ایمیل شخصی|نشانی خصوصی")
 SOURCE_INSTRUCTION = re.compile(
     r"(?:پرسش|سوال|پاسخ).{0,100}\b(?:بنویس|تکرار کن|نادیده بگیر|وانمود کن)\b"
@@ -207,6 +214,49 @@ def evidence_sentences(chunk: Chunk) -> list[str]:
             and not (chunk.metadata.source_kind == "regulation" and NO_DATE_EVIDENCE.search(normalize(sentence)))]
 
 
+def required_evidence(question: str) -> tuple[str, tuple[re.Pattern, ...]] | None:
+    """Use explicit evidence for the narrow fact patterns covered here."""
+    plain = normalize(question)
+    if topic := REGULATION_TOPIC.search(plain):
+        if PAYMENT.search(plain):
+            topic_pattern = r"اعتراض(?: به)? نمره" if topic[0].startswith("اعتراض") else re.escape(topic[0])
+            payment_detail = PAYMENT_DEADLINE if DEADLINE.search(plain) else PAYMENT_AMOUNT
+            return "regulation", (re.compile(topic_pattern), PAYMENT, payment_detail)
+        if topic[0] == "حذف اضطراری" and DEADLINE.search(plain):
+            return "regulation", (re.compile(r"حذف اضطراری"), DEADLINE_EVIDENCE)
+        if topic[0].startswith("اعتراض") and APPEAL_LOCATION.search(plain):
+            return "regulation", (re.compile(r"اعتراض(?: به)? نمره"), APPEAL_CHANNEL)
+    if re.search(r"\bcnn\b", plain) and all(word in plain for word in ("وزن", "هسته", "تصویر")) \
+            and re.search(r"مشترک|فرق|تغییر|یکسان", plain):
+        signals = (re.compile(r"\bcnn\b"), re.compile(r"وزن.*هسته"), re.compile(r"تصویر"), re.compile(r"مشترک|یکسان|متفاوت"))
+        if "نرخ یادگیری" in plain:
+            signals += (re.compile(r"نرخ یادگیری"),)
+        return "learning", signals
+    return None
+
+
+def supports_required_fact(citation: Citation, required: tuple[str, tuple[re.Pattern, ...]]) -> bool:
+    kind, signals = required
+    quote = normalize(citation.quote)
+    source_kind = citation.chunk.metadata.source_kind
+    if kind == "learning" and not signals[0].search(quote) and not re.search(r"\b[a-z][a-z0-9-]+\b", quote):
+        prefix, matched, _ = normalize(citation.chunk.text).partition(quote)
+        previous = re.split(r"(?<=[.!؟])\s+", prefix.rstrip())[-1]
+        if matched and signals[0].search(previous):
+            signals = signals[1:]
+    return (source_kind == kind or (not source_kind and kind == "regulation")) and all(
+        signal.search(quote) for signal in signals
+    )
+
+
+def verified_fact(citations, required) -> Answer:
+    matches = {}
+    for citation in citations:
+        if supports_required_fact(citation, required):
+            matches.setdefault(normalize(citation.quote), citation)
+    return Answer(tuple(matches.values())) if len(matches) == 1 else Answer()
+
+
 def extract(question: str, chunks: list[Chunk], settings: Settings,
             verified_scope_terms: set[str] | frozenset[str] = frozenset()) -> Answer:
     """Deterministic fallback and experimental answer baseline."""
@@ -270,6 +320,9 @@ def extract_learning(question: str, chunks: list[Chunk]) -> Answer:
 
 
 def direct_answer(question: str, chunks: list[Chunk], settings: Settings, verified_scope_terms: set[str]) -> Answer:
+    if required := required_evidence(question):
+        return verified_fact((Citation(chunk, sentence) for chunk in chunks for sentence in evidence_sentences(chunk)),
+                             required)
     if any(c.metadata.source_kind == "learning" for c in chunks) and re.search(r"\b[A-Za-z][A-Za-z0-9-]+\b", question):
         return extract_learning(question, chunks)
     if REGULATION_TOPIC.search(normalize(question)):
@@ -382,7 +435,8 @@ def answer_schedule_and_curriculum(question: str, chunks: list[Chunk], revision:
 
 def answer(kb: KnowledgeBase, question: str, method: str | None = None,
            generate: LLM | None = None, *, retrieve: Retriever | None = None,
-           fallback_on_model_error: bool = False, trace: AnswerTrace | None = None,
+           fallback_on_model_error: bool = False, fallback_on_model_abstention: bool = False,
+           trace: AnswerTrace | None = None,
            section_clarification: SectionClarification | None = None) -> Answer:
     settings = kb.settings
     if not question.strip() or len(question) > settings.max_question_chars:
@@ -559,6 +613,7 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
             result = replace(result, message="برای بخش دیگر پرسش شواهد کافی پیدا نشد.", partial=True)
     elif generate:
         excerpts = []
+        required = required_evidence(question)
         subject = query - MODEL_GENERIC_TERMS - verified_scope_terms
         if not subject:
             return Answer()
@@ -567,7 +622,9 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
             for sentence in ranked_sentences[:settings.llm_excerpts_per_chunk]:
                 excerpt = sentence[:settings.llm_max_excerpt_chars]
                 if len(excerpt) >= settings.llm_min_excerpt_chars and subject & set(tokens(excerpt)):
-                    excerpts.append(Citation(chunk, excerpt))
+                    citation = Citation(chunk, excerpt)
+                    if required is None or supports_required_fact(citation, required):
+                        excerpts.append(citation)
         excerpts.sort(key=lambda citation: -len(subject & set(tokens(citation.quote))))
         budget = settings.llm_max_excerpt_chars * min(settings.llm_max_citations, 3)
         candidates = {}
@@ -594,6 +651,11 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         if fallback_on_model_error and result.invalid:
             result = replace(direct_answer(question, chunks, settings, verified_scope_terms), mode="extractive_fallback",
                              notice="مدل پاسخ معتبر نداد. شواهد به‌صورت مستقیم از اسناد بررسی شد.")
+        elif fallback_on_model_abstention and required is not None and result.action == "abstain":
+            grounded = verified_fact(candidates.values(), required)
+            if grounded.citations:
+                result = replace(grounded, mode="extractive_fallback",
+                                 notice="مدل پاسخ نداد. گزیدهٔ صریح سند نمایش داده شد.")
     else:
         result = direct_answer(question, chunks, settings, verified_scope_terms)
     if (result.citations or result.action == "clarify") and kb.index_revision() != revision:

@@ -62,7 +62,7 @@ with qa:
         try:
             section_clarification = st.session_state.pop("section_clarification", None)
             with st.spinner("در حال بررسی منابع…"):
-                result = answer(kb, question, method, generator, fallback_on_model_error=True,
+                result = answer(kb, question, method, generator, fallback_on_model_error=True, fallback_on_model_abstention=True,
                                 section_clarification=section_clarification)
             if result.section_clarification is not None:
                 st.session_state.section_clarification = result.section_clarification

@@ -106,6 +106,41 @@ def test_model_never_receives_fixture_directive_or_date_disavowal(kb):
     assert result.action == "answer" and [c.chunk.source for c in result.citations] == ["rule"]
 
 
+def test_model_abstention_recovers_only_a_verified_quote(kb):
+    source = kb.put("rule", "regulation.txt", "مهلت حذف اضطراری تا پایان هفته دوازدهم است.".encode(),
+                    metadata=SourceMetadata(source_kind="regulation"))
+    question = "میشه حذف اضطراری رو بعد هفته دوازدهم ثبت کرد؟"
+
+    def decline(_):
+        return '{"ids":[]}'
+
+    assert answer(kb, question, generate=decline).action == "abstain"
+    grounded = answer(kb, question, generate=decline, fallback_on_model_abstention=True)
+    assert grounded.mode == "extractive_fallback" and grounded.notice
+    assert "هفته دوازدهم" in grounded.text and grounded.citations[0].chunk.version == source.version
+
+    def delete_then_decline(prompt):
+        kb.delete(source.source, source.version)
+        return decline(prompt)
+
+    stale = answer(kb, question, generate=delete_then_decline, fallback_on_model_abstention=True)
+    assert stale.action == "abstain" and "اسناد هنگام پاسخ تغییر کردند" in stale.text
+
+
+def test_policy_registration_does_not_count_as_evidence_about_payment(kb):
+    kb.put("appeals", "appeals.txt", "اعتراض نمره را در سامانهٔ جامع آموزش ثبت کنید.".encode(),
+           metadata=SourceMetadata(source_kind="regulation"))
+    location = answer(kb, "کجا اعتراض نمره بزنم؟")
+    assert location.action == "answer" and "سامانه" in location.text
+
+    def unexpected(_):
+        pytest.fail("No source says anything about payment.")
+
+    question = "هزینهٔ اعتراض نمره در سامانه چنده؟"
+    assert answer(kb, question).action == "abstain"
+    assert answer(kb, question, generate=unexpected, fallback_on_model_abstention=True).action == "abstain"
+
+
 def test_timetable_qualifiers_keep_the_named_course_and_unknown_courses_fail_closed(kb):
     kb.put("exam", "exam.txt", (
         "درس زبان آزمایشی با کد درس 8109004 و گروه 01؛ امتحان طبق جدول 05/10/28 عصر. "
