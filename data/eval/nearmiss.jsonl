@@ -1,0 +1,44 @@
+{"id":"n01","question":"اگه فقط نیمهٔ پایینی نتیجهٔ ضرب رو لازم داشته باشم، تو RISC-V باید کدوم دستور رو بزنم؟","answerable":true,"source":"riscv-m-reference-fa","quote":"دستور MUL بخش پایین حاصل ضرب را برمی‌گرداند"}
+{"id":"n02","question":"اگه با DIV یه عدد رو بر صفر تقسیم کنم خروجی چی میشه؟","answerable":false,"source":"","quote":""}
+{"id":"n03","question":"دانشجوی ارشد تو یه ترم چند تا درس رو می‌تونه حذف اضطراری کنه؟","answerable":true,"source":"ut-education-policy-p02","quote":"در هر نیمسال فقط برای یک درس"}
+{"id":"n04","question":"بعد از حذف اضطراری حداقل چند واحد باید برام باقی بمونه؟","answerable":false,"source":"","quote":""}
+{"id":"n05","question":"برای فارغ‌التحصیلی از ارشد معماری سیستم‌های کامپیوتری در مجموع چند واحد باید پاس کنم؟","answerable":false,"source":"","quote":""}
+{"id":"n06","question":"لیسانسم کامپیوتر نبوده؛ توی ارشد معماری نهایتاً چند تا درس جبرانی ممکنه بهم بدن؟","answerable":true,"source":"ut-ca-curriculum-p11","quote":"اخذ حداقل صفر و حداکثر چهار درس جبرانی را به صلاحدید گروه"}
+{"id":"n07","question":"توی افزونهٔ M برای گرفتن باقی‌ماندهٔ تقسیم چه دستوری هست؟","answerable":false,"source":"","quote":""}
+{"id":"n08","question":"فرق DIV با DIVU چیه؟","answerable":true,"source":"riscv-m-reference-fa","quote":"دستور DIV تقسیم علامت‌دار و DIVU تقسیم بدون علامت را انجام می‌دهد"}
+{"id":"n09","question":"استاد چند روز وقت داره به اعتراض نمره جواب بده؟","answerable":false,"source":"","quote":""}
+{"id":"n10","question":"برای اینکه به نمره‌م اعتراض کنم کجا باید ثبتش کنم؟","answerable":true,"source":"ut-education-policy-p04","quote":"در سامانهٔ جامع آموزش ثبت کند"}
+{"id":"n11","question":"حداقل نمرهٔ قبولی درس‌های جبرانی ارشد معماری چنده؟","answerable":false,"source":"","quote":""}
+{"id":"n12","question":"کدوم دستور RISC-V بخش بالای ضرب یه عدد علامت‌دار در یه عدد بدون علامت رو میده؟","answerable":false,"source":"","quote":""}
+{"id":"n13","question":"کمترین تعداد درسی که باید از جدول الزامی ۲ گرایش معماری برداریم چندتاست؟","answerable":true,"source":"ut-ca-curriculum-p12","quote":"حداقل سه درس و حداکثر هفت درس از جدول ۳ انتخاب می‌کنند"}
+{"id":"n14","question":"درسی رو که حذف اضطراری می‌کنم شهریه‌ش برمی‌گرده؟","answerable":false,"source":"","quote":""}
+{"id":"n15","question":"رجیستر x0 رو توی RV32I بخونم چه عددی بهم میده؟","answerable":true,"source":"rv32i-reference-fa","quote":"ثبات x0 همیشه مقدار صفر را نشان می‌دهد"}
+{"id":"n16","question":"درس‌های جبرانی توی معدل کل ارشد حساب میشن؟","answerable":false,"source":"","quote":""}
+{"id":"n17","question":"تا کی قبل از امتحانا فرصت دارم درخواست حذف اضطراری بدم؟ ارشدم.","answerable":true,"source":"ut-education-policy-p02","quote":"تا یک هفته پیش از شروع امتحانات"}
+{"id":"n18","question":"معماری RV32I چند تا ثبات عدد صحیح دارد؟","answerable":false,"source":"","quote":""}
+{"id":"n19","question":"اگه استاد اعتراض نمره‌م رو رد کنه، بعدش به کجا می‌تونم شکایت کنم؟","answerable":false,"source":"","quote":""}
+{"id":"n20","question":"روش تحقیق ۱ در کارشناسی ارشد معماری سیستم‌های کامپیوتری چندواحدی است؟","answerable":true,"source":"ut-ca-curriculum-p11","quote":"روش تحقیق ۱ یک واحد"}
+{"id":"n21","question":"توی بازنگری برنامهٔ ارشد معماری چه درس‌هایی حذف شدن؟","answerable":false,"source":"","quote":""}
+{"id":"n22","question":"استاد پردازش زبان طبیعی این ترم کیه؟","answerable":true,"source":"ut-4051-stage-p05","quote":"مدرس دکتر فیلی"}
+{"id":"n23","question":"ظرفیت کلاس پردازش زبان طبیعی چند نفره؟","answerable":false,"source":"","quote":""}
+{"id":"n24","question":"رجیسترهای عدد صحیح در RV32I چندبیتی هستند؟","answerable":true,"source":"rv32i-reference-fa","quote":"پهنای ثبات‌های عدد صحیح ۳۲ بیت است"}
+{"id":"n25","question":"رجیستر x1 توی RV32I معمولاً برای چه کاری استفاده میشه؟","answerable":false,"source":"","quote":""}
+{"id":"n26","question":"دانشجوی کارشناسی در هر ترم چند درس را می‌تواند حذف اضطراری کند؟","answerable":false,"source":"","quote":""}
+{"id":"n27","question":"حذف اضطراری رو کیا باید امضا و تأیید کنن؟","answerable":true,"source":"ut-education-policy-p02","quote":"تأیید استاد درس و معاون آموزشی واحد مربوط لازم است"}
+{"id":"n28","question":"کتاب مرجع درس معماری کامپیوتر پیشرفته چیه؟","answerable":false,"source":"","quote":""}
+{"id":"n29","question":"پردازش اطلاعات کوانتومی از قبل توی برنامهٔ ارشد معماری بوده یا تو بازنگری اضافه‌ش کردن؟","answerable":true,"source":"ut-ca-curriculum-p03","quote":"پردازش اطلاعات کوانتومی و سیستم‌های نهفتهٔ چندهسته‌ای در شمار درس‌های اضافه‌شده ذکر شده‌اند"}
+{"id":"n30","question":"طول هر دستور در RV32I چند بیت است؟","answerable":false,"source":"","quote":""}
+{"id":"n31","question":"من کارشناسی‌ام، می‌تونم یادگیری ماشینِ ارشد رو بردارم؟","answerable":true,"source":"ut-4051-stage-p05","quote":"دانشجویان کارشناسی مجاز به اخذ این درس نیستند"}
+{"id":"n32","question":"حذف و اضافه چند روز طول می‌کشه؟","answerable":false,"source":"","quote":""}
+{"id":"n33","question":"نمرهٔ روش تحقیق ۱ عددیه یا فقط قبول و رد داره؟","answerable":false,"source":"","quote":""}
+{"id":"n34","question":"مهلت بازبینی نمره رو کی تعیین می‌کنه؟","answerable":true,"source":"ut-education-policy-p04","quote":"استاد هنگام ثبت نمره بازهٔ بازبینی را در سامانه مشخص می‌کند"}
+{"id":"n35","question":"ساعت مراجعهٔ دانشجویی دکتر نوابی کی هست؟","answerable":false,"source":"","quote":""}
+{"id":"n36","question":"توی RV32I میشه عمل جمع رو مستقیم روی داده‌ای که تو حافظه‌ست انجام داد یا اول باید بیاد تو رجیستر؟","answerable":true,"source":"rv32i-reference-fa","quote":"بارگذاری و ذخیره‌سازی به حافظه دسترسی دارند و عملگرهای حسابی با ثبات‌ها کار می‌کنند"}
+{"id":"n37","question":"پهنای رجیسترها توی RV64I چقدره؟","answerable":false,"source":"","quote":""}
+{"id":"n38","question":"موافقت چه کسی برای انتخاب درس از جدول تخصصی الزامی ۲ معماری لازمه؟","answerable":true,"source":"ut-ca-curriculum-p12","quote":"دانشجویان با تأیید استاد راهنما"}
+{"id":"n39","question":"تابستون حداکثر چند واحد میشه برداشت؟","answerable":false,"source":"","quote":""}
+{"id":"n40","question":"کلاس شبکه‌های کامپیوتری پیشرفته چند نفر جا داره؟","answerable":true,"source":"ut-4051-stage-p06","quote":"ظرفیت 18 نفر"}
+{"id":"n41","question":"درس طراحی الگوریتم که جزو جبرانی‌های ارشد معماریه چند واحده؟","answerable":true,"source":"ut-ca-curriculum-p11","quote":"طراحی الگوریتم و هم‌طراحی سخت‌افزار–نرم‌افزار هر کدام ۳ واحد ذکر شده‌اند"}
+{"id":"n42","question":"توی ارشد معماری چند تا درس اختیاری باید بگذرونیم؟","answerable":false,"source":"","quote":""}
+{"id":"n43","question":"یک سال تحصیلی در دانشگاه تهران از چه بخش‌هایی تشکیل می‌شود؟","answerable":true,"source":"ut-education-policy-p01","quote":"سال تحصیلی شامل دو نیمسال و یک بازهٔ تابستانی است"}
+{"id":"n44","question":"پیش‌نیاز درس بینایی ماشین چیه؟","answerable":false,"source":"","quote":""}

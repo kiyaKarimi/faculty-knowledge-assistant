@@ -1,0 +1,40 @@
+{"id":"m01","question":"اگه حذف اضطراری باعث بشه یه ترم اضافه بمونم، باز هم اجازه‌شو میدن؟","answerable":true,"source":"ut-education-policy-p02","quote":"حذف درس نباید به درخواست سنوات اضافی منجر شود"}
+{"id":"m02","question":"دستور FENCE توی RISC-V به چه دردی می‌خوره؟","answerable":false,"source":"","quote":""}
+{"id":"m03","question":"سنوات مجاز کارشناسی ارشد چند نیمسال است؟","answerable":false,"source":"","quote":""}
+{"id":"m04","question":"اگه درخواست حذف اضطراری بدم و پشیمون بشم، میشه پسش بگیرم؟","answerable":false,"source":"","quote":""}
+{"id":"m05","question":"اجرای دستور MUL چند سیکل ساعت طول می‌کشه؟","answerable":false,"source":"","quote":""}
+{"id":"m06","question":"دو تا عدد بدون علامت رو ضرب کردم و جواب تو یه رجیستر جا نشد؛ نصفهٔ بالاییش رو با چی بگیرم؟","answerable":true,"source":"riscv-m-reference-fa","quote":"MULHU بخش بالای حاصل ضرب بدون علامت را برمی‌گرداند"}
+{"id":"m07","question":"تا آخر کدوم ترم باید استاد راهنمای ارشدم رو انتخاب کرده باشم؟","answerable":false,"source":"","quote":""}
+{"id":"m08","question":"درس‌های جدول تخصصی الزامی ۱ ارشد معماری کدام‌اند؟","answerable":true,"source":"ut-ca-curriculum-p11","quote":"شامل معماری کامپیوتر پیشرفته ۳ واحد، روش تحقیق ۱ یک واحد و روش تحقیق ۲ یک واحد است"}
+{"id":"m09","question":"درسی که حذف اضطراری شده توی کارنامه چه‌جوری نشون داده میشه؟","answerable":false,"source":"","quote":""}
+{"id":"m10","question":"افزونهٔ A در معماری RISC-V چه دستورهایی اضافه می‌کند؟","answerable":false,"source":"","quote":""}
+{"id":"m11","question":"شمارهٔ کلاس درس شبکه‌های اجتماعی چنده؟","answerable":true,"source":"ut-4051-stage-p05","quote":"مدرس دکتر اسدپور؛ کلاس 9"}
+{"id":"m12","question":"میشه با امتحان دادن از درس جبرانی معاف شد؟","answerable":false,"source":"","quote":""}
+{"id":"m13","question":"آخرین روز اعتراض به نمره برای همهٔ درس‌ها یکیه؟","answerable":true,"source":"ut-education-policy-p04","quote":"این بند تاریخ ثابتی برای همهٔ درس‌ها اعلام نمی‌کند"}
+{"id":"m14","question":"برای حذف کل ترم چه مدارکی لازمه؟","answerable":false,"source":"","quote":""}
+{"id":"m15","question":"یادداشت RV32I بر پایهٔ کدام نسخه از مشخصات نوشته شده است؟","answerable":true,"source":"rv32i-reference-fa","quote":"طبق مشخصات نسخهٔ ۲٫۱ مجموعه‌دستور پایهٔ RV32I"}
+{"id":"m16","question":"دستور LUI چی کار می‌کنه؟","answerable":false,"source":"","quote":""}
+{"id":"m17","question":"سمینار ارشد معماری چند واحده؟","answerable":false,"source":"","quote":""}
+{"id":"m18","question":"تو برنامهٔ جدید ارشد معماری درسی هم دربارهٔ گراف اضافه کردن؟","answerable":true,"source":"ut-ca-curriculum-p03","quote":"نظریه و الگوریتم‌های گراف"}
+{"id":"m19","question":"اساتید تا چند روز بعد از امتحان باید نمره‌ها رو وارد سامانه کنن؟","answerable":false,"source":"","quote":""}
+{"id":"m20","question":"می‌خوام بدونم انتخاب واحد و شروع کلاس‌ها کیه؛ این زمان‌ها رو تو چی مشخص می‌کنن؟","answerable":true,"source":"ut-education-policy-p01","quote":"تقویم آموزشی زمان انتخاب واحد، شروع کلاس‌ها، حذف و اضافه، حذف اضطراری و آزمون‌های پایان نیمسال را تعیین می‌کند"}
+{"id":"m21","question":"ترتیب بایت‌ها موقع ذخیره در حافظه توی RV32I به چه صورته، little-endian یا big-endian؟","answerable":false,"source":"","quote":""}
+{"id":"m22","question":"پایان‌نامهٔ ارشد چند واحد حساب میشه؟","answerable":true,"source":"ut-4051-stage-p01","quote":"درس پایان نامه مقطع کارشناسی ارشد با کد درس 8120163 و گروه 01؛ واحد 6"}
+{"id":"m23","question":"دانشجوی ارشد معماری حداکثر چند درس می‌تواند از گروه‌های دیگر بگیرد؟","answerable":false,"source":"","quote":""}
+{"id":"m24","question":"هر نیمسال تحصیلی چند هفته کلاس دارد؟","answerable":false,"source":"","quote":""}
+{"id":"m25","question":"شبکه‌های میان‌ارتباطی توی ارشد معماری چندواحدیه؟","answerable":true,"source":"ut-ca-curriculum-p12","quote":"هر یک ۳ واحد دارد"}
+{"id":"m26","question":"دستیار آموزشی درس شبکه عصبی و یادگیری عمیق کیه؟","answerable":false,"source":"","quote":""}
+{"id":"m27","question":"MULH با عددهای علامت‌دار کار می‌کنه یا بی‌علامت؟","answerable":true,"source":"riscv-m-reference-fa","quote":"MULH بخش بالای حاصل ضرب علامت‌دار"}
+{"id":"m28","question":"MULW با MUL چه فرقی داره؟","answerable":false,"source":"","quote":""}
+{"id":"m29","question":"میشه از بین درس‌های الزامی ۱ معماری فقط چندتاشو برداشت یا باید همه رو گذروند؟","answerable":true,"source":"ut-ca-curriculum-p11","quote":"یادداشت جدول اخذ همهٔ دروس آن را طبق برنامهٔ ارائه‌شدهٔ گروه مقرر می‌کند"}
+{"id":"m30","question":"برای دفاع از پایان‌نامهٔ ارشد، چاپ مقاله اجباریه؟","answerable":false,"source":"","quote":""}
+{"id":"m31","question":"اگه روز امتحان پایان‌ترم مریض باشم و نرم، تکلیف نمره‌م چی میشه؟","answerable":false,"source":"","quote":""}
+{"id":"m32","question":"واسه سیستم‌های تصویرگر پزشکی قبلش چی باید بلد باشم یا پاس کرده باشم؟","answerable":true,"source":"ut-4051-stage-p08","quote":"فرآیند اتفاقی + DSP"}
+{"id":"m33","question":"امتحان مکانیک کوانتومی چند ساعته برگزار میشه؟","answerable":false,"source":"","quote":""}
+{"id":"m34","question":"کدوم درس تازهٔ برنامهٔ ارشد معماری به حافظه مربوط میشه؟","answerable":true,"source":"ut-ca-curriculum-p03","quote":"فناوری‌ها، مدارات و سیستم‌های حافظه"}
+{"id":"m35","question":"دستورهای فشردهٔ افزونهٔ C چندبیتی هستند؟","answerable":false,"source":"","quote":""}
+{"id":"m36","question":"فهرست درس‌های جبرانی گرایش معماری سیستم‌های کامپیوتری چیست؟","answerable":true,"source":"ut-ca-curriculum-p11","quote":"سیستم‌های عامل، معماری کامپیوتر، الکترونیک دیجیتال، طراحی الگوریتم و هم‌طراحی سخت‌افزار–نرم‌افزار"}
+{"id":"m37","question":"برنامهٔ بازنگری‌شدهٔ ارشد معماری رو کدوم شورا تصویب کرده؟","answerable":false,"source":"","quote":""}
+{"id":"m38","question":"حداقل واحدی که دانشجوی ارشد باید در هر نیمسال بگیرد چقدر است؟","answerable":false,"source":"","quote":""}
+{"id":"m39","question":"درستی‌سنجی مدارهای دیجیتال جزو کدوم دسته از درس‌های ارشد معماریه؟","answerable":true,"source":"ut-ca-curriculum-p11","quote":"جدول ۳ (دروس تخصصی الزامی ۲) در همین صفحه با درس سه‌واحدی درستی‌سنجی مدارهای دیجیتال شروع می‌شود"}
+{"id":"m40","question":"نمرهٔ درس رباتیک چطوری بین پروژه و میان‌ترم و پایان‌ترم تقسیم میشه؟","answerable":false,"source":"","quote":""}

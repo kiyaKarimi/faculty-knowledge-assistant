@@ -176,6 +176,8 @@ def list_courses(question: str, chunks: list[Chunk]) -> Answer | None:
             if matching and key not in seen:
                 seen.add(key)
                 references.append(Citation(chunk, line, f"{row[1]} ({row[2]} واحد، {row[3]})"))
+    if not references:
+        return None  # The chart may state the category in prose instead of rows.
     missing = [" ".join(filter(None, category)) for category in wanted if category not in found]
     return Answer(tuple(references), mode="structured", partial=bool(missing),
                   message=f"برای دروس {' و '.join(missing)} سطر قابل استناد پیدا نشد.")

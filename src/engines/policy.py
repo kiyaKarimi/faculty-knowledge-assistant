@@ -7,6 +7,7 @@ MINIMUM = re.compile(r"حداقل|کمینه|دست کم|نباید کمتر")
 AMOUNT = re.compile(r"\d[\d٬،,.]*\s*(?:تومان|ریال)\b|رایگان|بدون هزینه")
 PHD = re.compile(r"دکتری|رساله")
 MASTER = re.compile(r"ارشد")
+BACHELOR = re.compile(r"کارشناسی(?! ?ارشد)|لیسانس(?!ه)")
 LIBRARY = re.compile(r"کتابخانه|کتابخونه")
 OPEN_HOURS = re.compile(r"ساعت ?های? (?:کاری|کار|بازگشایی)|ساعت کاری|چه ساعتی باز|کی باز")
 TIME_RANGE = re.compile(r"\d{1,2}(?::\d{2})?\s*(?:صبح|عصر|تا|الی)|ساعت\s+\d")
@@ -14,6 +15,8 @@ VISITING = re.compile(r"\b(?:میهمان|مهمان|مهمون)(?:ی|یم|ی گ
 ABSENCE = re.compile(r"غیبت|غیاب|(?:جلسه|کلاس) ن(?:رم|رفتن|رفتم)")
 DURATION = re.compile(r"سنوات|چند ترم|سقف ترم|سقف نیمسال|حداکثر (?:مدت|ترم|نیمسال)|طول دوره")
 COUNT = re.compile(r"\d|یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده")
+HOW_MANY = re.compile(r"\bچند(?: ?تا)? (?!است|بود|می|شد|تا\b|ساعت|از)(\w{3,}?)(?:ی|ه|ها|های)?\b")
+NUMBER = r"(?:\d+|یک|دو|سه|چهار|پنج|شش|هفت|هشت|نه|ده|صفر|هیچ)"
 SEMESTERS = re.compile(r"ترم|نیم ?سال|سال تحصیلی")
 
 
@@ -35,7 +38,9 @@ ATTRIBUTES = (
     (GPA, COUNT),
     (OPEN_HOURS, TIME_RANGE),
     (re.compile(r"مهلت|تا چه تاریخی|تا چه زمانی|تا کی"), re.compile(r"مهلت|بازه|تا پایان|پیش از|تا \d")),
-    (re.compile(r"چند واحد|تعداد واحد|حداکثر واحد"), re.compile(r"(?:\d+|یک|دو|سه|چهار|پنج|شش) واحد")),
+    (re.compile(r"چند واحد|(?:تعداد|حداکثر|حداقل|سقف|کف) واحد|\bواحد\b.{0,30}\bچند(?:ه|تا)?\b"), re.compile(r"(?:\d+|یک|دو|سه|چهار|پنج|شش) واحد")),
+    (re.compile(r"ظرفیت"), re.compile(r"ظرفیت")),
+    (re.compile(r"\bحذف (?:شد|کرد|می ?ش)"), re.compile(r"حذف")),
     (re.compile(r"چند (?:نفر|جلسه|روز|هفته)"), COUNT),
     (re.compile(r"نام (?:مدرس|استاد)|چه کسی تدریس"), re.compile(r"(?:دکتر|مهندس|مدرس|استاد)\s+\S+")),
     (re.compile(r"در کدام اتاق|شماره اتاق"), re.compile(r"اتاق\s+\S+")),
@@ -65,6 +70,11 @@ def side_attributes(question: str) -> tuple[tuple[str, re.Pattern], ...]:
     return tuple((label, witness) for label, requested, witness in COURSE_SIDE_ATTRIBUTES if requested.search(question))
 
 
+def other_degree(question: str, evidence: str) -> bool:
+    """A bachelor's question is not answered by a rule stated only for graduate students."""
+    return bool(BACHELOR.search(question) and (MASTER.search(evidence) or PHD.search(evidence)) and not BACHELOR.search(evidence))
+
+
 def supports_attributes(question: str, evidence: str, degree: str = "") -> bool:
     """Check requested value types independently of the question's subject."""
     for requested, witness in ATTRIBUTES:
@@ -73,6 +83,11 @@ def supports_attributes(question: str, evidence: str, degree: str = "") -> bool:
     if any(not witness.search(evidence) for _, witness in side_attributes(question)):
         return False
     if GPA.search(question) and MINIMUM.search(question) and not MINIMUM.search(evidence):
+        return False
+    counted = HOW_MANY.search(question)
+    if counted and not re.search(rf"\b{NUMBER}[ -](?:\w+ )?{counted[1]}", evidence):
+        return False
+    if other_degree(question, evidence):
         return False
     qualification = evidence + " " + degree
     return all(not level.search(question) or level.search(qualification) for level in (PHD, MASTER))
