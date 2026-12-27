@@ -199,3 +199,78 @@ def test_hamza_spelling_and_everyday_wording_still_match(tmp_path):
              metadata=SourceMetadata(source_kind="schedule"))
     for question in ("بینایی نمونه رو کی ارائه می‌کنه؟", "استاد بینایی نمونه این ترم کیه؟"):
         assert "دکتر دید" in answer(base, question).text
+
+
+ML_ROW = ("درس یادگیری نمونه (ساعت ثبت‌شده در سامانه متفاوت است) با کد درس 8109004 و گروه 01؛ "
+          "مدرس دکتر نمونه‌زاده؛ کلاس 105؛ زمان شنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/10/20 صبح. "
+          "درس آزمون نرم‌افزار با کد درس 8109005 و گروه 01؛ مدرس دکتر سنجی؛ کلاس 106؛ "
+          "زمان دوشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/10/21 صبح.")
+
+
+@pytest.fixture
+def chat(tmp_path):
+    base = KnowledgeBase(tmp_path / "chat.sqlite3")
+    base.put("schedule", "schedule.txt", ML_ROW.encode(),
+             metadata=SourceMetadata(institution="دانشگاه تهران", term="نیمسال اول ۱۴۰۵", source_kind="schedule"))
+    return base
+
+
+@pytest.mark.parametrize("question, expected", [
+    ("استاد یادگیری نمونه کیه؟", "دکتر نمونه"),
+    ("سلام وقت بخیر، ممکنه بفرمایید یادگیری نمونه با کدوم استاده؟", "دکتر نمونه"),
+    ("8109004 کلاس", "کلاس 105"),
+    ("آزمون نرم‌افزار چه روزایی هست؟", "دوشنبه"),
+    ("دکتر سنجی چه درسایی داره؟", "آزمون نرم"),
+    ("دوشنبه‌ها چه کلاسایی هست؟", "آزمون نرم"),
+    ("کلاس ۱۰۵ چه درسی برگزار می‌شه؟", "یادگیری نمونه"),
+])
+def test_everyday_questions(chat, question, expected):
+    assert expected in answer(chat, question).text
+
+
+def test_follow_up_uses_the_previous_course(chat):
+    first = answer(chat, "استاد یادگیری نمونه کیه؟")
+    assert "105" in answer(chat, "کلاسش کجاست؟", previous_course=first.course).text
+
+
+@pytest.mark.parametrize("reply", ["گروه دو", "دومی", "۲"])
+def test_section_can_be_given_in_words(kb, reply):
+    first = answer(kb, "استاد فرآیندهای نمونه کیست؟")
+    assert "دکتر ب" in answer(kb, reply, section_clarification=first.section_clarification).text
+
+
+@pytest.mark.parametrize("question, expected", [
+    ("سلام", "سلام"),
+    ("دیگه نمی‌کشم", "مشاوره"),
+    ("امتحانات از کی شروع می‌شه؟", "تقویم"),
+    ("سوالای امتحان یادگیری نمونه رو بده", "سؤال"),
+    ("آدرس خونه استاد یادگیری نمونه", "تماس"),
+])
+def test_messages_that_no_document_should_answer(chat, question, expected):
+    result = answer(chat, question)
+    assert expected in result.text and not result.citations
+
+
+def test_a_bare_course_name_asks_what_is_wanted(chat):
+    assert answer(chat, "یادگیری نمونه").action == "clarify"
+
+
+def test_an_unscoped_upload_cannot_silently_contradict_the_timetable(chat):
+    chat.put("note", "note.txt", "درس آزمون نرم‌افزار با کد درس 8109005 و گروه 01؛ مدرس دکتر دیگر.".encode())
+    assert answer(chat, "استاد آزمون نرم‌افزار کیه؟").action == "conflict"
+
+
+@pytest.mark.parametrize("question", [
+    "امتحان آزمون نرم‌افزار قبل از یادگیری نمونه‌ه؟",
+    "آزمون نرم‌افزار و یادگیری نمونه همزمانن؟",
+])
+def test_comparing_two_courses_shows_both(chat, question):
+    text = answer(chat, question).text
+    assert "آزمون نرم" in text and "یادگیری نمونه" in text
+
+
+@pytest.mark.parametrize("question", [
+    "منابع امتحان یادگیری نمونه چیه", "انتخاب واحد ترم بعد کی شروع می‌شه", "دانشکده برق کجاست",
+])
+def test_unavailable_information_is_said_plainly(chat, question):
+    assert not answer(chat, question).citations

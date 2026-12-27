@@ -35,7 +35,7 @@ BEFORE_TITLE.update(GROUP_NUMBERS)
 AFTER_TITLE = set("""رو را ی که کی کیه کیست کیا کیان چی چیه چیست چیا چه کدام کدوم کجا کجاست کجاس در و یا با از تا است هست هستند
 گروه استاد استادش مدرس امتحان کلاس ساعت زمان تاریخ اتاق اتاقش اتاقم واحد چند چنده پیش پیشنیاز هم همنیاز نیمسال ترم طبق می برگزار
 درس تدریس ارائه ارایه روز روزهای هفته سرفصل مباحث چارت برنامه ظرفیت داره دارد دارند یا گرایش چطور چگونه مال برای
-دانشگاه دانشکده مقطع ارشد دکتری رشته این آن همین همون میخوام میخواهم میخواستم لطفاً امسال فعلی جدید الان ازمون امتحانش کلاسش کلاسم استادمون استادشون چیکار بگو لطفا شامل میده میدهد مهر بهمن گروهه کتبی کتبیه شفاهی حضوری چیاست""".split())
+دانشگاه دانشکده مقطع ارشد دکتری رشته این آن همین همون میخوام میخواهم میخواستم لطفاً قبل بعد همزمان همزمانن همزمانه زودتر زودتره دیرتر دیرتره تداخل دارن کدومه کدامه باهم اول روزایی روزاییه ساعتا ساعتی تاریخش استادیه امسال فعلی جدید الان ازمون امتحانش کلاسش کلاسم استادمون استادشون چیکار بگو لطفا شامل میده میدهد مهر بهمن گروهه کتبی کتبیه شفاهی حضوری چیاست""".split())
 for adjacent in (BEFORE_TITLE, AFTER_TITLE):
     adjacent.update(" ".join(WEEKDAYS).split())
     adjacent.update({"یک", "دو", "چهار", "پنج", "پایان", "میان", "ترم", "پایانترم", "میانترم"})
@@ -43,7 +43,7 @@ FIELDS = (
     (INSTRUCTOR, "مدرس"),
     (re.compile(r"اتاق|کلاس[^؟.!]*\b(?:کجاست|کجاس|چنده|چند است)|(?:کدام|کدوم) کلاس|چه کلاسی"), "کلاس"),
     (EXAM, "امتحان طبق جدول"),
-    (re.compile(r"ساعت|زمان|چه روز"), "زمان"),
+    (re.compile(r"ساعت|زمان|چه روز|تداخل"), "زمان"),
     (re.compile(r"واحد"), "واحد"),
     (PREREQUISITE, "یادداشت ستون پیش نیاز و هم نیاز"),
 )
@@ -59,12 +59,19 @@ class ScheduleMatch:
 
 
 def title_spans(title: str, query: str):
+    plain = " ".join(re.sub(r"\([^()]*\)?", " ", title).split())
+    if plain and plain != " ".join(title.split()):
+        yield from exact_title_spans(plain, query)
+    yield from exact_title_spans(title, query)
+
+
+def exact_title_spans(title: str, query: str):
     title = title.translate(TITLE_LETTERS)
     query = query.translate(TITLE_LETTERS)
     pattern = r"\s*".join(map(re.escape, "".join(title.split())))
     if not pattern:
         return
-    for match in re.finditer(rf"(?<!\w){pattern}(?!\w)", query):
+    for match in re.finditer(rf"(?<!\w){pattern}(?:\s?ه(?=[\s؟?.!]*$))?(?!\w)", query):
         before = re.findall(r"[^\W\d_]+", query[:match.start()])
         after = re.match(r"[^\w]*([^\W\d_]+)", query[match.end():])
         if before and before[-1] not in BEFORE_TITLE:
@@ -76,6 +83,16 @@ def title_spans(title: str, query: str):
 
 def title_matches(title: str, query: str) -> bool:
     return next(title_spans(title, query), None) is not None
+
+
+def without_titles(query: str, chunks: list[Chunk]) -> str:
+    """Remove course names so that a word inside a name is not read as the request."""
+    titles = {match[1] for chunk in chunks for match, _ in structured_rows(chunk)}
+    text = query
+    for title in sorted(titles, key=len, reverse=True):
+        for start, end in title_spans(title, text):  # folding letters keeps positions
+            text = text[:start] + " " * (end - start) + text[end:]
+    return text
 
 
 def structured_rows(chunk: Chunk):
@@ -105,13 +122,17 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
     query = normalize(question)
     if UNSUPPORTED.search(query):
         return None
-    requested = {label for pattern, label in FIELDS if pattern.search(query)}
-    days = weekdays(query.split("؟", 1)[0]) if not EXAM.search(query) else set()
-    if days and not requested and TIMETABLE_FIELD.search(query):
+    intent = without_titles(query, chunks)
+    requested = {label for pattern, label in FIELDS if pattern.search(intent)}
+    if not requested and TIMETABLE_FIELD.search(intent) and not weekdays(intent):
+        requested = {"کلاس", "زمان"}
+    days = weekdays(intent.split("؟", 1)[0]) if not EXAM.search(intent) else set()
+    if days and not requested and TIMETABLE_FIELD.search(intent):
         requested.add("زمان")
-    if "زمان" in requested and not re.search(r"اتاق|کجاست|کجاس|(?:شماره|کدام|کدوم|چه) کلاس", query):
+    if "زمان" in requested and not re.search(r"اتاق|کجاست|کجاس|(?:شماره|کدام|کدوم|چه) کلاس", intent) \
+            and re.search(r"ساعت|زمان|چه روز", intent):
         requested.discard("کلاس")
-    if "امتحان طبق جدول" in requested and not re.search(r"زمان کلاس|ساعت کلاس|روز کلاس", query):
+    if "امتحان طبق جدول" in requested and not re.search(r"زمان کلاس|ساعت کلاس|روز کلاس", intent):
         requested.discard("زمان")
     if not requested:
         return None
@@ -185,6 +206,15 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
                 results.append((chunk, line, "؛ ".join([heading, *relevant]) + "."))
     if not matched_course:
         return None
+    # An upload without institution or term must not silently contradict the dated timetable.
+    unscoped_conflict = False
+    merged = {}
+    for (context, label), values in offering_values.items():
+        merged.setdefault((context[2], context[3], label), []).append((all(context[:2]), values))
+    for entries in merged.values():
+        trusted = set().union(*(values for scoped, values in entries if scoped))
+        if trusted and any(not scoped and not values <= trusted for scoped, values in entries):
+            unscoped_conflict = True
     terms = {period for values in period_values.values()
              if len(values) > 1 and len({frozenset(group) for group in values.values()}) > 1
              for period in values}
@@ -195,7 +225,7 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
                 clarify.update(by_section)
     return ScheduleMatch(tuple(results), missing or bool(sections - observed_sections) or bool(PRIVATE.search(query)),
                          clarify_groups=tuple(sorted(clarify, key=int)),
-                         conflict=any(len(values) > 1 for values in offering_values.values()),
+                         conflict=unscoped_conflict or any(len(values) > 1 for values in offering_values.values()),
                          clarify_terms=tuple(period_labels[period] for period in sorted(terms)))
 
 

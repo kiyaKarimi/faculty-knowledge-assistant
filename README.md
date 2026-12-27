@@ -146,3 +146,9 @@ An alternate package index can be selected with `PIP_INDEX_URL`. The application
 دستیار دانش دانشکده روی اسناد قابل‌ویرایش پرسش فارسی می‌پذیرد و پاسخ را به گزیدهٔ منبع و نسخهٔ سند ارجاع می‌دهد. برای آزمایش بدون سرویس خارجی، نمونهٔ ساختگی را طبق بخش اجرا وارد کنید و بپرسید «پیش‌نیاز درس بینایی ماشین چیست و کلاس آن در کدام اتاق برگزار می‌شود؟». وضعیت مراحل و پوشش دانشگاه تهران در [سند پیشرفت](docs/PROGRESS.md) ثبت می‌شود.
 
 [راهنمای دفاع فارسی](docs/DEFENSE_GUIDE_FA.md) فرمان‌های نصب و بازاجرای خطا و مسیر نمایش مقایسه در Streamlit را فهرست می‌کند.
+
+## Conversation behaviour
+
+Greetings and thanks are removed before search. Messages about distress or self-harm get a fixed reply that points to the university counselling centre and emergency number 115. Private contact details, exam questions and calendar dates that are not in the sources are refused in plain words. A course name alone prompts a question about what is wanted. Follow-ups such as «کلاسش» use the last course. Timetable rows can be listed by teacher, room or weekday, up to 15 at a time. An uploaded row without institution or term that contradicts the timetable is reported as a conflict. Set `FACULTY_ADMIN_PASSWORD` to protect document management.
+
+Known limits: matching relies on fixed word lists, so unusual wording or a typo in a course name can lead to abstention. Finglish and most English questions are not understood. Uploaded prose is shown as written, so only trusted people should be able to add documents.

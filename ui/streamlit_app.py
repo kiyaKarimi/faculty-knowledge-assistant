@@ -1,4 +1,5 @@
 import json
+from hmac import compare_digest
 from html import escape
 
 import streamlit as st
@@ -63,7 +64,10 @@ with qa:
             section_clarification = st.session_state.pop("section_clarification", None)
             with st.spinner("در حال بررسی منابع…"):
                 result = answer(kb, question, method, generator, fallback_on_model_error=True, fallback_on_model_abstention=True,
-                                section_clarification=section_clarification)
+                                section_clarification=section_clarification,
+                                previous_course=st.session_state.get("previous_course"))
+            if result.course:
+                st.session_state.previous_course = result.course
             if result.section_clarification is not None:
                 st.session_state.section_clarification = result.section_clarification
             if result.notice:
@@ -116,72 +120,77 @@ with qa:
             st.error(str(exc))
 
 with admin:
-    notice = st.session_state.pop("notice", None)
-    if notice:
-        st.success(notice)
-    for issue in st.session_state.pop("pdf_warnings", []):
-        st.warning(issue)
-    docs = {doc.source: doc for doc in kb.documents()}
-    st.subheader("اسناد فعال")
-    if docs:
-        for doc in docs.values():
-            details = [doc.source, doc.filename, f"نسخهٔ {doc.version}", doc.metadata.institution, doc.metadata.term]
-            if doc.metadata.entry_years:
-                details.append(f"سال ورود {doc.metadata.entry_years}")
-            st.text(" · ".join(filter(None, details)))
+    password = local_environment().get("FACULTY_ADMIN_PASSWORD", "")
+    if password and not compare_digest(
+            st.text_input("رمز مدیریت", type="password").encode(), password.encode()):
+        st.info("برای افزودن، جایگزینی یا حذف اسناد رمز مدیریت را وارد کنید.")
     else:
-        st.caption("هنوز سندی وارد نشده است.")
+        notice = st.session_state.pop("notice", None)
+        if notice:
+            st.success(notice)
+        for issue in st.session_state.pop("pdf_warnings", []):
+            st.warning(issue)
+        docs = {doc.source: doc for doc in kb.documents()}
+        st.subheader("اسناد فعال")
+        if docs:
+            for doc in docs.values():
+                details = [doc.source, doc.filename, f"نسخهٔ {doc.version}", doc.metadata.institution, doc.metadata.term]
+                if doc.metadata.entry_years:
+                    details.append(f"سال ورود {doc.metadata.entry_years}")
+                st.text(" · ".join(filter(None, details)))
+        else:
+            st.caption("هنوز سندی وارد نشده است.")
 
-    action = st.radio("عملیات", ["افزودن", "جایگزینی", "حذف"], horizontal=True)
-    if action != "افزودن" and not docs:
-        st.info("برای این عملیات ابتدا یک سند اضافه کنید.")
-    else:
-        with st.form(f"admin-{action}"):
-            if action == "افزودن":
-                source = st.text_input("نام منبع", max_chars=kb.settings.max_source_chars)
-            else:
-                target = st.selectbox("منبع و نسخه", [(doc.source, doc.version) for doc in docs.values()],
-                                      index=None, format_func=lambda pair: f"{pair[0]} · نسخهٔ {pair[1]}")
-                confirmed = st.checkbox(f"عملیات «{action}» روی نسخهٔ انتخاب‌شده را تأیید می‌کنم.")
-            if action != "حذف":
-                upload = st.file_uploader("فایل سند", type=["pdf", "txt", "md", "markdown"], max_upload_size=kb.settings.max_file_mib)
-                with st.expander("دامنهٔ سند (اختیاری)"):
-                    institution = st.text_input("دانشگاه", max_chars=120)
-                    term = st.text_input("نیمسال", placeholder="نیمسال اول ۱۴۰۵", max_chars=80)
-                    entry_years = st.text_input("سال‌های ورود", placeholder="۱۴۰۳، ۱۴۰۴", max_chars=100)
-                    source_kind = st.selectbox("نوع سند", list(SOURCE_KINDS), format_func=SOURCE_KINDS.__getitem__)
-                    st.caption("اگر دامنه را دستی وارد می‌کنید، هنگام جایگزینی مقادیر معتبر نسخهٔ تازه را دوباره ثبت کنید.")
-            save = st.form_submit_button(action)
-        if save:
-            warnings = []
-            try:
-                version = None
-                if action != "افزودن":
-                    if target is None or not confirmed:
-                        raise ValueError("ابتدا سند و نسخه را انتخاب کنید و عملیات را تأیید کنید.")
-                    source, version = target
-                if action == "حذف":
-                    kb.delete(source, version)
-                    st.session_state.notice = "سند حذف شد."
+        action = st.radio("عملیات", ["افزودن", "جایگزینی", "حذف"], horizontal=True)
+        if action != "افزودن" and not docs:
+            st.info("برای این عملیات ابتدا یک سند اضافه کنید.")
+        else:
+            with st.form(f"admin-{action}"):
+                if action == "افزودن":
+                    source = st.text_input("نام منبع", max_chars=kb.settings.max_source_chars)
                 else:
-                    if upload is None:
-                        raise ValueError("یک فایل انتخاب کنید.")
-                    institution, term, entry_years = (value.strip() for value in (institution, term, entry_years))
-                    if (term or entry_years) and not institution:
-                        raise ValueError("برای ثبت نیمسال یا سال ورود، دانشگاه را وارد کنید.")
-                    metadata = None
-                    if any((institution, term, entry_years, source_kind)):
-                        metadata = SourceMetadata(institution=institution, term=term, entry_years=entry_years,
-                                                  source_kind=source_kind, source_status="operator_supplied")
-                    saved = kb.put(source, upload.name, upload.getvalue(), replace_version=version, warnings=warnings,
-                                   metadata=metadata)
-                    st.session_state.pdf_warnings = warnings
-                    st.session_state.notice = f"سند ذخیره شد. نسخهٔ {saved.version}"
-                st.rerun()
-            except ValueError as exc:
-                st.error(str(exc))
-                for issue in warnings:
-                    st.warning(issue)
+                    target = st.selectbox("منبع و نسخه", [(doc.source, doc.version) for doc in docs.values()],
+                                          index=None, format_func=lambda pair: f"{pair[0]} · نسخهٔ {pair[1]}")
+                    confirmed = st.checkbox(f"عملیات «{action}» روی نسخهٔ انتخاب‌شده را تأیید می‌کنم.")
+                if action != "حذف":
+                    upload = st.file_uploader("فایل سند", type=["pdf", "txt", "md", "markdown"], max_upload_size=kb.settings.max_file_mib)
+                    with st.expander("دامنهٔ سند (اختیاری)"):
+                        institution = st.text_input("دانشگاه", max_chars=120)
+                        term = st.text_input("نیمسال", placeholder="نیمسال اول ۱۴۰۵", max_chars=80)
+                        entry_years = st.text_input("سال‌های ورود", placeholder="۱۴۰۳، ۱۴۰۴", max_chars=100)
+                        source_kind = st.selectbox("نوع سند", list(SOURCE_KINDS), format_func=SOURCE_KINDS.__getitem__)
+                        st.caption("اگر دامنه را دستی وارد می‌کنید، هنگام جایگزینی مقادیر معتبر نسخهٔ تازه را دوباره ثبت کنید.")
+                save = st.form_submit_button(action)
+            if save:
+                warnings = []
+                try:
+                    version = None
+                    if action != "افزودن":
+                        if target is None or not confirmed:
+                            raise ValueError("ابتدا سند و نسخه را انتخاب کنید و عملیات را تأیید کنید.")
+                        source, version = target
+                    if action == "حذف":
+                        kb.delete(source, version)
+                        st.session_state.notice = "سند حذف شد."
+                    else:
+                        if upload is None:
+                            raise ValueError("یک فایل انتخاب کنید.")
+                        institution, term, entry_years = (value.strip() for value in (institution, term, entry_years))
+                        if (term or entry_years) and not institution:
+                            raise ValueError("برای ثبت نیمسال یا سال ورود، دانشگاه را وارد کنید.")
+                        metadata = None
+                        if any((institution, term, entry_years, source_kind)):
+                            metadata = SourceMetadata(institution=institution, term=term, entry_years=entry_years,
+                                                      source_kind=source_kind, source_status="operator_supplied")
+                        saved = kb.put(source, upload.name, upload.getvalue(), replace_version=version, warnings=warnings,
+                                       metadata=metadata)
+                        st.session_state.pdf_warnings = warnings
+                        st.session_state.notice = f"سند ذخیره شد. نسخهٔ {saved.version}"
+                    st.rerun()
+                except ValueError as exc:
+                    st.error(str(exc))
+                    for issue in warnings:
+                        st.warning(issue)
 
 with evaluation:
     st.subheader("نتایج آزمون توسعه")

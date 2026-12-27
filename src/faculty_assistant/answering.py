@@ -5,6 +5,7 @@ import re
 from time import monotonic
 from urllib import error, request
 
+from .conversation import FOLLOWUP, reply_without_search, strip_politeness
 from .config import Settings, load_model_settings, load_settings
 from .curriculum import CURRICULUM_FIELDS, CURRICULUM_ROW, match_curriculum
 from .embeddings import hybrid_retriever
@@ -14,7 +15,8 @@ from .storage import Chunk, KnowledgeBase
 from .scope import ENTRY_COHORT, academic_scope, contains, normalize
 from .schedule import (
     EXAM, FIELDS as SCHEDULE_FIELDS, PREREQUISITE, STRUCTURED_ROW, TECHNICAL_PART, TIMETABLE_FIELD, UNSUPPORTED,
-    evidence_for_schedule, evidence_for_structured_schedule, structured_rows, title_matches,
+    evidence_for_schedule, evidence_for_structured_schedule, structured_rows, title_matches, title_spans,
+    weekdays, without_titles,
 )
 
 
@@ -42,6 +44,7 @@ class Answer:
     notice: str = ""
     followup: str | None = None
     section_clarification: SectionClarification | None = None
+    course: str | None = None
 
     @property
     def action(self) -> str:
@@ -74,8 +77,8 @@ class AnswerTrace:
     model_prompt: str | None = None
 
 
-SYLLABUS_WORDS = re.compile(r"\b(?:سرفصل های|سرفصلهای|سرفصل ها|سرفصل|سر فصل|مباحث|درس|چیست|چیه|کدامند|شامل|چه|است|را|رو|لطفا|بگو)\b")
-SYLLABUS = re.compile(r"سرفصل|سر فصل|مباحث درس")
+SYLLABUS_WORDS = re.compile(r"\b(?:تو|توی|چی یاد می ?(?:دن|ده|دهند)|سرفصل های|سرفصلهای|سرفصل ها|سرفصل|سر فصل|مباحث|درس|چیست|چیه|کدامند|شامل|چه|است|را|رو|لطفا|بگو)\b")
+SYLLABUS = re.compile(r"سرفصل|سر فصل|مباحث درس|چی یاد می ?(?:دن|ده|دهند)")
 CHART_ROW = re.compile(r"^درس ([^؛]+)؛ تعداد واحد (\d+)؛.*?دسته ([^؛.]+)")
 OFFERING_FIELD = re.compile(r"استاد|مدرس|تدریس|(?:درس|ارائه) ?می ?(?:ده|دهد)|(?:ساعت|روز|تاریخ|اتاق|زمان) (?:کلاس|امتحان)|کلاس [^؟]*(?:کجاست|کجاس)")
 GENERIC_SUBJECT = set("دوره مقطع ارشد دکتری کارشناسی دانشگاه دانشکده رشته گرایش درس چقدر چیه کیه هست".split())
@@ -113,7 +116,8 @@ UNITS_VALUE = re.compile(r"\b(?:\d+|یک|دو|سه|چهار|پنج|شش) واح�
 EXAM_REFERENCE = re.compile(r"(?:رفرنس|منبع|کتاب).{0,30}امتحان|امتحان.{0,30}(?:رفرنس|منبع|کتاب)")
 CURRICULUM_REQUEST = re.compile(r"\b(?:چارت|برنامه درسی)\b")
 SCHEDULE_AND_CURRICULUM = re.compile(r"\s+و\s+(?=(?:طبق|در|بر اساس|براساس)\s+(?:چارت|برنامه درسی)\b)")
-SECTION_REPLY = re.compile(r"(?:گروه\s*)?([0-9]{1,2})[؟.!،]*")
+SECTION_REPLY = re.compile(r"(?:گروه\s*)?([0-9]{1,2}|یک|دو|سه|چهار|اول|دوم|سوم)(?:ی|ش)?[؟.!،]*")
+SECTION_WORDS = {"یک": 1, "اول": 1, "دو": 2, "دوم": 2, "سه": 3, "سوم": 3, "چهار": 4}
 DEPENDENT_RULE = re.compile(r"در همان (?:مهلت|بازه)|^این بند\b")
 
 
@@ -393,6 +397,58 @@ def answer_syllabus(question: str, chunks: list[Chunk], settings: Settings) -> A
     return Answer(mode="structured", message="سرفصل این درس در اسناد فعال پیدا نشد.")
 
 
+LISTING = re.compile(r"(?:چه|کدام|کدوم) (?:درس|کلاس)|چی (?:ارائه|درس)|درسا|درس ?هایی|درس ?ها|کلاسا|کلاس ?هایی|چه چیزی ارائه")
+LIST_LIMIT = 15
+COMPARISON = re.compile(r"زودتر|دیرتر|تداخل|همزمان|قبل از|بعد از(?= [^ ]+ (?:هست|است|ه\b))")
+
+
+def list_offerings(question: str, chunks: list[Chunk]) -> Answer | None:
+    """List timetable rows filtered by teacher, room or weekday."""
+    if not LISTING.search(question) or re.search(r"دروس|الزامی|اختیاری|جبرانی|سرفصل", question):
+        return None
+    rows = []
+    for chunk in chunks:
+        for match, line in structured_rows(chunk):
+            fields = dict(part.split(" ", 1) for part in line.removesuffix(".").split("؛ ")[1:] if " " in part)
+            rows.append((chunk, line, match, fields))
+    teachers = {name.replace("دکتر", "").strip() for *_, fields in rows
+                for name in normalize(fields.get("مدرس", "")).split("+")}
+    teacher = next((name for name in sorted(teachers, key=len, reverse=True) if len(name) > 2
+                    and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", question)), None)
+    room = re.search(r"(?:کلاس|اتاق) (?:شماره )?(\d{1,3})(?!\d)", question)
+    days = weekdays(question)
+    if not (teacher or room or days):
+        return None
+    found = {}
+    for chunk, line, match, fields in rows:
+        if teacher and teacher not in normalize(fields.get("مدرس", "")):
+            continue
+        if room and normalize(fields.get("کلاس", "")) != room[1]:
+            continue
+        if days and not days & weekdays(normalize(fields.get("زمان", ""))):
+            continue
+        title, code, group = match.groups()
+        details = "؛ ".join(f"{label} {fields[label]}" for label in ("مدرس", "کلاس", "زمان") if label in fields)
+        name = line.split(" با کد درس", 1)[0].removeprefix("درس ")
+        found.setdefault((code, group), Citation(chunk, line, f"{name} (گروه {group}): {details}"))
+    if not found:
+        return Answer(mode="structured", message="در برنامهٔ فعال درسی با این مشخصات پیدا نشد.")
+    shown = tuple(found.values())[:LIST_LIMIT]
+    return Answer(shown, mode="structured", partial=len(found) > LIST_LIMIT,
+                  message=f"{len(found)} مورد پیدا شد و {len(shown)} مورد اول آمده است. استاد یا کلاس را هم بگویید.")
+
+
+def mentioned_courses(question: str, chunks: list[Chunk]) -> dict[str, str]:
+    """Return the codes and names of timetable courses named in the question."""
+    courses = {}
+    for chunk in chunks:
+        for match, _ in structured_rows(chunk):
+            title, code, _ = match.groups()
+            if code in question or next(title_spans(title, question), None):
+                courses[code] = title.split("(", 1)[0].strip() or code
+    return courses
+
+
 def answer_schedule_and_curriculum(question: str, chunks: list[Chunk], revision: int,
                                    selected_section: int | None, trace: AnswerTrace | None) -> Answer | None:
     parts = SCHEDULE_AND_CURRICULUM.split(normalize(question), maxsplit=1)
@@ -437,11 +493,19 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
            generate: LLM | None = None, *, retrieve: Retriever | None = None,
            fallback_on_model_error: bool = False, fallback_on_model_abstention: bool = False,
            trace: AnswerTrace | None = None,
-           section_clarification: SectionClarification | None = None) -> Answer:
+           section_clarification: SectionClarification | None = None,
+           previous_course: str | None = None) -> Answer:
     settings = kb.settings
     if not question.strip() or len(question) > settings.max_question_chars:
         raise ValueError(f"طول پرسش باید بین ۱ تا {settings.max_question_chars} نویسه باشد.")
+    if fixed := reply_without_search(question):
+        return Answer(mode="structured", message=fixed)
+    question = strip_politeness(question)
     plain_question = normalize(question)
+    if previous_course and FOLLOWUP.search(plain_question):
+        if not mentioned_courses(plain_question, kb.snapshot()[1]):
+            question = f"{question.rstrip(' ؟?')} درس {previous_course}"
+            plain_question = normalize(question)
     if INCOMPLETE_REQUEST.fullmatch(plain_question) or (question.rstrip().endswith("…") and len(tokens(question)) < 2):
         return Answer(followup="clarify", message="پرسش را با نام درس یا کدش کامل کنید تا بتوانم در اسناد دنبالش بگردم.")
     if PERSONAL_CONTACT.search(plain_question) and not re.search(r"\sو\s", plain_question):
@@ -455,7 +519,7 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
             return Answer(followup="clarify", message="برای مشخص شدن درس، نام درس را هم بفرستید.")
         if section_clarification.revision != revision:
             return Answer(followup="clarify", message="اسناد پس از پرسش قبلی تغییر کرده‌اند. پرسش کامل را دوباره بفرستید.")
-        selected_section = int(reply[1])
+        selected_section = SECTION_WORDS.get(reply[1]) or int(reply[1])
         if f"{selected_section:02d}" not in section_clarification.groups:
             return ask_for_section(section_clarification)
         question = section_clarification.question
@@ -472,7 +536,20 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
             return Answer(message="در اسناد موجود، شواهد کافی برای سال ورود و دامنهٔ مورد پرسش پیدا نشد.")
         return Answer(message="در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.")
     normalized_question = normalize(question)
-    chart_answer = list_courses(normalized_question, snapshot)
+    courses = mentioned_courses(normalized_question, snapshot)
+    chart_answer = list_courses(normalized_question.replace("اجباری", "الزامی"), snapshot)
+    if chart_answer is None and not courses:
+        chart_answer = list_offerings(normalized_question, snapshot)
+    if courses and selected_section is None:
+        rest = without_titles(normalized_question, snapshot)
+        for code in courses:
+            rest = rest.replace(code, " ")
+        words = [word for word in re.findall(r"[^\W\d_]+", rest) if word not in {"درس", "و", "یا", "رو", "را"}]
+        if len(words) <= 1 and not any(pattern.search(rest) for pattern, _ in SCHEDULE_FIELDS) \
+                and not TIMETABLE_FIELD.search(rest) and not SYLLABUS.search(rest) and not PREREQUISITE.search(rest):
+            name = "، ".join(courses.values())
+            return Answer(followup="clarify", course=next(iter(courses)) if len(courses) == 1 else None,
+                          message=f"دربارهٔ «{name}» چه می‌خواهید: استاد، زمان، کلاس یا امتحان؟")
     if chart_answer is None and SYLLABUS.search(normalized_question):
         chart_answer = answer_syllabus(normalized_question, snapshot, settings)
     if chart_answer is not None:
@@ -660,4 +737,14 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         result = direct_answer(question, chunks, settings, verified_scope_terms)
     if (result.citations or result.action == "clarify") and kb.index_revision() != revision:
         return Answer(message="اسناد هنگام پاسخ تغییر کردند. پرسش را دوباره بفرستید.")
+    if COMPARISON.search(normalized_question) and len(courses) < 2 and result.citations:
+        result = replace(result, partial=True,
+                         message="فقط یکی از درس‌ها را شناختم. نام کامل یا کد درس دوم را هم بفرستید.")
+    if len(courses) == 1:
+        result = replace(result, course=next(iter(courses)))
+    elif len(courses) > 1 and result.citations:
+        answered = {code for code in courses if any(code in citation.chunk.text and code in citation.quote
+                                                    for citation in result.citations)}
+        if absent := [name for code, name in courses.items() if code not in answered]:
+            result = replace(result, partial=True, message=f"برای «{'، '.join(absent)}» شاهد این پرسش پیدا نشد.")
     return result
