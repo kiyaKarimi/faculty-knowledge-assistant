@@ -24,6 +24,9 @@ st.markdown("""
     direction: rtl;
     text-align: right;
 }
+[data-testid="stMain"] :is([data-testid="stHeading"], [data-testid="stHeading"] *, [data-testid="stCaptionContainer"]) {
+    text-align: right;
+}
 [data-testid="stMain"] [data-testid="stText"] {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
@@ -42,6 +45,9 @@ if local_environment().get("FACULTY_DEMO_DATA") == "1":
 qa, admin, evaluation = st.tabs(["پرسش از اسناد", "مدیریت اسناد", "ارزیابی"])
 
 with qa:
+    empty_notice = st.empty()  # A fixed slot keeps the form's position stable once documents arrive.
+    if not kb.documents():
+        empty_notice.warning("پایگاه دانش خالی است. از تب مدیریت اسناد سند اضافه کنید یا دادهٔ نمونه را بارگذاری کنید.")
     try:
         generator = llm_from_env(kb.settings)
     except ValueError as exc:
@@ -208,9 +214,10 @@ with admin:
 with evaluation:
     st.subheader("آزمون کنارگذاشته‌شده")
     heldout_runs = {
-        "مجموعهٔ دوم · اجرای اول روی نسخهٔ نهایی": "heldout2-first-run.json",
-        "مجموعهٔ اول · اجرای اول پیش از اصلاح": "heldout-first-run.json",
-        "مجموعهٔ اول · پس از اصلاح (دیگر کور نیست)": "heldout-after-fixes.json",
+        "مجموعهٔ دوم · اجرای اول، کور": "heldout2-first-run.json",
+        "مجموعهٔ اول · اجرای اول، کور": "heldout-first-run.json",
+        "مجموعهٔ دوم · پس از اصلاح، غیرکور": "heldout2-after-fixes.json",
+        "مجموعهٔ اول · پس از اصلاح، غیرکور": "heldout-after-fixes.json",
     }
     chosen = st.selectbox("اجرای ثبت‌شده", list(heldout_runs))
     system_labels = {"plain_rag": "بازیابی و استخراج ساده", "full": "سامانهٔ کامل"}

@@ -120,3 +120,9 @@ def test_two_named_tracks_of_one_code_do_not_ask_for_a_group(tmp_path):
     result = answer(kb, "مدرس روش تحقیق مخابرات و روش تحقیق گرایش رباتیک چه کسانی هستند؟")
     assert result.action == "answer"
     assert "یکم" in result.text and "دوم" in result.text
+
+
+def test_silent_omission_is_reported_without_an_explicit_list_marker(kb):
+    result = answer(kb, "تاریخ امتحان ماشین الکتریکی و هندسه فضایی خیالی را بنویسید")
+    assert result.action == "partial"
+    assert answer(kb, "استاد و کلاس درس ماشین الکتریکی چیست؟").action == "answer"

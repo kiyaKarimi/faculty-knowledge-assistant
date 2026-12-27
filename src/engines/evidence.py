@@ -144,11 +144,16 @@ def extract_learning(question: str, chunks: list[Chunk]) -> Answer:
     seeks_calculation = bool(CALCULATION_QUESTION.search(question))
     best_score = (0, 0)
     best = None
+    vocabulary_of = {}
+    for chunk in chunks:
+        vocabulary_of.setdefault(chunk.source, set()).update(tokens(chunk.text))
     for chunk in chunks:
         if chunk.metadata.source_kind != "learning":
             continue
         chunk_words = set(tokens(chunk.text))
-        if (anchors and not anchors & chunk_words) or not designators <= chunk_words:
+        # A later paragraph may name only "extension M" and leave the architecture to the opening one.
+        named = chunk_words | (vocabulary_of[chunk.source] if designators and designators <= chunk_words else set())
+        if (anchors and not anchors & named) or not designators <= chunk_words:
             continue
         spread = Counter(word for sentence in evidence_sentences(chunk) for word in set(tokens(sentence)))
         for sentence in evidence_sentences(chunk):

@@ -43,11 +43,13 @@ AFTER_TITLE = set("""رو را ی که کی کیه کیست کیا کیان چی
 # Closed-class words that never start or end a course title, so either side of a title may hold them.
 FUNCTION_WORDS = set("""هر به تو توی داخل توسط ترتیب باید برم بره بریم برن میشه میشود میشن شود شه بود باشد باشه هستن هستش نیز فقط
 دقیقا حدودا یعنی مربوط متعلق راجع درمورد دنبال واسه برا بابت خود پس اگر اگه اما ولی ممنون مرسی تشکیل دکتر میخواستم میخوام
-میتونم میتوانم کنم بدانم پیدا بفرمایید چجوری چجوریه""".split())
+هستم هستیم نه غیر رو بردارم برداریم بنویسید بنویس بگید بگین میرم بچه بچه های محل بریم اسم اسمش پایانی جلسه میتونم میتوانم کنم بدانم پیدا بفرمایید چجوری چجوریه""".split())
 for adjacent in (BEFORE_TITLE, AFTER_TITLE):
     adjacent.update(FUNCTION_WORDS)
     adjacent.update(" ".join(WEEKDAYS).split())
     adjacent.update({"یک", "دو", "چهار", "پنج", "پایان", "میان", "ترم", "پایانترم", "میانترم"})
+QUESTION_WORDS = set("""کسی کسانی کدامند چنده شماره شمارش تاریخه استادی استادان مدرسان درسه درسی دروس دارند میدن میدهند
+میدهد میکند میکنند کنند کند تعداد نام معرفی ممنونم عنوان""".split())
 FIELDS = (
     (INSTRUCTOR, "مدرس"),
     (re.compile(r"اتاق|کلاس[^؟.!]*\b(?:کجاست|کجاس|چنده|چند است)|(?:کدام|کدوم) کلاس|چه کلاسی"), "کلاس"),
@@ -99,6 +101,17 @@ def exact_title_spans(title: str, query: str):
 
 def title_matches(title: str, query: str) -> bool:
     return next(title_spans(title, query), None) is not None
+
+
+def unrecognised_subject(query: str, chunks: list[Chunk]) -> bool:
+    """Whether a clause joined by «و» still names something after known titles and generic words are removed."""
+    known = BEFORE_TITLE | AFTER_TITLE | QUESTION_WORDS
+    rest = without_titles(query, chunks)
+    for clause in re.split(r"\s+و\s+", f" {rest} "):
+        words = [word for word in re.findall(r"[^\W\d_]+", clause) if len(word) > 2 and word not in known]
+        if len(words) >= 2 and " و " in f" {rest} ":
+            return True
+    return False
 
 
 def without_titles(query: str, chunks: list[Chunk]) -> str:

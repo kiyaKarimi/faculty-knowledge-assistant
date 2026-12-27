@@ -166,3 +166,15 @@ def test_streamlit_followup_keeps_the_cited_offering(tmp_path, monkeypatch):
     ask("قیمت دلار چنده؟")
     ask("کلاسش کجاست؟")
     assert not app.tabs[0].text
+
+
+def test_streamlit_warns_about_an_empty_base_and_shows_heldout_results(tmp_path, monkeypatch):
+    monkeypatch.setenv("FACULTY_DB", str(tmp_path / "empty.sqlite3"))
+    app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "ui/streamlit_app.py")).run()
+    assert not app.exception
+    assert any("خالی است" in warning.value for warning in app.warning)
+    run = next(box for box in app.selectbox if box.label == "اجرای ثبت‌شده")
+    for option in run.options:
+        run.set_value(option).run()
+        assert not app.exception
+        assert "سامانهٔ کامل" in app.table[0].value.to_string()
