@@ -1,0 +1,40 @@
+# Navy, research blue and gold on a neutral ground. Tokens for custom HTML are in src/presentation/theme.py.
+[server]
+enableStaticServing = true
+
+[theme]
+font = "Vazirmatn, Tahoma, sans-serif"
+headingFont = "Vazirmatn, Tahoma, sans-serif"
+baseFontSize = 16
+baseRadius = "10px"
+buttonRadius = "10px"
+showWidgetBorder = true
+
+[[theme.fontFaces]]
+family = "Vazirmatn"
+url = "app/static/Vazirmatn-Regular.ttf"
+weight = 400
+[[theme.fontFaces]]
+family = "Vazirmatn"
+url = "app/static/Vazirmatn-Medium.ttf"
+weight = 500
+[[theme.fontFaces]]
+family = "Vazirmatn"
+url = "app/static/Vazirmatn-Bold.ttf"
+weight = 700
+
+[theme.light]
+primaryColor = "#2563EB"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#0F172A"
+borderColor = "#CBD5E1"
+linkColor = "#1D4ED8"
+
+[theme.dark]
+primaryColor = "#3B6FE0"
+backgroundColor = "#0B1526"
+secondaryBackgroundColor = "#16233A"
+textColor = "#E6ECF5"
+borderColor = "#31435F"
+linkColor = "#8FB4FF"

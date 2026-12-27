@@ -1,6 +1,5 @@
 import json
 from hmac import compare_digest
-from html import escape
 
 import streamlit as st
 
@@ -8,6 +7,8 @@ from api.conversation import ask as ask_with_context
 from faculty_assistant.answering import llm_from_env
 from faculty_assistant.config import ROOT, load_embedding_settings, local_environment
 from faculty_assistant.storage import KnowledgeBase, SourceMetadata
+from presentation import theme
+from presentation.examples import example_questions
 
 SOURCE_KINDS = {
     "": "تشخیص خودکار یا متن عمومی",
@@ -17,36 +18,37 @@ SOURCE_KINDS = {
     "learning": "منبع آموزشی",
 }
 
-st.set_page_config(page_title="دستیار دانش دانشکده", page_icon="📚")
-st.markdown("""
-<style>
-[data-testid="stMain"] [data-testid="stMainBlockContainer"] {
-    direction: rtl;
-    text-align: right;
+st.set_page_config(page_title="دستیار دانش دانشکده", page_icon=":material/menu_book:", layout="wide")
+st.html(theme.stylesheet())
+
+STATUS = {
+    "answer": ("پاسخ با استناد", "good"),
+    "partial": ("پاسخ جزئی", "warn"),
+    "conflict": ("تعارض در اسناد", "bad"),
 }
-[data-testid="stMain"] :is([data-testid="stHeading"], [data-testid="stHeading"] *, [data-testid="stCaptionContainer"]) {
-    text-align: right;
-}
-[data-testid="stMain"] [data-testid="stText"] {
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-}
-[data-testid="stMain"] input, [data-testid="stMain"] textarea {
-    text-align: start;
-    unicode-bidi: plaintext;
-}
-</style>
-""", unsafe_allow_html=True)
+
+
+def choose_example(text: str) -> None:
+    st.session_state.question = text
+    st.session_state.ask_example = True
+
 
 kb = KnowledgeBase()
-st.title("دستیار دانش دانشکده")
+documents = kb.documents()
+st.html(theme.hero(
+    "دستیار دانش دانشکده",
+    "پاسخ دربارهٔ درس‌ها، استادان، برنامه و آیین‌نامه، همراه با شاهد از متن سند",
+    [f"{len(documents)} سند فعال"],
+))
 if local_environment().get("FACULTY_DEMO_DATA") == "1":
-    st.info("این نمونه با اسناد ساختگی اجرا می‌شود.")
-qa, admin, evaluation = st.tabs(["پرسش از اسناد", "مدیریت اسناد", "ارزیابی"])
+    st.info("این نمونه با اسناد ساختگی اجرا می‌شود.", icon=":material/science:")
+qa, admin, evaluation = st.tabs([
+    ":material/search: پرسش از اسناد", ":material/folder_open: مدیریت اسناد", ":material/analytics: ارزیابی",
+])
 
 with qa:
     empty_notice = st.empty()  # A fixed slot keeps the form's position stable once documents arrive.
-    if not kb.documents():
+    if not documents:
         empty_notice.warning("پایگاه دانش خالی است. از تب مدیریت اسناد سند اضافه کنید یا دادهٔ نمونه را بارگذاری کنید.")
     try:
         generator = llm_from_env(kb.settings)
@@ -56,7 +58,7 @@ with qa:
     st.caption("پاسخ‌گو: شواهد ساختاریافته و انتخاب شاهد با مدل زبانی" if generator
                else "پاسخ‌گو: گزیدهٔ مستقیم از سند")
     with st.form("ask"):
-        question = st.text_input("پرسش فارسی", max_chars=kb.settings.max_question_chars, placeholder="پیش‌نیاز یادگیری عمیق چیست؟")
+        question = st.text_input("پرسش فارسی", key="question", max_chars=kb.settings.max_question_chars, placeholder="پیش‌نیاز یادگیری عمیق چیست؟")
         labels = {"bm25": "BM25 · واژه‌ها", "char3": "شباهت سه‌حرفی", "fusion": "ادغام رتبهٔ واژه و سه‌حرفی"}
         try:
             if load_embedding_settings():
@@ -64,9 +66,17 @@ with qa:
         except ValueError as exc:
             st.error(str(exc))
         default = kb.settings.retrieval_method if kb.settings.retrieval_method in labels else "bm25"
-        method = st.selectbox("روش بازیابی", list(labels), index=list(labels).index(default), format_func=labels.__getitem__)
+        options, submit = st.columns([3, 1], vertical_alignment="bottom")
+        method = options.selectbox("روش بازیابی", list(labels), index=list(labels).index(default), format_func=labels.__getitem__)
         synthesize = st.checkbox("جمله‌بندی پاسخ با مدل و بررسی استناد هر گزاره") if generator else False
-        ask = st.form_submit_button("پاسخ را پیدا کن", type="primary")
+        ask = submit.form_submit_button("پاسخ را پیدا کن", type="primary", icon=":material/search:", width="stretch")
+    ask = st.session_state.pop("ask_example", False) or ask
+    if not ask and (examples := example_questions(kb.chunks())):
+        with st.container(key="examples"):
+            st.caption("نمونه پرسش از اسناد فعال")
+            for number, example in enumerate(examples):
+                st.button(example, key=f"example-{number}", on_click=choose_example, args=(example,),
+                          icon=":material/chat:", width="stretch")
     if ask:
         try:
             section_clarification = st.session_state.pop("section_clarification", None)
@@ -82,12 +92,15 @@ with qa:
             if result.notice:
                 st.warning(result.notice)
             if result.citations:
-                if result.mode == "generation":
-                    st.caption("پاسخ جمله‌بندی‌شده با استناد به گزیده‌ها")
-                if result.action == "conflict":
-                    st.warning(result.text)
-                else:
-                    st.text(result.text)
+                label, tone = STATUS.get(result.action, STATUS["answer"])
+                with st.container(border=True, key="answer"):
+                    st.html(theme.chips(theme.chip(label, tone), theme.chip(f"{len(result.citations)} استناد")))
+                    if result.mode == "generation":
+                        st.caption("متن را مدل زبانی با استناد به گزیده‌ها جمله‌بندی کرده است.")
+                    if result.action == "conflict":
+                        st.warning(result.text, icon=":material/warning:")
+                    else:
+                        st.text(result.text)
                 st.subheader("منابع")
                 for i, citation in enumerate(result.citations, start=1):
                     chunk = citation.chunk
@@ -115,15 +128,12 @@ with qa:
                             st.caption("دامنهٔ سند را ثبت‌کننده وارد کرده است.")
                         if citation.quote and citation.quote in chunk.text:
                             st.caption("عبارت پشتیبان در متن نمایه‌شده")
-                            st.html(
-                                '<div dir="auto" style="white-space:pre-wrap;overflow-wrap:anywhere">'
-                                f'<mark>{escape(citation.quote)}</mark></div>'
-                            )
+                            st.html(theme.quotation(citation.quote))
                         else:
                             st.caption("گزیدهٔ استناد")
                             st.text(citation.quote)
             else:
-                st.info(result.message)
+                st.info(result.message, icon=":material/info:")
         except (ValueError, RuntimeError) as exc:
             st.error(str(exc))
 
@@ -144,13 +154,16 @@ with admin:
         st.subheader("اسناد فعال")
         if docs:
             archived = kb.archived_versions()
+            rows = []
             for doc in docs.values():
-                details = [doc.source, doc.filename, f"نسخهٔ {doc.version}", doc.metadata.institution, doc.metadata.term]
+                details = [doc.filename, doc.metadata.institution, doc.metadata.term]
                 if doc.metadata.entry_years:
                     details.append(f"سال ورود {doc.metadata.entry_years}")
+                versions = [f"نسخهٔ {doc.version}"]
                 if doc.source in archived:
-                    details.append("بایگانی: نسخهٔ " + "، ".join(map(str, archived[doc.source])))
-                st.text(" · ".join(filter(None, details)))
+                    versions.append("بایگانی: نسخهٔ " + "، ".join(map(str, archived[doc.source])))
+                rows.append((doc.source, " · ".join(filter(None, details)), versions))
+            st.html(theme.document_list(rows))
         else:
             st.caption("هنوز سندی وارد نشده است.")
 
@@ -166,6 +179,8 @@ with admin:
                     target = st.selectbox("منبع و نسخه", [(doc.source, doc.version) for doc in docs.values()],
                                           index=None, format_func=lambda pair: f"{pair[0]} · نسخهٔ {pair[1]}")
                     confirmed = st.checkbox(f"عملیات «{action}» روی نسخهٔ انتخاب‌شده را تأیید می‌کنم.")
+                if action == "حذف":
+                    st.warning("حذف برگشت‌پذیر نیست و نسخه‌های بایگانی‌شدهٔ سند را هم پاک می‌کند.", icon=":material/warning:")
                 if action != "حذف":
                     upload = st.file_uploader("فایل سند", type=["pdf", "txt", "md", "markdown"], max_upload_size=kb.settings.max_file_mib)
                     reviewed = st.checkbox("مأخذ و محتوای این نسخه را بررسی کرده‌ام و انتشار آن را تأیید می‌کنم.")
@@ -176,7 +191,7 @@ with admin:
                         entry_years = st.text_input("سال‌های ورود", placeholder="۱۴۰۳، ۱۴۰۴", max_chars=100)
                         source_kind = st.selectbox("نوع سند", list(SOURCE_KINDS), format_func=SOURCE_KINDS.__getitem__)
                         st.caption("اگر دامنه را دستی وارد می‌کنید، هنگام جایگزینی مقادیر معتبر نسخهٔ تازه را دوباره ثبت کنید.")
-                save = st.form_submit_button(action)
+                save = st.form_submit_button(action, type="primary")
             if save:
                 warnings = []
                 try:
@@ -240,7 +255,21 @@ with evaluation:
         st.info("خروجی آزمون کنارگذاشته‌شده در دسترس نیست.")
     else:
         st.caption("سؤال‌ها را یک عامل هوش مصنوعیِ جدا، بدون دیدن کد و سؤال‌های توسعه نوشته است. برچسب‌ها بازبین انسانی ندارند.")
-        st.table(comparison)
+        best = {system: max((data[system]["summary"] for data in heldout.values()), key=lambda item: item["passed"])
+                for system in system_labels}
+        st.html(theme.tiles([
+            (f'{best["full"]["passed"]} / {best["full"]["questions"]}', "پاسخ درست سامانهٔ کامل، بهترین بازیاب"),
+            (f'{best["plain_rag"]["passed"]} / {best["plain_rag"]["questions"]}', "پاسخ درست استخراج ساده، بهترین بازیاب"),
+            (best["full"]["correct_abstentions"].replace("/", " / "), "خودداری درست سامانهٔ کامل"),
+        ]))
+        st.html(theme.paired_bars(
+            "تعداد پاسخ درست با استناد درست",
+            [(system_labels["full"], "series-full"), (system_labels["plain_rag"], "series-plain")],
+            [(name, [(data[system]["summary"]["passed"], data[system]["summary"]["questions"]) for system in ("full", "plain_rag")])
+             for name, data in heldout.items()],
+        ))
+        with st.expander("جدول کامل معیارها"):
+            st.table(comparison)
         failed_method = st.selectbox("بازیاب برای مرور خطاها", list(heldout), key="heldout_method")
         failures = [case for case in heldout[failed_method]["full"]["cases"] if not case["passed"]]
         st.caption(f"خطاهای سامانهٔ کامل · {len(failures)} مورد")

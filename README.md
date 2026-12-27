@@ -16,6 +16,8 @@ python -m streamlit run ui/streamlit_app.py
 
 The example corpus is fictional. Copy [.env.example](.env.example) to `.env` and set `FACULTY_ADMIN_PASSWORD` to enable document management. An authenticated administrator must confirm the source and contents of each new version. Set `FACULTY_DB` for a separate database. Configuration defaults are in [configs/default.yaml](configs/default.yaml).
 
+Run Streamlit from the repository root so it loads `.streamlit/config.toml` and the bundled Vazirmatn font. The interface follows the browser's light or dark setting and works offline. [Design system](docs/DESIGN_SYSTEM_FA.md)
+
 ## Optional model and sources
 
 For Qwen2.5 3B Instruct or an API, set `LLM_BASE_URL` and `LLM_MODEL`, and `LLM_API_KEY` when required. Enable the synthesis checkbox in Streamlit to generate short Persian claims, each with a verified evidence identifier. Invalid generated claims are withheld or replaced by extractive evidence in the UI. Local endpoints incur no API charges. Remote services receive the question and excerpts and can charge according to their terms. [Local Qwen and E5 setup](docs/CONFIGURATION_AND_BEHAVIOUR.md)

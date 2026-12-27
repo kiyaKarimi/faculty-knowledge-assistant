@@ -178,3 +178,37 @@ def test_streamlit_warns_about_an_empty_base_and_shows_heldout_results(tmp_path,
         run.set_value(option).run()
         assert not app.exception
         assert "سامانهٔ کامل" in app.table[0].value.to_string()
+
+
+def test_example_question_button_asks_a_question_the_documents_answer(tmp_path, monkeypatch):
+    db = tmp_path / "examples.sqlite3"
+    seed(KnowledgeBase(db))
+    monkeypatch.setenv("FACULTY_DB", str(db))
+    for name in ("LLM_BASE_URL", "LLM_MODEL"):
+        monkeypatch.delenv(name, raising=False)
+    path = str(Path(__file__).resolve().parents[1] / "ui/streamlit_app.py")
+    count = sum((button.key or "").startswith("example-") for button in AppTest.from_file(path).run().button)
+    assert count
+    for number in range(count):
+        app = AppTest.from_file(path).run()
+        label = app.button(key=f"example-{number}").label
+        app.button(key=f"example-{number}").click().run()
+        assert not app.exception
+        assert app.text_input[0].value == label
+        assert any("پاسخ با استناد" in item.proto.body for item in app.get("html"))
+
+
+def test_theme_text_colours_meet_contrast():
+    from presentation.theme import TOKENS
+
+    def luminance(value):
+        parts = [int(value[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = [part / 12.92 if part <= 0.04045 else ((part + 0.055) / 1.055) ** 2.4 for part in parts]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+    pairs = [("ink", "surface"), ("ink", "sunken"), ("muted", "surface"), ("on-brand", "brand"), ("on-brand-muted", "brand"),
+             ("on-mark", "mark"), ("good", "good-soft"), ("warn", "warn-soft"), ("bad", "bad-soft")]
+    for tokens in TOKENS.values():
+        for text, ground in pairs:
+            low, high = sorted((luminance(tokens[text]), luminance(tokens[ground])))
+            assert (high + 0.05) / (low + 0.05) >= 4.5, (text, ground)
