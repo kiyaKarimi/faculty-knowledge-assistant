@@ -18,12 +18,18 @@ SOURCE_KINDS = {
 st.set_page_config(page_title="دستیار دانش دانشکده", page_icon="📚")
 st.markdown("""
 <style>
-main .stMarkdown, main label, main .stAlert, main .stCaption {
+[data-testid="stMain"] [data-testid="stMainBlockContainer"] {
     direction: rtl;
     text-align: right;
 }
-main h1, main h2 { direction: rtl; text-align: right; }
-main input, main textarea { direction: auto; }
+[data-testid="stMain"] [data-testid="stText"] {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+[data-testid="stMain"] input, [data-testid="stMain"] textarea {
+    text-align: start;
+    unicode-bidi: plaintext;
+}
 </style>
 """, unsafe_allow_html=True)
 
