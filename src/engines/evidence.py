@@ -1,4 +1,5 @@
 """Select and verify document excerpts before presenting them as evidence."""
+from collections import Counter
 import re
 
 from core.answers import Answer, Citation
@@ -134,7 +135,12 @@ def extract_learning(question: str, chunks: list[Chunk]) -> Answer:
     """Select a sentence from the referenced technical topic."""
     words = set(tokens(question))
     anchors = {word for word in words if re.fullmatch(r"[a-z][a-z0-9-]+", word)}
-    concepts = words - anchors - {"مدل", "چیست", "چطور", "میکند", "کند", "نگاه", "انجام", "کاری"}
+    # "Extension F" must not be answered from a passage about extension M.
+    designators = {word for word in words if re.fullmatch(r"[a-z]", word)}
+    # «افزونهٔ M معماری RISC-V» names the topic. Only the other words can choose between its sentences.
+    ordered = tokens(question)
+    naming = {word for word, following in zip(ordered, ordered[1:]) if following in anchors | designators}
+    concepts = words - designators - naming - anchors - {"مدل", "چیست", "چطور", "میکند", "کند", "نگاه", "انجام", "کاری"}
     seeks_calculation = bool(CALCULATION_QUESTION.search(question))
     best_score = (0, 0)
     best = None
@@ -142,8 +148,9 @@ def extract_learning(question: str, chunks: list[Chunk]) -> Answer:
         if chunk.metadata.source_kind != "learning":
             continue
         chunk_words = set(tokens(chunk.text))
-        if anchors and not anchors & chunk_words:
+        if (anchors and not anchors & chunk_words) or not designators <= chunk_words:
             continue
+        spread = Counter(word for sentence in evidence_sentences(chunk) for word in set(tokens(sentence)))
         for sentence in evidence_sentences(chunk):
             sentence_tokens = tokens(sentence)
             vocabulary = set(sentence_tokens)
@@ -152,10 +159,13 @@ def extract_learning(question: str, chunks: list[Chunk]) -> Answer:
                     word.removesuffix("ی") in vocabulary
                     or any(word + suffix in vocabulary for suffix in ("ی", "ها", "های"))
                 ))
-            count = sum(matches(word) for word in concepts)
+            matched = [word for word in concepts if matches(word)]
+            count = len(matched)
+            # Words that single out one sentence decide between neighbours sharing the topic.
+            distinct = sum(1 / max(spread[word], 1) for word in matched)
             if seeks_calculation and anchors & vocabulary and CALCULATIONS & vocabulary:
                 count += 1
-            score = (count, int(bool(anchors & set(sentence_tokens[:3]))))
+            score = (distinct + int(seeks_calculation and count > len(matched)), int(bool(anchors & set(sentence_tokens[:3]))))
             if count >= (1 if anchors else 2) and score > best_score:
                 best_score = score
                 best = Citation(chunk, sentence)

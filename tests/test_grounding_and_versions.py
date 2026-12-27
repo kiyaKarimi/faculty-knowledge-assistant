@@ -79,3 +79,44 @@ def test_fusion_ranks_a_misspelled_title_and_rejects_unknown_methods(kb):
     assert rank("مدارمجتمع آزمایشی", kb.chunks(), "fusion")
     with pytest.raises(ValueError):
         rank("مدار", kb.chunks(), "unknown")
+
+
+def test_dropped_conjunction_and_function_words_still_match_the_title(tmp_path):
+    kb = KnowledgeBase(tmp_path / "titles.sqlite3")
+    kb.put("برنامه", "s.md", ROW.format(title="خودروهای برقی و ترکیبی", code="8100003", teacher="راننده", extra="").encode(),
+           metadata=SCHEDULE)
+    assert "کلاس 201" in answer(kb, "برا خودروهای برقی ترکیبی باید برم کدوم کلاس؟").text
+    assert "راننده" in answer(kb, "درس خودروهای برقی و ترکیبی توسط کدام استاد تدریس می‌شود؟").text
+    assert not answer(kb, "مدرس خودروهای برقی و ترکیبی کوانتومی کیست؟").citations
+
+
+def test_code_lookup_works_both_ways_with_one_citation(kb):
+    for question in ("کد درس ماشین الکتریکی را می‌خواستم", "کد 8100001 مربوط به کدام درس است؟"):
+        result = answer(kb, question)
+        assert "ماشین الکتریکی" in result.text and "8100001" in result.text
+        assert len(result.citations) == 1
+
+
+def test_unrecognised_second_course_is_reported(kb):
+    result = answer(kb, "ماشین الکتریکی و فیزیک خیالی به ترتیب در کدام کلاس برگزار می‌شوند؟")
+    assert result.action == "partial"
+    assert "یکی از درس‌ها" in result.message
+
+
+def test_technical_question_needs_the_named_extension_and_the_closest_sentence(tmp_path):
+    kb = KnowledgeBase(tmp_path / "learning.sqlite3")
+    text = ("در افزونهٔ M معماری RISC-V، دستور MUL بخش پایین حاصل ضرب را برمی‌گرداند. "
+            "MULH بخش بالای حاصل ضرب علامت‌دار و MULHU بخش بالای حاصل ضرب بدون علامت را برمی‌گرداند.")
+    kb.put("riscv", "m.md", text.encode(), metadata=SourceMetadata(source_kind="learning"))
+    assert "MULHU" in answer(kb, "در افزونهٔ M معماری RISC-V کدام دستور بخش بالای حاصل‌ضرب بدون علامت را می‌دهد؟").text
+    assert not answer(kb, "در افزونهٔ F معماری RISC-V چند ثبات ممیز شناور هست؟").citations
+
+
+def test_two_named_tracks_of_one_code_do_not_ask_for_a_group(tmp_path):
+    kb = KnowledgeBase(tmp_path / "tracks.sqlite3")
+    rows = [ROW.format(title=f"روش تحقیق گرایش {track}", code="8100004", teacher=teacher, extra="").replace("گروه 01", f"گروه {group}")
+            for track, teacher, group in (("مخابرات", "یکم", "01"), ("رباتیک", "دوم", "02"))]
+    kb.put("برنامه", "s.md", "\n\n".join(rows).encode(), metadata=SCHEDULE)
+    result = answer(kb, "مدرس روش تحقیق مخابرات و روش تحقیق گرایش رباتیک چه کسانی هستند؟")
+    assert result.action == "answer"
+    assert "یکم" in result.text and "دوم" in result.text

@@ -15,6 +15,7 @@ WEEKDAY = re.compile(r"\b(?:یک ?شنبه|دو ?شنبه|سه ?شنبه|چها�
 CLASS_LINE = re.compile(rf"^کلاس درس (.+?)\s+{WEEKDAY.pattern}\s+ساعت\s+\d")
 INSTRUCTOR_LINE = re.compile(r"^مدرس درس (.+?)[،,]\s*دکتر\s+\S")
 ROOM_EVIDENCE = re.compile(r"\b(?:اتاق\s+\S+|کلاس\s+\d+)")
+CODE_REQUEST = re.compile(r"\bکد(?:ش|شو| درس)?\b|(?:کدام|کدوم|چه) درس")
 PRIVATE = re.compile(r"ایمیل|پست الکترونیکی|شماره تماس|شماره (?:موبایل|تلفن)|موبایل شخصی|نشانی خصوصی")
 PREREQUISITE = re.compile(r"پیش ?نیاز|هم ?نیاز")
 UNSUPPORTED = re.compile(r"آیین نامه|منبع رسمی|رفرنس|تکلیف|سرفصل")
@@ -39,7 +40,12 @@ AFTER_TITLE = set("""رو را ی که کی کیه کیست کیا کیان چی
 گروه استاد استادش مدرس امتحان کلاس ساعت زمان تاریخ اتاق اتاقش اتاقم واحد چند چنده پیش پیشنیاز هم همنیاز نیمسال ترم طبق می برگزار
 درس تدریس ارائه ارایه روز روزهای هفته سرفصل مباحث چارت برنامه ظرفیت داره دارد دارند یا گرایش چطور چگونه مال برای
 دانشگاه دانشکده مقطع ارشد دکتری رشته این آن همین همون میخوام میخواهم میخواستم لطفاً قبل بعد همزمان همزمانن همزمانه زودتر زودتره دیرتر دیرتره تداخل دارن کدومه کدامه باهم اول روزایی روزاییه ساعتا ساعتی تاریخش استادیه امسال فعلی جدید الان ازمون امتحانش کلاسش کلاسم استادمون استادشون چیکار بگو لطفا شامل میده میدهد مهر بهمن گروهه کتبی کتبیه شفاهی حضوری چیاست""".split())
+# Closed-class words that never start or end a course title, so either side of a title may hold them.
+FUNCTION_WORDS = set("""هر به تو توی داخل توسط ترتیب باید برم بره بریم برن میشه میشود میشن شود شه بود باشد باشه هستن هستش نیز فقط
+دقیقا حدودا یعنی مربوط متعلق راجع درمورد دنبال واسه برا بابت خود پس اگر اگه اما ولی ممنون مرسی تشکیل دکتر میخواستم میخوام
+میتونم میتوانم کنم بدانم پیدا بفرمایید چجوری چجوریه""".split())
 for adjacent in (BEFORE_TITLE, AFTER_TITLE):
+    adjacent.update(FUNCTION_WORDS)
     adjacent.update(" ".join(WEEKDAYS).split())
     adjacent.update({"یک", "دو", "چهار", "پنج", "پایان", "میان", "ترم", "پایانترم", "میانترم"})
 FIELDS = (
@@ -71,7 +77,14 @@ def title_spans(title: str, query: str):
 def exact_title_spans(title: str, query: str):
     title = title.translate(TITLE_LETTERS)
     query = query.translate(TITLE_LETTERS)
-    pattern = r"\s*".join(map(re.escape, "".join(title.split())))
+    words = title.split()
+    optional = {"و": r"(?:و\s*)?", "گرایش": r"(?:(?:در\s*)?گرایش\s*)?"}
+    # Readers drop the conjunction or the word «گرایش», and join or split words freely.
+    pattern = "".join(
+        optional[word] if word in optional and 0 < position < len(words) - 1
+        else r"\s*".join(map(re.escape, word)) + ("" if position == len(words) - 1 else r"\s*")
+        for position, word in enumerate(words)
+    )
     if not pattern:
         return
     for match in re.finditer(rf"(?<!\w){pattern}(?:\s?ه(?=[\s؟?.!]*$))?(?!\w)", query):
@@ -137,7 +150,8 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
         requested.discard("کلاس")
     if "امتحان طبق جدول" in requested and not re.search(r"زمان کلاس|ساعت کلاس|روز کلاس", intent):
         requested.discard("زمان")
-    if not requested:
+    asks_code = not requested and bool(CODE_REQUEST.search(intent))
+    if not requested and not asks_code:
         return None
     sections = {int(group) if group.isdecimal() else GROUP_NUMBERS[group]
                 for match in SECTIONS.finditer(query) for group in re.findall(rf"\b(?:{GROUP_VALUE})\b", match[1])}
@@ -161,6 +175,11 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
             if not (contains(code, query) or (title != "عنوان نامشخص" and title_matches(title, query))):
                 continue
             matched_course = True
+            if asks_code:
+                if code not in course_codes:
+                    course_codes.add(code)
+                    results.append((chunk, line, line.split("؛", 1)[0].rstrip(".") + "."))
+                continue
             if sections and (not group.isdigit() or int(group) not in sections):
                 continue
             fields = normalize(line).split("؛ ")[1:]
@@ -196,7 +215,7 @@ def evidence_for_structured_schedule(question: str, chunks: list[Chunk],
                     period_values.setdefault((context[0], code, label), {}).setdefault(period, set()).add(value)
                 if group.isdigit():
                     observed_sections.add(int(group))
-                    section_values.setdefault((code, label), {}).setdefault(group, set()).add(value)
+                    section_values.setdefault((code, title, label), {}).setdefault(group, set()).add(value)
             key = (context[:4], *available.items())
             if key not in seen:
                 seen.add(key)

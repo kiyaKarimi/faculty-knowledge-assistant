@@ -211,6 +211,7 @@ def answer_syllabus(question: str, chunks: list[Chunk], settings: Settings) -> A
 
 LISTING = re.compile(r"(?:چه|کدام|کدوم) (?:درس|کلاس)|چی (?:ارائه|درس)|درسا|درس ?هایی|درس ?ها|کلاسا|کلاس ?هایی|چه چیزی ارائه")
 LIST_LIMIT = 15
+SEVERAL_SUBJECTS = re.compile(r"به ?ترتیب|هر ?(?:کدام|کدوم|یک)\b")
 COMPARISON = re.compile(r"زودتر|دیرتر|تداخل|همزمان|قبل از|بعد از(?= [^ ]+ (?:هست|است|ه\b))")
 
 
@@ -717,6 +718,10 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
     if COMPARISON.search(normalized_question) and len(courses) < 2 and result.citations:
         result = replace(result, partial=True,
                          message="فقط یکی از درس‌ها را شناختم. نام کامل یا کد درس دوم را هم بفرستید.")
+    if (SEVERAL_SUBJECTS.search(normalized_question) and re.search(r"\sو\s", normalized_question)
+            and result.action == "answer" and result.mode == "structured" and len(result.citations) == 1):
+        result = replace(result, partial=True,
+                         message="فقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.")
     if len(courses) == 1:
         result = replace(result, course=next(iter(courses)))
     elif len(courses) > 1 and result.citations:
