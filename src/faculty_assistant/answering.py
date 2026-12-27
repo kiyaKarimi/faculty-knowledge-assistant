@@ -5,8 +5,9 @@ import re
 from time import monotonic
 from urllib import error, request
 
-from .conversation import FOLLOWUP, reply_without_search, strip_politeness
+from .conversation import FOLLOWUP, canonicalize_question, reply_without_search, strip_politeness
 from .config import Settings, load_model_settings, load_settings
+from .course_matching import MIN_LEAD, rank_course_titles, word_score
 from .curriculum import CURRICULUM_FIELDS, CURRICULUM_ROW, match_curriculum
 from .embeddings import hybrid_retriever
 from .interfaces import LLM, Retriever
@@ -81,6 +82,7 @@ SYLLABUS_WORDS = re.compile(r"\b(?:تو|توی|چی یاد می ?(?:دن|ده|د
 SYLLABUS = re.compile(r"سرفصل|سر فصل|مباحث درس|چی یاد می ?(?:دن|ده|دهند)")
 CHART_ROW = re.compile(r"^درس ([^؛]+)؛ تعداد واحد (\d+)؛.*?دسته ([^؛.]+)")
 OFFERING_FIELD = re.compile(r"استاد|مدرس|تدریس|(?:درس|ارائه) ?می ?(?:ده|دهد)|(?:ساعت|روز|تاریخ|اتاق|زمان) (?:کلاس|امتحان)|کلاس [^؟]*(?:کجاست|کجاس)")
+COURSE_CODE = re.compile(r"\b\d{7,9}\b")
 GENERIC_SUBJECT = set("دوره مقطع ارشد دکتری کارشناسی دانشگاه دانشکده رشته گرایش درس چقدر چیه کیه هست".split())
 CONVERSATIONAL_FILLER = set("رو میشه میشود دارم داریم دارین میخوام میخواستم وقت لطفا بگو داد بگیرم چجوری".split())
 INCOMPLETE_REQUEST = re.compile(
@@ -449,6 +451,19 @@ def mentioned_courses(question: str, chunks: list[Chunk]) -> dict[str, str]:
     return courses
 
 
+def repair_timetable_field(question: str) -> str:
+    """Repair a leading field word when the rest reads as a timetable question."""
+    first = re.match(r"[a-z]+|[^\W\d_]+", question)
+    if not first or not re.search(r"کجا|کیه|کیست|کی\b|چنده|چه روز|چه زمانی", question[first.end():]):
+        return question
+    fields = ("کلاس", "استاد", "مدرس", "امتحان", "اتاق", "ساعت")
+    scores = sorted(((word_score(first[0], field), field) for field in fields), reverse=True)
+    score, field = scores[0]
+    if score >= 0.75 and score - scores[1][0] >= MIN_LEAD:
+        return field + question[first.end():]
+    return question
+
+
 def answer_schedule_and_curriculum(question: str, chunks: list[Chunk], revision: int,
                                    selected_section: int | None, trace: AnswerTrace | None) -> Answer | None:
     parts = SCHEDULE_AND_CURRICULUM.split(normalize(question), maxsplit=1)
@@ -500,7 +515,7 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         raise ValueError(f"طول پرسش باید بین ۱ تا {settings.max_question_chars} نویسه باشد.")
     if fixed := reply_without_search(question):
         return Answer(mode="structured", message=fixed)
-    question = strip_politeness(question)
+    question = strip_politeness(canonicalize_question(question))
     plain_question = normalize(question)
     if previous_course and FOLLOWUP.search(plain_question):
         if not mentioned_courses(plain_question, kb.snapshot()[1]):
@@ -527,6 +542,7 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         if kb.index_revision() != revision:
             return Answer(message="اسناد هنگام پاسخ تغییر کردند. پرسش را دوباره بفرستید.")
         return joint
+    all_chunks = snapshot
     snapshot, scope_missing, verified_scope_terms = academic_scope(question, snapshot)
     if trace is not None:
         trace.scoped_chunk_ids = [chunk.id for chunk in snapshot]
@@ -537,6 +553,27 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         return Answer(message="در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.")
     normalized_question = normalize(question)
     courses = mentioned_courses(normalized_question, snapshot)
+    if selected_section is None and not any(pattern.search(normalized_question) for pattern in (
+            REGULATION_TOPIC, CURRICULUM_REQUEST, UNSUPPORTED, COMPARISON)):
+        has_field = any(pattern.search(normalized_question) for pattern in (TIMETABLE_FIELD, OFFERING_FIELD, EXAM))
+        candidate_query = normalized_question if has_field else repair_timetable_field(normalized_question)
+        if candidate_query != normalized_question and (corrected := mentioned_courses(candidate_query, snapshot)):
+            question = normalized_question = candidate_query
+            courses = corrected
+        elif not courses and not COURSE_CODE.search(candidate_query) and (has_field or candidate_query != normalized_question):
+            titles = {match[1].split("(", 1)[0].strip()
+                      for chunk in snapshot for match, _ in structured_rows(chunk) if match[1] != "عنوان نامشخص"}
+            known_elsewhere = len(all_chunks) != len(snapshot) and mentioned_courses(candidate_query, all_chunks)
+            suggestions = [] if known_elsewhere else rank_course_titles(candidate_query, titles)
+            if suggestions:
+                first = suggestions[0]
+                close = [item.title for item in suggestions if first.score - item.score < MIN_LEAD]
+                if len(close) > 1:
+                    return Answer(followup="clarify", message=f"منظورتان کدام درس است؟ {'، '.join(close[:3])}؟")
+                question = normalized_question = first.question
+                courses = mentioned_courses(normalized_question, snapshot)
+            elif candidate_query != normalized_question:
+                return Answer(message="نام درس را در برنامه‌های فعال پیدا نکردم. نام کامل یا کدش را بفرستید.")
     chart_answer = list_courses(normalized_question.replace("اجباری", "الزامی"), snapshot)
     if chart_answer is None and not courses:
         chart_answer = list_offerings(normalized_question, snapshot)

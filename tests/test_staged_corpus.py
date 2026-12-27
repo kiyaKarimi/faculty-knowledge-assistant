@@ -58,11 +58,49 @@ def test_staged_schedule_answers_all_requested_fields_from_one_row(tmp_path):
     partial = answer(kb, "استاد و پیش‌نیاز پردازش زبان طبیعی چیست؟")
     assert "دکتر فیلی" in partial.text and partial.partial
 
+    for query, fact in (
+        ("کلاص پردازش زبان طبیعی کجاست؟", "کلاس 219"),
+        ("salam, kelas NLP kojast?", "کلاس 219"),
+        ("ostad pardazesh zaban tabiei kie?", "مدرس دکتر فیلی"),
+        ("ostad pardaezsh zaban tabiei kie?", "مدرس دکتر فیلی"),
+        ("کلاسس پردازث زبون طبیهی کجاست؟", "کلاس 219"),
+        ("Where is the pardazesh zaban tabiei class?", "کلاس 219"),
+        ("emtehane nlp keye?", "05/10/28 صبح"),
+        ("امتحان ان ال پی کیه؟", "05/10/28 صبح"),
+    ):
+        reply = answer(kb, query, retrieve=unused_retriever)
+        assert reply.action == "answer" and fact in reply.text
+        assert {ref.chunk.source for ref in reply.citations} == {"ut-4051-stage-p05"}
+        if fact == "کلاس 219":
+            assert "امتحان طبق جدول" not in reply.text
+    assert not answer(kb, "کلاص حقوق مدنی کجاست؟").citations
+    assert not answer(kb, "استاد پردازش زبان انگلیسی کیه؟").citations
+    assert not answer(kb, "کلاس پردازث زبام طبیهی گروه ۹۹ کجاست؟").citations
+    assert not answer(kb, "کلاس پردازث زبام طبیهی دانشگاه شریف کجاست؟").citations
+    assert not answer(kb, "کلاس پردازث زبام طبیهی با کد درس ۹۹۹۹۹۹۹ کجاست؟").citations
+
     kb.put("نمونهٔ ساختگی سرفصل", "syllabus.txt",
            "در نمونهٔ ساختگی سرفصل پردازش زبان طبیعی، مدل‌سازی زبانی و برچسب‌گذاری واژگان آمده است.".encode())
     syllabus = answer(kb, "سرفصل پردازش زبان طبیعی چیست؟")
     assert "مدل‌سازی زبانی" in syllabus.text
     assert {citation.chunk.source for citation in syllabus.citations} == {"نمونهٔ ساختگی سرفصل"}
+
+
+def test_fuzzy_title_matches_new_courses_and_asks_about_near_ties(tmp_path):
+    kb = KnowledgeBase(tmp_path / "new-titles.sqlite3")
+    meta = SourceMetadata(source_kind="schedule")
+    kb.put("جدول آزمایشی", "schedule.txt", (
+        "درس تحلیل الگوریتم با کد درس 8109001 و گروه 01؛ کلاس 212.\n"
+        "درس تحلیل الگوریتمی با کد درس 8109002 و گروه 01؛ کلاس 214.\n"
+        "درس طراحی پایگاه داده با کد درس 8109003 و گروه 01؛ کلاس 216."
+    ).encode(), metadata=meta)
+    mixed = answer(kb, "Where is the tarahi paygah داده class?")
+    assert mixed.action == "answer" and "کلاس 216" in mixed.text
+    ambiguous = answer(kb, "کلاس تحلیل الگوریتن کجاست؟")
+    assert ambiguous.action == "clarify" and not ambiguous.citations
+    assert "تحلیل الگوریتم،" in ambiguous.text and "تحلیل الگوریتمی" in ambiguous.text
+    exact = answer(kb, "کلاس تحلیل الگوریتم کجاست؟")
+    assert exact.action == "answer" and "کلاس 212" in exact.text
 
 
 def test_staged_regulation_retains_scope_and_original_page(tmp_path):
@@ -77,6 +115,9 @@ def test_staged_regulation_retains_scope_and_original_page(tmp_path):
     appeal = answer(kb, "مهلت اعتراض نمره در دانشگاه تهران چقدر است؟")
     assert "استاد هنگام ثبت نمره بازهٔ بازبینی را در سامانه مشخص می‌کند" in appeal.text
     assert "تاریخ ثابتی" in appeal.text and appeal.citations[0].chunk.page == 4
+    informal = answer(kb, "به نمرم اعتراض دارم")
+    assert informal.action == "answer" and "سامانهٔ جامع آموزش" in informal.text
+    assert informal.citations[0].chunk.page == 4
     assert not answer(kb, "مهلت حذف اضطراری کارشناسی ارشد دانشگاه صنعتی شریف چقدر است؟").citations
 
     def unexpected_generate(prompt):

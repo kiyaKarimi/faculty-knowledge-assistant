@@ -18,6 +18,28 @@ EXAM_CONTENT = re.compile(r"(?:منابع|منبع|رفرنس|کتاب|جزوه)
 CALENDAR = re.compile(r"انتخاب واحد(?: ترم(?: بعد| جدید)?)? (?:کی|چه زمانی)|(?:امتحان(?:ات| ?ها)(?:ی پایان ?ترم)?|انتخاب واحد|کلاس ?ها)\s*(?:از )?(?:کی|چه تاریخی|چه زمانی)\s*(?:شروع|است|هست)|"
                       r"(?:امتحانات|انتخاب واحد)\s*(?:از )?کیه?\b|(?:کی|چه تاریخی) (?:امتحانات|انتخاب واحد) شروع")
 FOLLOWUP = re.compile(r"\b(?:کلاسش|اتاقش|امتحانش|استادش|مدرسش|ساعتش|زمانش|واحدش|تاریخش|گروهش)\b")
+CLASS_TYPO = re.compile(r"\b(?:کلاص|کالس)(?=ش?\b)")
+FINGLISH_WORDS = {
+    "salam": "سلام", "lotfan": "لطفا",
+    "kelas": "کلاس", "kelase": "کلاس", "class": "کلاس", "kelasesh": "کلاسش",
+    "ostad": "استاد", "ostade": "استاد", "ostadesh": "استادش",
+    "emtehan": "امتحان", "emtehane": "امتحان", "emtehanesh": "امتحانش",
+    "otagh": "اتاق", "saat": "ساعت", "grooh": "گروه", "goruh": "گروه",
+    "kojast": "کجاست", "kojas": "کجاست", "koja": "کجاست", "kie": "کیه",
+    "kiye": "کیه", "ki": "کی", "key": "کی", "keye": "کیه", "chande": "چنده",
+}
+FINGLISH_INTENT = re.compile(
+    r"\b(?:kelase?s?h?|class|ostade?s?h?|emtehane?s?h?|otagh|saat)\b"
+)
+ENGLISH_TIMETABLE = (
+    (re.compile(r"^who teaches (.+?)[?.!]*$"), r"استاد \1 کیه؟"),
+    (re.compile(r"^where is (?:the )?(.+?) class[?.!]*$"), r"کلاس \1 کجاست؟"),
+    (re.compile(r"^when is (?:the )?(.+?) exam[?.!]*$"), r"امتحان \1 کیه؟"),
+)
+NLP_ALIAS = re.compile(r"\b(?:nlp|[اآ]ن ال پی)\b")
+COURSE_CONTEXT = re.compile(r"درس|کلاس|استاد|مدرس|امتحان|آزمون|سرفصل|اتاق|گروه|ساعت|واحد|پیش ?نیاز|چارت")
+APPEAL_COMPLAINT = re.compile(r"\b(?:به|از) نمر(?:ه ?ام|ه ?م|م|ه) اعتراض(?:ی)? دارم\b")
+APPEAL_OTHER_DETAIL = re.compile(r"مهلت|تا کی|تا چه|تاریخ|زمان|هزینه|پرداخت|مبلغ|سامانه|کجا|نتیجه")
 
 WELCOME = ("سلام! دربارهٔ استاد، زمان، کلاس و امتحان درس‌ها، چارت معماری کامپیوتر و بعضی مقررات بپرسید. "
            "مثلاً: «کلاس پردازش زبان طبیعی کجاست؟»")
@@ -29,6 +51,26 @@ SUPPORT = ("متأسفم که روزهای سختی دارید. مرکز مشا�
 
 
 PLACE = re.compile(r"(?:دانشکده|دانشگاه|آموزش|کتابخانه|سلف|خوابگاه)[^.؟]{0,20}(?:کجاست|کجاس|آدرسش)")
+
+
+def canonicalize_question(question: str) -> str:
+    """Translate supported academic phrases without guessing unknown course names."""
+    plain = normalize(question)
+    if not plain:
+        return question
+    rewritten = CLASS_TYPO.sub("کلاس", plain)
+    for pattern, replacement in ENGLISH_TIMETABLE:
+        if pattern.fullmatch(rewritten):
+            rewritten = pattern.sub(replacement, rewritten)
+            break
+    if FINGLISH_INTENT.search(rewritten):
+        rewritten = re.sub(r"\b[a-z]+\b", lambda word: FINGLISH_WORDS.get(word[0], word[0]), rewritten)
+    if COURSE_CONTEXT.search(rewritten) or NLP_ALIAS.fullmatch(rewritten.strip(" ؟?.")):
+        rewritten = NLP_ALIAS.sub("پردازش زبان طبیعی", rewritten)
+    if APPEAL_COMPLAINT.search(rewritten):
+        intent = "اعتراض نمره" if APPEAL_OTHER_DETAIL.search(rewritten) else "کجا اعتراض نمره را ثبت کنم"
+        rewritten = APPEAL_COMPLAINT.sub(intent, rewritten)
+    return rewritten if rewritten != plain else question
 
 
 def strip_politeness(question: str) -> str:

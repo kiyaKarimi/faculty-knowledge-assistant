@@ -102,26 +102,25 @@ with qa:
                             st.caption("سند جایگزین · مأخذ و شمارهٔ صفحهٔ نسخهٔ پیشین اعتبار ندارند.")
                         elif chunk.metadata.source_status == "operator_supplied":
                             st.caption("دامنهٔ سند را ثبت‌کننده وارد کرده است.")
-                        before, evidence, after = chunk.text.partition(citation.quote) if citation.quote else ("", "", "")
-                        if evidence:
+                        if citation.quote and citation.quote in chunk.text:
                             st.caption("عبارت پشتیبان در متن نمایه‌شده")
                             st.html(
                                 '<div dir="auto" style="white-space:pre-wrap;overflow-wrap:anywhere">'
-                                f'{escape(before)}<mark>{escape(evidence)}</mark>{escape(after)}</div>'
+                                f'<mark>{escape(citation.quote)}</mark></div>'
                             )
                         else:
                             st.caption("گزیدهٔ استناد")
                             st.text(citation.quote)
-                            st.caption("متن نمایه‌شده")
-                            st.text(chunk.text)
             else:
                 st.info(result.message)
         except (ValueError, RuntimeError) as exc:
             st.error(str(exc))
 
 with admin:
-    password = local_environment().get("FACULTY_ADMIN_PASSWORD", "")
-    if password and not compare_digest(
+    password = local_environment().get("FACULTY_ADMIN_PASSWORD") or ""
+    if not password.strip():
+        st.info("مدیریت اسناد غیرفعال است. برای فعال‌کردن آن، FACULTY_ADMIN_PASSWORD را تنظیم کنید.")
+    elif not compare_digest(
             st.text_input("رمز مدیریت", type="password").encode(), password.encode()):
         st.info("برای افزودن، جایگزینی یا حذف اسناد رمز مدیریت را وارد کنید.")
     else:
@@ -145,7 +144,8 @@ with admin:
         if action != "افزودن" and not docs:
             st.info("برای این عملیات ابتدا یک سند اضافه کنید.")
         else:
-            with st.form(f"admin-{action}"):
+            form_revision = st.session_state.get("admin_form_revision", 0)
+            with st.form(f"admin-{action}-{form_revision}"):
                 if action == "افزودن":
                     source = st.text_input("نام منبع", max_chars=kb.settings.max_source_chars)
                 else:
@@ -154,6 +154,8 @@ with admin:
                     confirmed = st.checkbox(f"عملیات «{action}» روی نسخهٔ انتخاب‌شده را تأیید می‌کنم.")
                 if action != "حذف":
                     upload = st.file_uploader("فایل سند", type=["pdf", "txt", "md", "markdown"], max_upload_size=kb.settings.max_file_mib)
+                    reviewed = st.checkbox("مأخذ و محتوای این نسخه را بررسی کرده‌ام و انتشار آن را تأیید می‌کنم.")
+                    st.caption("بعد از ذخیره، متن سند می‌تواند در پاسخ و بخش شواهد نمایش داده شود.")
                     with st.expander("دامنهٔ سند (اختیاری)"):
                         institution = st.text_input("دانشگاه", max_chars=120)
                         term = st.text_input("نیمسال", placeholder="نیمسال اول ۱۴۰۵", max_chars=80)
@@ -178,6 +180,8 @@ with admin:
                         institution, term, entry_years = (value.strip() for value in (institution, term, entry_years))
                         if (term or entry_years) and not institution:
                             raise ValueError("برای ثبت نیمسال یا سال ورود، دانشگاه را وارد کنید.")
+                        if not reviewed:
+                            raise ValueError("پیش از ذخیره، مأخذ و محتوای همین نسخه را بررسی و تأیید کنید.")
                         metadata = None
                         if any((institution, term, entry_years, source_kind)):
                             metadata = SourceMetadata(institution=institution, term=term, entry_years=entry_years,
@@ -186,6 +190,7 @@ with admin:
                                        metadata=metadata)
                         st.session_state.pdf_warnings = warnings
                         st.session_state.notice = f"سند ذخیره شد. نسخهٔ {saved.version}"
+                    st.session_state.admin_form_revision = form_revision + 1
                     st.rerun()
                 except ValueError as exc:
                     st.error(str(exc))
