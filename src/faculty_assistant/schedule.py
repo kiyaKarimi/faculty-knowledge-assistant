@@ -103,9 +103,10 @@ def title_matches(title: str, query: str) -> bool:
     return next(title_spans(title, query), None) is not None
 
 
-def unrecognised_subject(query: str, chunks: list[Chunk]) -> bool:
+def unrecognised_subject(query: str, chunks: list[Chunk], cited: str = "") -> bool:
     """Whether a clause joined by «و» still names something after known titles and generic words are removed."""
-    known = BEFORE_TITLE | AFTER_TITLE | QUESTION_WORDS
+    # Words the cited passage already contains are recognised, even inside a name joined by «و».
+    known = BEFORE_TITLE | AFTER_TITLE | QUESTION_WORDS | set(re.findall(r"[^\W\d_]+", cited))
     rest = without_titles(query, chunks)
     for clause in re.split(r"\s+و\s+", f" {rest} "):
         words = [word for word in re.findall(r"[^\W\d_]+", clause) if len(word) > 2 and word not in known]

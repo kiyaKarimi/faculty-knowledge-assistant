@@ -721,7 +721,8 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
         result = replace(result, partial=True,
                          message="فقط یکی از درس‌ها را شناختم. نام کامل یا کد درس دوم را هم بفرستید.")
     several = SEVERAL_SUBJECTS.search(normalized_question) and re.search(r"\sو\s", normalized_question)
-    if ((several or unrecognised_subject(normalized_question, snapshot))
+    if ((several or unrecognised_subject(
+            normalized_question, snapshot, " ".join(normalize(citation.quote) for citation in result.citations)))
             and result.action == "answer" and result.mode == "structured" and len(result.citations) == 1):
         result = replace(result, partial=True,
                          message="فقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.")
