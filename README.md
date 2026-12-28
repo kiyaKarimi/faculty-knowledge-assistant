@@ -46,6 +46,8 @@ python eval/heldout.py --questions data/eval/heldout2.jsonl
 
 ## Tests and development results
 
+On the 20 known Tehran development questions, BM25 and char3 currently pass 19 of 20 ([report](eval/REPORT.md)).
+
 ```sh
 python -m pytest -q
 python eval/run.py
@@ -67,14 +69,19 @@ python eval/lifecycle.py
 
 These are development results on ten fictional questions. A human-graded benchmark still needs a custodian and a second reviewer. [Raw runs and failure analysis](eval/REPORT.md) · [Freeze checklist](docs/BENCHMARK_FREEZE_CHECKLIST.md) · [Six bonus extensions](docs/BONUS_VERIFICATION_FA.md)
 
-### Reproduce failures and boundaries
+### Three open failures
 
-- Load the Tehran corpus with `python -m faculty_assistant.pilot --manifest data/tehran-expanded/manifest.csv --manifest data/tehran-expanded/manifest-supplement.csv --manifest data/tehran-expanded/manifest-policy.csv`, then ask «در افزونهٔ M معماری RISC-V برای تقسیم بدون علامت از چه دستوری استفاده می‌شود؟». The answer cites the MULHU sentence instead of DIVU (`k11`, still open).
-- Replace a document and ask about «نسخهٔ قبلی» or «نسخهٔ ۱» to see an archived version cited with a warning. Deleting the document also deletes its archive.
-- Run `python eval/run.py` and inspect `q07` to verify the two citations for instructor and time.
-- Run `python eval/support_smoke.py` to see the assistant abstain when an on-topic document gives a different attribute.
-- Run `python eval/run.py --synthesize` and inspect the saved synthesis comparison. A model can abstain or fail validation even when the passage was retrieved.
-- The [configuration guide](docs/CONFIGURATION_AND_BEHAVIOUR.md) covers noisy PDFs, entry-year verification, term scoping, and conversation limitations.
+Load the Tehran corpus first:
+
+```sh
+python -m faculty_assistant.pilot --manifest data/tehran-expanded/manifest.csv --manifest data/tehran-expanded/manifest-supplement.csv --manifest data/tehran-expanded/manifest-policy.csv
+```
+
+1. **Neighbouring sentence, unsigned division (`k11`).** Ask «در افزونهٔ M معماری RISC-V برای تقسیم بدون علامت از چه دستوری استفاده می‌شود؟». The answer cites the MULHU sentence instead of DIVU.
+2. **Neighbouring sentence, CNN weights (`p11`).** `python eval/pilot.py` passes 19 of 20. The answer about kernel weights cites the sentence on weight sharing, not the sentence that states the weights are shared.
+3. **Over-refusal on free-text rules.** `python eval/nearmiss.py` cites the expected passage for only 7 of 16 answerable questions and prints the failing ones. Paraphrased regulation and technical questions often return "not enough evidence".
+
+To demonstrate expected behaviour: `python eval/run.py` (`q07`, two citations), `python eval/support_smoke.py` (abstention on a different attribute). Replacing a document and asking about «نسخهٔ قبلی» cites the archived version with a warning. The [configuration guide](docs/CONFIGURATION_AND_BEHAVIOUR.md) covers noisy PDFs, term scoping and conversation limits.
 
 ## Submission
 
