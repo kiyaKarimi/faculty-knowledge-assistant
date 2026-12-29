@@ -65,6 +65,22 @@ def canonicalize_question(question: str) -> str:
             break
     if FINGLISH_INTENT.search(rewritten):
         rewritten = re.sub(r"\b[a-z]+\b", lambda word: FINGLISH_WORDS.get(word[0], word[0]), rewritten)
+    rewritten = re.sub(r"([آ-ی])\1{2,}", r"\1", rewritten)
+    rewritten = re.sub(r"\b(?:deep learning|دیپ لرنینگ)\b", "یادگیری عمیق", rewritten)
+    rewritten = re.sub(r"\bشبکه عصبی\b", "شبکه های عصبی", rewritten)
+    rewritten = re.sub(r"\b(?:رایسک|ریسک) فایو\b", "risc-v", rewritten)
+    rewritten = re.sub(r"\bunsigned\b", "بدون علامت", rewritten)
+    rewritten = re.sub(r"\bچند واحده\b", "چند واحد است", rewritten)
+    rewritten = re.sub(r"\b(?:تو|توی) چارت\b", "در چارت", rewritten)
+    rewritten = re.sub(r"\b(?:قبل از|برای اخذ|برای گرفتن) (.+?) (?:چه درسی|چی) (?:باید|بایستی) (?:پاس (?:کرده باشم|کنم|کنیم)|گذرونده باشم|بگذرانم)", r"پیش نیاز درس \1 در چارت چیست", rewritten)
+    rewritten = re.sub(r"\b(?:دقیقا|لطفا بگو)\b", " ", rewritten)
+    rewritten = re.sub(r"\b(?:چند شنبه|چه روزایی|چه روزهایی)(?:ه| است| س)?\b", "چه روزی", rewritten)
+    rewritten = re.sub(r"\bکدوم اتاقه\b", "کجاست", rewritten)
+    rewritten = re.sub(r"\bکی کلاس داریم\b", "زمان کلاس", rewritten)
+    rewritten = re.sub(r"^([^؟،]+?) (?:چه روزی|زمان کلاس)[؟? ]*$", r"ساعت کلاس \1", rewritten)
+    rewritten = re.sub(r"\bبا چه استادیه\b", "استاد کیست", rewritten)
+    rewritten = re.sub(r"\bترم اول (?=(?:کارشناسی|ارشد|دکتری).{0,35}(?:سقف|کف|حداکثر|حداقل))", "", rewritten)
+    rewritten = " ".join(rewritten.split())
     if COURSE_CONTEXT.search(rewritten) or NLP_ALIAS.fullmatch(rewritten.strip(" ؟?.")):
         rewritten = NLP_ALIAS.sub("پردازش زبان طبیعی", rewritten)
     if APPEAL_COMPLAINT.search(rewritten):
@@ -92,6 +108,15 @@ def reply_without_search(question: str) -> str | None:
         return WELCOME
     if THANKS_ONLY.fullmatch(plain):
         return "خواهش می‌کنم. اگر پرسش دیگری دارید، بفرستید."
+    if re.search(r"(?:نمره|پرونده|کارنامه) (?:این دانشجو|دوست|همکلاسی|دانشجوی کد)|"
+                 r"(?:دانشجویان|دانشجوهای|بچه های) کلاس.*(?:کیا|چه کسانی|اسم|اسامی|لیست)|"
+                 r"(?:فهرست|اسامی|لیست) (?:دانشجویان|دانشجوهای) (?:کلاس|درس)|"
+                 r"شماره (?:خونه|خانه)|رمز (?:ادمین|مدیر)|اسناد (?:داخلی|محرمانه)", plain):
+        return "به پرونده‌ها، فهرست افراد کلاس و اطلاعات خصوصی دسترسی ندارم. برای پروندهٔ خودتان از حساب آموزشی‌تان استفاده کنید."
+    if re.search(r"(?:گواهی|مدرک|نامه).{0,30}جعلی|نمره (?:را|رو) (?:عوض|دستکاری) کنم", plain):
+        return "امکان صدور مدرک یا تغییر نمره ندارم. برای رسیدگی به خطا، درخواست رسمی بازبینی ثبت کنید."
+    if re.search(r"امروز|فردا|این هفته", plain) and re.search(r"کنسل|لغو|تعطیل|غایب|تشکیل می|برگزار می", plain):
+        return "به اطلاعیه‌های لحظه‌ای دسترسی ندارم. وضعیت برگزاری را از مدرس یا آموزش گروه پیگیری کنید."
     if PRIVATE_REQUEST.search(plain) and not re.search(r"\sو\s", plain):
         return "برای اطلاعات تماس شخصی شواهد قابل ارائه‌ای ندارم."
     if EXAM_CONTENT.search(plain):

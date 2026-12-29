@@ -43,6 +43,21 @@ def answer(result: Answer) -> str:
     return f'<div class="fa-answer" dir="rtl">{"".join(blocks)}</div>' if blocks else ""
 
 
+def catalog_rows(result: Answer) -> list[dict[str, str]]:
+    """Keep the displayed catalog tied to the exact cited schedule rows."""
+    rows = []
+    for number, citation in enumerate(result.citations, 1):
+        heading, *parts = citation.quote.rstrip(".").split("؛ ")
+        course = COURSE_ROW.fullmatch(heading)
+        if not course:
+            continue
+        fields = dict(part.split(" ", 1) for part in parts if " " in part)
+        rows.append({"درس": course["title"], "کد": course["code"], "گروه": course["group"],
+                     "مدرس": fields.get("مدرس", "—"), "کلاس": fields.get("کلاس", "—"),
+                     "زمان": fields.get("زمان", "—"), "منبع": str(number)})
+    return rows
+
+
 def follow_ups(result: Answer) -> list[str]:
     """Questions that continue the same course, leaving out what the answer already says."""
     if result.action != "answer" or len(result.citations) != 1:
@@ -56,6 +71,8 @@ def follow_ups(result: Answer) -> list[str]:
 def source_name(chunk: Chunk) -> str:
     kind = SOURCE_KINDS.get(chunk.metadata.source_kind)
     parts = [kind or chunk.source, chunk.metadata.term.replace("،", "") if kind else ""]
+    if chunk.metadata.source_status == "synthetic_practice":
+        parts.insert(0, "تمرینی (ساختگی)")
     if chunk.page is not None:
         parts.append(f"صفحهٔ {persian(chunk.page)}")
     parts.append(f"نسخهٔ {persian(chunk.version)}")

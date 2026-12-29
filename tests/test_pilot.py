@@ -62,7 +62,8 @@ def test_streamlit_pilot_shows_page_provenance_and_saved_report(tmp_path, monkey
     assert not app.exception
     assert any("صفحهٔ ۵" in item.proto.body for item in app.get("html"))
     assert any("نسخهٔ آینه‌شده" in caption.value for caption in app.caption)
-    assert any("ارزیابی" in tab.label for tab in app.tabs)
+    app.radio(key="fa_route").set_value("ارزیابی").run()
+    assert not app.exception and any(box.label == "کدام آزمون؟" for box in app.selectbox)
 
 
 def test_replacing_a_mirror_excerpt_does_not_inherit_public_pdf_provenance(tmp_path):

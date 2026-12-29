@@ -1,0 +1,10 @@
+Final source snapshot verification — 2026-12-29
+Environment: existing Python 3.13.9 virtual environment on Windows; dependencies already installed. No fresh package download attempted.
+A separate clean source copy was used (no runtime database, .env, virtualenv or Git history copied).
+Command: python scripts/launch.py --internal-ready --setup-only
+Result: .env generated locally; fresh database seeded with 18 documents; setup complete.
+Command: python scripts/chat_session_score.py
+Result: 50 cases checked; 46 matched, 4 need review. The stored request hashes matched the newly seeded database.
+Command: python -m pytest -q
+Result: 207 passed in 32.07s.
+The current snapshot was tested using existing installed dependencies, not a clean dependency installation. No external language model or independent new benchmark executed in this check. Do not equate 207 passing software tests with factual answer accuracy.

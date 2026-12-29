@@ -1,44 +1,13 @@
-# Ink on paper. Tokens for custom HTML are in src/presentation/theme.py; keep the two files in step.
-[server]
-enableStaticServing = true
+[client]
+toolbarMode = "minimal"
 
 [theme]
-font = "Vazirmatn, Tahoma, sans-serif"
-headingFont = "Vazirmatn, Tahoma, sans-serif"
-baseFontSize = 16
-baseRadius = "4px"
-buttonRadius = "4px"
-showWidgetBorder = true
+base = "light"
+primaryColor = "#225740"
+backgroundColor = "#efefe7"
+secondaryBackgroundColor = "#e4ebe1"
+textColor = "#20302a"
+font = "sans serif"
 
-[[theme.fontFaces]]
-family = "Vazirmatn"
-url = "app/static/Vazirmatn-Regular.ttf"
-weight = 400
-[[theme.fontFaces]]
-family = "Vazirmatn"
-url = "app/static/Vazirmatn-Medium.ttf"
-weight = 500
-[[theme.fontFaces]]
-family = "Vazirmatn"
-url = "app/static/Vazirmatn-Bold.ttf"
-weight = 700
-
-[theme.light]
-primaryColor = "#141414"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F4F4F4"
-textColor = "#141414"
-borderColor = "#8C8C8C"
-linkColor = "#141414"
-blueBackgroundColor = "#F4F4F4"
-blueTextColor = "#141414"
-
-[theme.dark]
-primaryColor = "#EDEDED"
-backgroundColor = "#161616"
-secondaryBackgroundColor = "#242424"
-textColor = "#EDEDED"
-borderColor = "#707070"
-linkColor = "#EDEDED"
-blueBackgroundColor = "#242424"
-blueTextColor = "#EDEDED"
+[browser]
+gatherUsageStats = false

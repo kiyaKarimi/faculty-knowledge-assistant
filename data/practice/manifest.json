@@ -1,0 +1,135 @@
+[
+  {
+    "id": "admission",
+    "title": "ثبت‌نام و پذیرش",
+    "kind": "regulation",
+    "filename": "admission.md",
+    "synthetic": true
+  },
+  {
+    "id": "registration",
+    "title": "انتخاب واحد و تقویم آموزشی",
+    "kind": "regulation",
+    "filename": "registration.md",
+    "synthetic": true
+  },
+  {
+    "id": "drop-leave",
+    "title": "حذف، مرخصی و بازگشت",
+    "kind": "regulation",
+    "filename": "drop-leave.md",
+    "synthetic": true
+  },
+  {
+    "id": "assessment",
+    "title": "حضور، امتحان و اعتراض به نمره",
+    "kind": "regulation",
+    "filename": "assessment.md",
+    "synthetic": true
+  },
+  {
+    "id": "standing",
+    "title": "معدل و وضعیت تحصیلی",
+    "kind": "regulation",
+    "filename": "standing.md",
+    "synthetic": true
+  },
+  {
+    "id": "transfer",
+    "title": "مهمانی، انتقال و معادل‌سازی",
+    "kind": "regulation",
+    "filename": "transfer.md",
+    "synthetic": true
+  },
+  {
+    "id": "supervision",
+    "title": "استاد راهنما و پروپوزال",
+    "kind": "regulation",
+    "filename": "supervision.md",
+    "synthetic": true
+  },
+  {
+    "id": "thesis",
+    "title": "پایان‌نامه و دفاع",
+    "kind": "regulation",
+    "filename": "thesis.md",
+    "synthetic": true
+  },
+  {
+    "id": "doctoral",
+    "title": "دکتری و آزمون جامع",
+    "kind": "regulation",
+    "filename": "doctoral.md",
+    "synthetic": true
+  },
+  {
+    "id": "graduation",
+    "title": "دانش‌آموختگی و مدارک",
+    "kind": "regulation",
+    "filename": "graduation.md",
+    "synthetic": true
+  },
+  {
+    "id": "services",
+    "title": "سامانه‌ها، پشتیبانی و کتابخانه",
+    "kind": "regulation",
+    "filename": "services.md",
+    "synthetic": true
+  },
+  {
+    "id": "welfare",
+    "title": "رفاه، خوابگاه و امور مالی",
+    "kind": "regulation",
+    "filename": "welfare.md",
+    "synthetic": true
+  },
+  {
+    "id": "internship",
+    "title": "کارآموزی، پروژه و دستیاری",
+    "kind": "regulation",
+    "filename": "internship.md",
+    "synthetic": true
+  },
+  {
+    "id": "international",
+    "title": "بین‌الملل و نظام وظیفه",
+    "kind": "regulation",
+    "filename": "international.md",
+    "synthetic": true
+  },
+  {
+    "id": "talent-rights",
+    "title": "استعداد درخشان و حقوق دانشجو",
+    "kind": "regulation",
+    "filename": "talent-rights.md",
+    "synthetic": true
+  },
+  {
+    "id": "staff-faculty",
+    "title": "فرایندهای کارشناس و استاد",
+    "kind": "regulation",
+    "filename": "staff-faculty.md",
+    "synthetic": true
+  },
+  {
+    "id": "schedule",
+    "title": "جدول ارائه دروس دانشگاه نمونه",
+    "kind": "schedule",
+    "filename": "schedule.md",
+    "synthetic": true
+  },
+  {
+    "id": "curriculum",
+    "title": "چارت فرضی معماری کامپیوتر",
+    "kind": "curriculum",
+    "filename": "curriculum.md",
+    "synthetic": true
+  },
+  {
+    "id": "privacy-safety",
+    "title": "مرزهای تمرین و داده‌های خصوصی",
+    "kind": "regulation",
+    "filename": "privacy-safety.md",
+    "synthetic": true
+  }
+]

@@ -3,7 +3,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 import re
 
-from .schedule import title_matches
+from .schedule import AFTER_TITLE, BEFORE_TITLE, QUESTION_WORDS, title_matches
 
 WORD = re.compile(r"[^\W\d_]+|\d+")
 LATIN = re.compile(r"[a-z]+")
@@ -104,3 +104,27 @@ def rank_course_titles(question: str, titles: set[str]) -> list[CourseSuggestion
         if best:
             suggestions.append(best)
     return sorted(suggestions, key=lambda match: (-match.score, match.title))
+
+
+def partial_title_options(question: str, titles: set[str]) -> list[CourseSuggestion]:
+    """Find titles containing an abbreviated subject without selecting one as truth."""
+    generic = BEFORE_TITLE | AFTER_TITLE | QUESTION_WORDS | {"ساعتی", "چنده", "چند", "زمانی", "روزی", "داریم", "دقیقا"}
+    words = [match for match in WORD.finditer(question) if match[0] not in generic]
+    if not 1 <= len(words) <= 3 or any(word[0].isdigit() for word in words):
+        return []
+    start, end = words[0].start(), words[-1].end()
+    if len(WORD.findall(question[start:end])) != len(words) or min(len(word[0]) for word in words) < 3:
+        return []
+    options = []
+    for title in sorted(titles):
+        name = WORD.findall(title)
+        if len(name) <= len(words):
+            continue
+        def matches(short, full):
+            return short == full or (len(short) >= 4 and full == short + "ات")
+        if any(all(matches(word[0], full) for word, full in zip(words, name[i:i+len(words)]))
+               for i in range(len(name) - len(words) + 1)):
+            rewritten = question[:start] + title + question[end:]
+            if title_matches(title, rewritten):
+                options.append(CourseSuggestion(title, rewritten, 1.0))
+    return options

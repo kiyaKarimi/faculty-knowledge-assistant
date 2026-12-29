@@ -18,7 +18,7 @@ def example_questions(chunks: list[Chunk], limit: int = 3) -> list[str]:
             break
     names = list(titles)
     if names:
-        found.append(f"استاد درس {names[0]} کیست؟")
+        found.extend(["چه درس‌هایی این ترم ارائه می‌شوند؟", f"استاد درس {names[0]} کیست؟"])
     if len(names) > 1:
         found.append(f"کلاس {names[1]} چه ساعتی و کجاست؟")
     if not found:

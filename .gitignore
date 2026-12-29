@@ -4,3 +4,5 @@
 __pycache__/
 .pytest_cache/
 *.egg-info/
+# Local submission and review archives are not repository source files.
+/*.zip

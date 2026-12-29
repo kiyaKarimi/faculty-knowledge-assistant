@@ -1,0 +1,67 @@
+[
+  {
+    "name": "practice: opens",
+    "passed": true,
+    "detail": "exceptions=0"
+  },
+  {
+    "name": "practice: warning",
+    "passed": true,
+    "detail": "prominent fictional-source warning"
+  },
+  {
+    "name": "practice: visible answer and source",
+    "passed": true,
+    "detail": "teacher, highlighted and labelled source"
+  },
+  {
+    "name": "practice: answer persists through widget rerun",
+    "passed": true,
+    "detail": "changing bank category"
+  },
+  {
+    "name": "practice: conversational follow-up",
+    "passed": true,
+    "detail": "same course after prior UI change"
+  },
+  {
+    "name": "practice: full catalog",
+    "passed": true,
+    "detail": "expected 15 section rows"
+  },
+  {
+    "name": "practice: catalog selection preserves result",
+    "passed": true,
+    "detail": "selecting another cited row"
+  },
+  {
+    "name": "practice: choose a bank question",
+    "passed": true,
+    "detail": "bank selection submits question"
+  },
+  {
+    "name": "practice: no cross-institution answer",
+    "passed": true,
+    "detail": "explicit scope mismatch"
+  },
+  {
+    "name": "staged: opens",
+    "passed": true,
+    "detail": "exceptions=0"
+  },
+  {
+    "name": "staged: ambiguous title useful result",
+    "passed": true,
+    "detail": "two plausible courses visible"
+  },
+  {
+    "name": "staged: catalog visible",
+    "passed": true,
+    "detail": "catalog contains at least all distinct course codes"
+  },
+  {
+    "name": "staged: real-source provenance",
+    "passed": true,
+    "detail": "teacher and provenance"
+  }
+]

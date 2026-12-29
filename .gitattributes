@@ -5,3 +5,5 @@ data/tehran-expanded/pilot/* text eol=lf
 data/tehran-expanded/*.csv text eol=lf
 data/tehran-expanded/reserved/pilot/* text eol=lf
 data/tehran-expanded/reserved/*.csv text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf

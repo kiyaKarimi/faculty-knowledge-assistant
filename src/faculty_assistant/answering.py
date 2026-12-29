@@ -7,12 +7,13 @@ from urllib import error, request
 
 from .conversation import FOLLOWUP, canonicalize_question, reply_without_search, strip_politeness
 from .config import Settings, load_model_settings, load_settings
-from .course_matching import MIN_LEAD, rank_course_titles, word_score
+from .course_matching import MIN_LEAD, partial_title_options, rank_course_titles, word_score
 from .curriculum import CURRICULUM_FIELDS, CURRICULUM_ROW, DASHES, match_curriculum
 from .embeddings import hybrid_retriever
 from .interfaces import LLM, Retriever
 from core.answers import Answer, AnswerTrace, Citation, SectionClarification
 from engines import generation
+from engines.student_intents import student_answer
 from engines.evidence import (
     REGULATION_TOPIC, direct_answer, evidence_sentences, extract, extract_learning, required_evidence,
     sentences, supports_required_fact, verified_fact,
@@ -211,29 +212,47 @@ def answer_syllabus(question: str, chunks: list[Chunk], settings: Settings) -> A
     return Answer(mode="structured", message="سرفصل این درس در اسناد فعال پیدا نشد.")
 
 
-LISTING = re.compile(r"(?:چه|کدام|کدوم) (?:درس|کلاس)|چی (?:ارائه|درس)|درسا|درس ?هایی|درس ?ها|کلاسا|کلاس ?هایی|چه چیزی ارائه")
-LIST_LIMIT = 15
+LISTING = re.compile(r"(?:چه|کدام|کدوم) (?:درس|دروس|کلاس)|چی (?:ارائه|درس)|درسا|دروس|درس ?هایی|درس ?ها|کلاسا|کلاس ?هایی|چه چیزی ارائه")
+CATALOG_INTENT = re.compile(r"ارائه|ارایه|لیست|فهرست|(?:این|همین|ترم|نیمسال)\b|(?:چه|کدام|کدوم)\s+(?:درس|دروس)[^؟]*?(?:داریم|هست|میش|می ش)")
+RELATIVE_OTHER_TERM = re.compile(r"\b(?:ترم|نیمسال)\s+(?:بعد|آینده|قبل|پیش|گذشته)\b")
 SEVERAL_SUBJECTS = re.compile(r"به ?ترتیب|هر ?(?:کدام|کدوم|یک)\b")
 COMPARISON = re.compile(r"زودتر|دیرتر|تداخل|همزمان|قبل از|بعد از(?= [^ ]+ (?:هست|است|ه\b))")
 
 
 def list_offerings(question: str, chunks: list[Chunk]) -> Answer | None:
-    """List timetable rows filtered by teacher, room or weekday."""
-    if not LISTING.search(question) or re.search(r"دروس|الزامی|اختیاری|جبرانی|سرفصل", question):
+    """List the registered timetable, never substitute a curriculum rule for offerings."""
+    if not LISTING.search(question) or re.search(r"الزامی|اختیاری|جبرانی|سرفصل|پیش ?نیاز|هم ?نیاز|چارت|آیین نامه|امتحان|چند واحد", question):
         return None
     rows = []
     for chunk in chunks:
         for match, line in structured_rows(chunk):
             fields = dict(part.split(" ", 1) for part in line.removesuffix(".").split("؛ ")[1:] if " " in part)
-            rows.append((chunk, line, match, fields))
+            if match[1] != "عنوان نامشخص":
+                rows.append((chunk, line, match, fields))
     teachers = {name.replace("دکتر", "").strip() for *_, fields in rows
                 for name in normalize(fields.get("مدرس", "")).split("+")}
     teacher = next((name for name in sorted(teachers, key=len, reverse=True) if len(name) > 2
                     and re.search(rf"(?<!\w){re.escape(name)}(?!\w)", question)), None)
     room = re.search(r"(?:کلاس|اتاق) (?:شماره )?(\d{1,3})(?!\d)", question)
     days = weekdays(question)
-    if not (teacher or room or days):
+    course_listing = bool(re.search(r"دروس|درس ?ها|درسای|درسا|کلاس ?ها|کلاسایی|کلاسا|(?:چه|کدام|کدوم) درس|لیست|فهرست", question))
+    tracks = {normalize(fields.get("گرایش", "")) for *_, fields in rows} - {""}
+    track = next((name for name in sorted(tracks, key=len, reverse=True) if contains(name, question)), None) if course_listing else None
+    if not (teacher or room or (course_listing and (days or track or CATALOG_INTENT.search(question)))):
         return None
+    if RELATIVE_OTHER_TERM.search(question):
+        return Answer(mode="catalog", message="برای ترم قبل یا بعد، نیمسال دقیق را مشخص کنید؛ برنامه‌های ثبت‌شده لزوماً به‌روز نیستند.")
+    if re.search(r"\b(?:دکتر|استاد|مدرس)\b", question) and not teacher:
+        return Answer(mode="catalog", message="نام این استاد در برنامه‌های فعال پیدا نشد.")
+    if re.search(r"\bگرایش\b", question) and not track:
+        return Answer(mode="catalog", message="این گرایش در برنامه‌های فعال پیدا نشد. گرایش‌های موجود: " + "، ".join(sorted(tracks)))
+    if re.search(r"کارشناسی(?!\s+ارشد)", question):
+        rows = [row for row in rows if re.search(r"کارشناسی(?!\s+ارشد)", normalize(row[0].metadata.degree))]
+    elif re.search(r"کارشناسی ارشد|\bارشد\b|دکتری|تحصیلات تکمیلی", question):
+        rows = [row for row in rows if re.search(r"ارشد|دکتری|تحصیلات تکمیلی", normalize(row[0].metadata.degree))]
+    terms = {chunk.metadata.term for chunk, *_ in rows if chunk.metadata.term}
+    if len(terms) > 1:
+        return ask_for_term(tuple(sorted(terms)))
     found = {}
     for chunk, line, match, fields in rows:
         if teacher and teacher not in normalize(fields.get("مدرس", "")):
@@ -242,15 +261,25 @@ def list_offerings(question: str, chunks: list[Chunk]) -> Answer | None:
             continue
         if days and not days & weekdays(normalize(fields.get("زمان", ""))):
             continue
+        if track and normalize(fields.get("گرایش", "")) != track:
+            continue
         title, code, group = match.groups()
         details = "؛ ".join(f"{label} {fields[label]}" for label in ("مدرس", "کلاس", "زمان") if label in fields)
         name = line.split(" با کد درس", 1)[0].removeprefix("درس ")
-        found.setdefault((code, group), Citation(chunk, line, f"{name} (گروه {group}): {details}"))
+        # A course repeated for several tracks is one offering unless its actual fields differ.
+        key = (chunk.metadata.institution, chunk.metadata.term, code, group, normalize(title),
+               tuple((label, normalize(value)) for label, value in sorted(fields.items()) if label != "گرایش"))
+        found.setdefault(key, Citation(chunk, line, f"{name} (کد {code}، گروه {group}): {details}"))
     if not found:
-        return Answer(mode="structured", message="در برنامهٔ فعال درسی با این مشخصات پیدا نشد.")
-    shown = tuple(found.values())[:LIST_LIMIT]
-    return Answer(shown, mode="structured", partial=len(found) > LIST_LIMIT,
-                  message=f"{len(found)} مورد پیدا شد و {len(shown)} مورد اول آمده است. استاد یا کلاس را هم بگویید.")
+        return Answer(mode="catalog", message="در برنامهٔ فعال درسی با این مشخصات پیدا نشد؛ ممکن است مقطع یا نیمسال موردنظر هنوز وارد نشده باشد.")
+    shown = tuple(sorted(found.values(), key=lambda citation: normalize(citation.display or citation.quote)))
+    count = len({key[2] for key in found})
+    scopes = {"، ".join(filter(None, (citation.chunk.metadata.degree, citation.chunk.metadata.term))) for citation in shown} - {""}
+    notice = f"{count} کد درس و {len(shown)} ردیف متمایز در برنامه‌های ثبت‌شده پیدا شد."
+    if scopes:
+        notice += " دامنه: " + "؛ ".join(sorted(scopes)) + "."
+    notice += " این فهرست از نسخهٔ اسناد فعال است؛ ارائه و تغییرات لحظه‌ای دانشگاه تأیید نشده است."
+    return Answer(shown, mode="catalog", notice=notice)
 
 
 def mentioned_courses(question: str, chunks: list[Chunk]) -> dict[str, str]:
@@ -474,6 +503,21 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
             return Answer(message="در اسناد موجود، شواهد کافی برای سال ورود و دامنهٔ مورد پرسش پیدا نشد.")
         return Answer(message="در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.")
     normalized_question = normalize(question)
+    if not generate and not retrieve and (direct := student_answer(normalized_question, snapshot)) is not None:
+        if trace is not None:
+            trace.structured_candidates.extend(direct.citations)
+        if kb.index_revision() != revision:
+            return Answer(message="اسناد تغییر کردند. پرسش را دوباره بفرستید.")
+        return direct
+    if re.search(r"\b(?:یک|دو|سه|چهار)\b", normalized_question):
+        for chunk in snapshot:
+            for match, _ in structured_rows(chunk):
+                title = match[1]
+                stem, _, number = title.rpartition(" ")
+                if stem and number in {"1", "2", "3", "4"}:
+                    word = ("یک", "دو", "سه", "چهار")[int(number)-1]
+                    normalized_question = re.sub(rf"(?<!\w){re.escape(stem)} {word}\b", title, normalized_question)
+        question = normalized_question
     if signals := policy_signals(normalized_question):
         # A library schedule or a tuition question needs evidence of the requested fact.
         # Scan the scoped policy pool so colloquial wording does not hide a matching rule.
@@ -508,6 +552,28 @@ def answer(kb: KnowledgeBase, question: str, method: str | None = None,
                     return Answer(followup="clarify", message=f"منظورتان کدام درس است؟ {'، '.join(close[:3])}؟")
                 question = normalized_question = first.question
                 courses = mentioned_courses(normalized_question, snapshot)
+            elif not known_elsewhere and (
+                options := partial_title_options(candidate_query, titles)
+            ):
+                names = "، ".join(option.title for option in options[:6])
+                if len(options) == 1 and not re.search(r"\bو\b", candidate_query):
+                    return answer(kb, options[0].question, method, generate, retrieve=retrieve, trace=trace,
+                                  fallback_on_model_error=fallback_on_model_error,
+                                  fallback_on_model_abstention=fallback_on_model_abstention, synthesize=synthesize)
+                message = f"نام درس کوتاه است؛ {names} از عنوان‌های احتمالی در برنامه هستند. نام کامل یا کد درس را مشخص کنید."
+                citations = []
+                # Show verified values for a few possible titles, without deciding which the user meant.
+                if len(options) <= 3:
+                    for option in options:
+                        match = evidence_for_structured_schedule(option.question, snapshot)
+                        if match and not (match.clarify_terms or match.clarify_groups or match.conflict):
+                            citations.extend(Citation(chunk, quote, display) for chunk, quote, display in match.rows)
+                if trace is not None:
+                    trace.structured_candidates.extend(citations)
+                if kb.index_revision() != revision:
+                    return Answer(message="اسناد هنگام پاسخ تغییر کردند. پرسش را دوباره بفرستید.")
+                return Answer(tuple(citations), mode="structured", partial=bool(citations),
+                              followup=None if citations else "clarify", message=message)
             elif candidate_query != normalized_question:
                 return Answer(message="نام درس را در برنامه‌های فعال پیدا نکردم. نام کامل یا کدش را بفرستید.")
     chart_answer = list_courses(normalized_question.replace("اجباری", "الزامی"), snapshot)

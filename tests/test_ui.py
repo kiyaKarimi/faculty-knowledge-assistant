@@ -60,6 +60,7 @@ def test_streamlit_source_scope_applies_to_the_uploaded_version(tmp_path, monkey
     def field(elements, label):
         return next(element for element in elements if element.label == label)
 
+    app.radio(key="fa_route").set_value("سندها").run()
     assert not app.file_uploader
     field(app.text_input, "رمز مدیریت").set_value("wrong-password").run()
     assert not app.file_uploader
@@ -84,6 +85,7 @@ def test_streamlit_source_scope_applies_to_the_uploaded_version(tmp_path, monkey
     assert doc.metadata.source_kind == "regulation" and doc.metadata.entry_years == "۱۴۰۳"
 
     def ask(year):
+        app.radio(key="fa_route").set_value("پرسش").run()
         field(app.text_input, "دربارهٔ درس، استاد، کلاس، امتحان یا آیین‌نامه چه می‌خواهید بدانید؟").set_value(
             f"مهلت اعتراض نمره دانشگاه تهران در نیمسال اول ۱۴۰۵ برای ورودی {year} چیست؟"
         )
@@ -96,6 +98,7 @@ def test_streamlit_source_scope_applies_to_the_uploaded_version(tmp_path, monkey
     ask("۱۴۰۴")
     assert any("شواهد کافی برای سال ورود" in item.value for item in app.info)
 
+    app.radio(key="fa_route").set_value("سندها").run()
     field(app.radio, "چه کار می‌کنید؟").set_value("جایگزینی").run()
     field(app.selectbox, "کدام سند؟").select((doc.source, 1))
     app.file_uploader[0].upload("second.txt", "مهلت اعتراض نمره تا ۳۰ تیر است.".encode(), "text/plain")
@@ -117,8 +120,10 @@ def test_streamlit_without_password_keeps_questions_available_and_disables_docum
     monkeypatch.setenv("FACULTY_DB", str(db))
     monkeypatch.setenv("FACULTY_ADMIN_PASSWORD", "")
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "ui/streamlit_app.py")).run()
-    assert not app.file_uploader and not app.tabs[1].radio
-    assert any("مدیریت اسناد غیرفعال است" in item.value for item in app.tabs[1].info)
+    app.radio(key="fa_route").set_value("سندها").run()
+    assert not app.file_uploader
+    assert any("مدیریت اسناد غیرفعال است" in item.value for item in app.info)
+    app.radio(key="fa_route").set_value("پرسش").run()
     app.text_input[0].set_value("مهلت حذف اضطراری چه زمانی است؟")
     app.button[0].click().run()
     assert "هفته دوازدهم" in shown(app, "answer", "source")
@@ -178,6 +183,7 @@ def test_streamlit_warns_about_an_empty_base_and_shows_heldout_results(tmp_path,
     app = AppTest.from_file(str(Path(__file__).resolve().parents[1] / "ui/streamlit_app.py")).run()
     assert not app.exception
     assert any("خالی است" in warning.value for warning in app.warning)
+    app.radio(key="fa_route").set_value("ارزیابی").run()
     run = next(box for box in app.selectbox if box.label == "کدام آزمون؟")
     for option in run.options:
         run.set_value(option).run()
@@ -235,6 +241,7 @@ def test_answer_leads_with_the_fact_and_marks_it_in_the_source(tmp_path, monkeyp
     follow.click().run()
     assert "کلاس 208" in shown(app, "answer", "source")
 
+    app.radio(key="fa_route").set_value("ارزیابی").run()
     app.button(key="trial-run").click().run()
     assert not app.exception
     app.button(key="trial-no").click().run()

@@ -196,12 +196,15 @@ def extract_learning(question: str, chunks: list[Chunk]) -> Answer:
         chunk_words = set(tokens(chunk.text))
         # A later paragraph may name only "extension M" and leave the architecture to the opening one.
         named = chunk_words | (vocabulary_of[chunk.source] if designators and designators <= chunk_words else set())
-        if (anchors and not anchors & named) or not designators <= chunk_words:
+        family = {"risc", "v"} if "risc-v" in normalize(question) and {"risc", "v"} <= vocabulary_of[chunk.source] else set()
+        if (anchors and not anchors & (named | family)) or not designators <= (chunk_words | family):
             continue
         spread = Counter(word for sentence in evidence_sentences(chunk) for word in set(tokens(sentence)))
         for sentence in evidence_sentences(chunk):
             sentence_tokens = tokens(sentence)
             vocabulary = set(sentence_tokens)
+            if any(op in words and op not in vocabulary for op in ("تقسیم", "ضرب")):
+                continue
             def matches(word):
                 return word in vocabulary or (len(word) >= 4 and (
                     word.removesuffix("ی") in vocabulary

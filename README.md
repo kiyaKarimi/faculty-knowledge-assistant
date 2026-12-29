@@ -4,6 +4,18 @@ A Persian assistant for faculty courses, schedules, instructors, prerequisites a
 
 ## Install and run
 
+### One-command launcher
+
+On Windows, double-click `run.cmd` or run `./run.cmd` from PowerShell. On Git Bash, macOS or Linux, run `bash run.sh`. The launcher creates `.venv` with Python 3.11+, installs dependencies on first use, initializes the staged Tehran University sources only when the configured database does not exist, and starts the app at `http://localhost:8501`. Existing databases and `.env` files are preserved. A new `.env` receives a random local administrator password; open that file to find it. The initial dependency installation requires internet access. To prepare without starting Streamlit, use `bash run.sh --setup-only` or `./run.cmd --setup-only`.
+
+### Isolated practice mode (fictional sources)
+
+Run `./run.cmd --practice` on Windows or `bash run.sh --practice` in Bash. Visit `http://127.0.0.1:8502`. This uses 19 fictional documents in `.runtime/practice.sqlite3`, without modifying the normal knowledge base on port 8501. The searchable development bank has 426 questions in 27 categories; it is available in the question tab and in `data/eval/question-bank-v2.jsonl`. It has no verified gold answers. To reproduce the coverage audit, run `python eval/question_bank_v2.py --audit` in the virtual environment. Never import these fictional documents into the staged Tehran corpus.
+
+See [practice corpus details](data/practice/README.md) and [coverage audit and limitations](docs/QUESTION_BANK_V2_COVERAGE_FA.md).
+
+### Manual setup
+
 Use Python 3.11 or later. From the repository root:
 
 ```sh
@@ -19,6 +31,10 @@ The example corpus is fictional. Copy [.env.example](.env.example) to `.env` and
 Run Streamlit from the repository root so it loads `.streamlit/config.toml` and the bundled Vazirmatn font. The interface follows the browser's light or dark setting and works offline. [Design system](docs/DESIGN_SYSTEM_FA.md)
 
 ## Optional model and sources
+
+For the current connection status, ChatGPT account limitations and a reproducible extractive-versus-model evaluation, see [model setup and evaluation](docs/MODEL_AND_EVALUATION_FA.md). The default setup does not connect a language model.
+
+For a manual exchange with the current ChatGPT conversation, open «بررسی دستی در همین گفت‌وگو» on the question page and download the question and retrieved evidence as Markdown. To export the 50-case development set, run `python scripts/chat_session_export.py --output reports/runs/chat-session-questions.md`. The manually authored answers and automatic lexical check are in `reports/runs/chat-session-answers.md` and `reports/runs/chat-session-score.md`. These do not connect Streamlit to ChatGPT, and the development set was previously seen. Never present these results as a blind benchmark or evidence of automated LLM integration.
 
 For Qwen2.5 3B Instruct or an API, set `LLM_BASE_URL` and `LLM_MODEL`, and `LLM_API_KEY` when required. Enable the synthesis checkbox in Streamlit to generate short Persian claims, each with a verified evidence identifier. Invalid generated claims are withheld or replaced by extractive evidence in the UI. Local endpoints incur no API charges. Remote services receive the question and excerpts and can charge according to their terms. [Local Qwen and E5 setup](docs/CONFIGURATION_AND_BEHAVIOUR.md)
 
@@ -37,7 +53,7 @@ Two question sets were written by a separate AI agent that saw the corpus but ne
 | 2 | char3 | 0.855 | 0.934 | 0.809 | 15/50 | 39/50 | 12/12 |
 | 2 | fusion | 0.882 | 0.934 | 0.837 | 16/50 | 39/50 | 12/12 |
 
-The 95th percentile answer time was below 50 ms on CPU, with no API cost. Fixes made after these runs raise the same sets to 59/60 and 42/50, but those sets are no longer blind. No human has reviewed the labels. [Protocol, error analysis and limitations](docs/HELDOUT_EVALUATION_FA.md)
+In the historical first runs the 95th percentile answer time was below 50 ms on CPU, with no API cost. Later BM25 reruns recorded 107.6 and 113.7 ms. Fixes made after these runs raise the same sets to 59/60 and 42/50, but those sets are no longer blind. No human has reviewed the labels. [Protocol, error analysis and limitations](docs/HELDOUT_EVALUATION_FA.md)
 
 ```sh
 python eval/heldout.py
@@ -85,4 +101,4 @@ To demonstrate expected behaviour: `python eval/run.py` (`q07`, two citations), 
 
 ## Submission
 
-The submission ZIP includes `faculty-knowledge-assistant.git.bundle` at its root. Extract it and run `git clone faculty-knowledge-assistant.git.bundle recovered-project` to restore the checkout. In a deep Windows folder add `-c core.longpaths=true` after `git`. The GitHub URL is pending the repository owner's authorization. [فارسی · راهنمای دفاع](docs/DEFENSE_GUIDE_FA.md)
+The final submission ZIP is a clean source snapshot. It contains source code, fixtures, reports, and launchers but no Git history, local databases, credentials or model weights. Publish the contents to an authorized GitHub repository and add its URL before submitting. Read `REPORT_FA.md` for current results and remaining requirements. [فارسی · راهنمای دفاع](docs/DEFENSE_GUIDE_FA.md)
