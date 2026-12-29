@@ -1,0 +1,5448 @@
+{
+ "questions_sha256": "a8ef6ed03bf5e187529bf7eebd213c4ae7483a96f98282b52a0dc1a2c85cd550",
+ "excluded": [],
+ "python": "3.13.9",
+ "documents": 18,
+ "chunks": 154,
+ "methods": {
+  "bm25": {
+   "retrieval": {
+    "questions": 38,
+    "recall_at_1": 0.645,
+    "recall_at_3": 0.842,
+    "recall_at_5": 0.895,
+    "mrr_at_10": 0.799
+   },
+   "plain_rag": {
+    "summary": {
+     "questions": 50,
+     "passed": 17,
+     "pass_rate": 0.34,
+     "pass_rate_95ci": [
+      0.22,
+      0.48
+     ],
+     "fact_correct": 0.132,
+     "citation_precision": 0.132,
+     "citation_recall": 0.132,
+     "correct_abstentions": "12/12",
+     "refused_answerable": 33,
+     "p50_ms": 14.5,
+     "p95_ms": 17.0,
+     "by_category": {
+      "single_fact": "1/12",
+      "colloquial": "1/7",
+      "persian_variant": "0/6",
+      "course_code": "3/4",
+      "multi_document": "0/9",
+      "insufficient": "12/12"
+     }
+    },
+    "cases": [
+     {
+      "id": "k01",
+      "category": "single_fact",
+      "question": "امتحان پایان‌ترم مدارها و سیستم‌های مجتمع زیستی در چه تاریخ و نوبتی برگزار می‌شود؟",
+      "gold_answer": "05/11/07 عصر",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.7
+     },
+     {
+      "id": "k02",
+      "category": "single_fact",
+      "question": "الکترونیک قدرت ۲ را کدام استاد ارائه می‌دهد؟",
+      "gold_answer": "دکتر خلج",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 13.9
+     },
+     {
+      "id": "k03",
+      "category": "single_fact",
+      "question": "برنامهٔ هفتگی درس تئوری کدینگ چیست؟ روزها و ساعتش را می‌خواهم.",
+      "gold_answer": "سه‌شنبه و یکشنبه از 09:00 تا 10:30",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.4
+     },
+     {
+      "id": "k04",
+      "category": "single_fact",
+      "question": "استاد درس فوتونیک مجتمع که جزو مباحث ویژه در مخابرات است چه کسی است؟",
+      "gold_answer": "دکتر عمارلو",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.0
+     },
+     {
+      "id": "k05",
+      "category": "single_fact",
+      "question": "من دانشجوی ارشد قدرت هستم؛ درس اصول کنترل مدرن در کدام کلاس برگزار می‌شود؟",
+      "gold_answer": "کلاس 9",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 17.0
+     },
+     {
+      "id": "k06",
+      "category": "single_fact",
+      "question": "زمان امتحان درستی‌سنجی عملکردی مدل‌های HDL را اعلام کنید (تاریخ و صبح یا عصر بودن).",
+      "gold_answer": "05/11/05 عصر",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 15.1
+     },
+     {
+      "id": "k07",
+      "category": "single_fact",
+      "question": "برای ثبت‌نام در سیستم‌های چندعاملی پیشرفته چه کد درسی را باید وارد کنم؟",
+      "gold_answer": "8101950",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 18.0
+     },
+     {
+      "id": "k08",
+      "category": "single_fact",
+      "question": "ظرفیت درس روش‌های تجربی در بیوالکترونیک سرطان چند نفر است؟",
+      "gold_answer": "6 نفر",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 18.0
+     },
+     {
+      "id": "k09",
+      "category": "single_fact",
+      "question": "پایان‌نامهٔ کارشناسی ارشد چند واحد دارد؟",
+      "gold_answer": "6 واحد",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 12.9
+     },
+     {
+      "id": "k10",
+      "category": "single_fact",
+      "question": "سیستم‌های تصویرگر پزشکی را چه استادانی تدریس می‌کنند؟",
+      "gold_answer": "دکتر حسین زاده و دکتر حکاک زاده",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.9
+     },
+     {
+      "id": "k11",
+      "category": "single_fact",
+      "question": "در افزونهٔ M معماری RISC-V برای تقسیم بدون علامت از چه دستوری استفاده می‌شود؟",
+      "gold_answer": "DIVU",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "در افزونهٔ M، دستور DIV تقسیم علامت‌دار و DIVU تقسیم بدون علامت را انجام می‌دهد. [1]",
+      "citations": [
+       {
+        "source": "riscv-m-reference-fa",
+        "page": null,
+        "version": 1
+       }
+      ],
+      "ms": 14.4
+     },
+     {
+      "id": "k12",
+      "category": "single_fact",
+      "question": "جلسهٔ روش تحقیق ۲ گرایش شبکه و سیستم‌های امن چه روزی و از چه ساعتی تا چه ساعتی است؟",
+      "gold_answer": "چهارشنبه از 10:30 تا 12:00",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 15.2
+     },
+     {
+      "id": "k13",
+      "category": "colloquial",
+      "question": "شبکه‌های اجتماعی رو این ترم کی درس می‌ده؟",
+      "gold_answer": "دکتر اسدپور",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.8
+     },
+     {
+      "id": "k14",
+      "category": "colloquial",
+      "question": "بچه‌ها حسگرهای نیمه‌هادی تو کدوم کلاسه؟",
+      "gold_answer": "کلاس 211",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.6
+     },
+     {
+      "id": "k15",
+      "category": "colloquial",
+      "question": "شبکه‌های سلولی امتحانش چندمه؟ صبحه یا بعدازظهر؟",
+      "gold_answer": "05/11/06 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 15.2
+     },
+     {
+      "id": "k16",
+      "category": "colloquial",
+      "question": "طراحی ماشین‌های الکتریکی بزرگ چه روزاییه، از ساعت چند تا چند؟",
+      "gold_answer": "دوشنبه و شنبه از 15:00 تا 16:30",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 15.9
+     },
+     {
+      "id": "k17",
+      "category": "colloquial",
+      "question": "واسه فشار قوی پیشرفته باید کجا بریم؟ محل کلاسشو پیدا نمی‌کنم",
+      "gold_answer": "ساختمان فشارقوی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.5
+     },
+     {
+      "id": "k18",
+      "category": "colloquial",
+      "question": "علوم اعصاب محیطی با کیه؟",
+      "gold_answer": "دکتر گنج تابش",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس علوم اعصاب محیطی (مباحث ویژه 1 ) با کد درس 8101344 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر گنج تابش؛ کلاس 208؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/11/06 عصر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       }
+      ],
+      "ms": 12.5
+     },
+     {
+      "id": "k19",
+      "category": "colloquial",
+      "question": "اونی که روش تحقیق ۲ بچه‌های کنترل رو می‌گه اسمش چیه؟",
+      "gold_answer": "دکتر اعرابی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 13.9
+     },
+     {
+      "id": "k20",
+      "category": "persian_variant",
+      "question": "مدرس هاي درس پايگاه داده پيشرفته چه كساني هستند",
+      "gold_answer": "دکتر رهگذر و دکتر زاهدی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.8
+     },
+     {
+      "id": "k21",
+      "category": "persian_variant",
+      "question": "تئوري تكنولوژي ساخت ادوات نيمه هادي چه روزهايي و چه ساعتي تشكيل ميشود",
+      "gold_answer": "دوشنبه و شنبه از 10:30 تا 12:00",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 13.5
+     },
+     {
+      "id": "k22",
+      "category": "persian_variant",
+      "question": "تاريخ امتحان پردازش اطلاعات كوانتومي كيه و صبحه يا عصر",
+      "gold_answer": "05/11/05 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 15.1
+     },
+     {
+      "id": "k23",
+      "category": "persian_variant",
+      "question": "استاد بررسی حالات گزرا در سیستمهای قدرت کیه",
+      "gold_answer": "دکتر ترکمانی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.1
+     },
+     {
+      "id": "k24",
+      "category": "persian_variant",
+      "question": "بیو الکترو مغناطیس توی کدوم کلاس برگزار میشه",
+      "gold_answer": "کلاس 211",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.2
+     },
+     {
+      "id": "k25",
+      "category": "persian_variant",
+      "question": "امتحان مدلهایمولد ترم اول ۱۴0۵ چه تاریخی هست",
+      "gold_answer": "05/11/03 عصر",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 13.5
+     },
+     {
+      "id": "k26",
+      "category": "course_code",
+      "question": "کلاس‌های درس 8101324 چه روزها و چه ساعتی تشکیل می‌شود؟",
+      "gold_answer": "دوشنبه و شنبه از 12:00 تا 13:30",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.5
+     },
+     {
+      "id": "k27",
+      "category": "course_code",
+      "question": "۸۱۱۱۰۰۷ کد چه درسیه؟",
+      "gold_answer": "بهینه سازی و یادگیری توزیع شده",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بهینه سازی و یادگیری توزیع شده با کد درس 8111007 و گروه 01؛ گرایش کنترل؛ واحد 3؛ مدرس دکتر کبریائی؛ کلاس 202؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/10/28 صبح. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p04",
+        "page": 4,
+        "version": 1
+       }
+      ],
+      "ms": 12.5
+     },
+     {
+      "id": "k28",
+      "category": "course_code",
+      "question": "شماره کلاس درس ۸۱۰۱۴۳۱ گروه ۰۱ رو می‌خواستم",
+      "gold_answer": "کلاس 212",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس پردازش سیگنالهای بیولوژیکی با کد درس 8101431 و گروه 01؛ گرایش مهندسی پزشکی؛ واحد 3؛ مدرس دکتر ستاره دان؛ کلاس 212؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/05 صبح. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 13.9
+     },
+     {
+      "id": "k29",
+      "category": "course_code",
+      "question": "کد 8111021 گروه 04 با کدام استاد است؟",
+      "gold_answer": "دکتر فیض",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس روش تحقیق 2 گرایش الکترونیک قدرت و ماشینهای الکتریکی با کد درس 8111021 و گروه 04؛ گرایش قدرت؛ واحد 1؛ مدرس دکتر فیض؛ کلاس 201؛ زمان شنبه از 12:30 تا 13:30؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 15.0
+     },
+     {
+      "id": "k30",
+      "category": "multi_document",
+      "question": "مدار مجتمع فعال خطی (نه پیشرفته) و روش‌های عددی در الکترومغناطیس را چه استادانی درس می‌دهند؟",
+      "gold_answer": "مدار مجتمع فعال خطی: دکتر شعاعی؛ روش‌های عددی در الکترومغناطیس: دکتر فرجی دانا",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.3
+     },
+     {
+      "id": "k31",
+      "category": "multi_document",
+      "question": "می‌خوام فناوری عایق‌ها و فشارقوی رو با شبکه‌های اجتماعی بردارم؛ امتحان هر کدوم چه تاریخیه؟",
+      "gold_answer": "فناوری عایق‌ها و فشارقوی: 05/11/06 صبح؛ شبکه‌های اجتماعی: 05/10/27 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.7
+     },
+     {
+      "id": "k32",
+      "category": "multi_document",
+      "question": "شمارهٔ کلاس MRI و شمارهٔ کلاس مدار مجتمع توان پایین را بگویید.",
+      "gold_answer": "MRI: کلاس 201؛ مدار مجتمع توان پایین: کلاس 210",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 12.8
+     },
+     {
+      "id": "k33",
+      "category": "multi_document",
+      "question": "اسم استاد شبکه عصبی و یادگیری عمیق و استاد درستی‌سنجی عملکردی مدل‌های HDL چیه؟",
+      "gold_answer": "شبکه عصبی و یادگیری عمیق: دکتر کلهر؛ درستی‌سنجی عملکردی مدل‌های HDL: دکتر محمدی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.7
+     },
+     {
+      "id": "k34",
+      "category": "multi_document",
+      "question": "روز و ساعت تشکیل دو درس سیستم‌های کنترل تحمل‌پذیر خطا و امنیت مخابرات (رمزنگاری) را لازم دارم.",
+      "gold_answer": "سیستم‌های کنترل تحمل‌پذیر خطا: سه‌شنبه و یکشنبه از 15:00 تا 16:30؛ امنیت مخابرات: دوشنبه و شنبه از 16:30 تا 18:00",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 15.0
+     },
+     {
+      "id": "k35",
+      "category": "multi_document",
+      "question": "تاریخ آزمون پایانی یادگیری تعاملی و مدل‌سازی و درستی‌یابی صوری را بنویسید.",
+      "gold_answer": "یادگیری تعاملی: 05/11/06 صبح؛ مدل‌سازی و درستی‌یابی صوری: 05/10/30 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 13.9
+     },
+     {
+      "id": "k36",
+      "category": "multi_document",
+      "question": "روش تحقیق ۲ برای گرایش افزاره و برای گرایش نرم‌افزار، هر کدام با چه استادی است؟",
+      "gold_answer": "افزاره: دکتر عبدالاحد؛ نرم‌افزار: دکتر تقی یاره",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.3
+     },
+     {
+      "id": "k37",
+      "category": "multi_document",
+      "question": "کد درس‌های بهره‌برداری از سیستم‌های قدرت و آشوب و کاربردهای آن در مهندسی پزشکی چیه؟",
+      "gold_answer": "بهره‌برداری از سیستم‌های قدرت: 8101121؛ آشوب و کاربردهای آن در مهندسی پزشکی: 8101964",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.7
+     },
+     {
+      "id": "k38",
+      "category": "multi_document",
+      "question": "خودروهای الکتریکی و ترکیبی رو کی درس می‌ده و کلاس بازیابی هوشمند اطلاعات شمارش چنده؟",
+      "gold_answer": "خودروهای الکتریکی و ترکیبی: دکتر رضازاده؛ بازیابی هوشمند اطلاعات: کلاس 203",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.0
+     },
+     {
+      "id": "k39",
+      "category": "insufficient",
+      "question": "درس بلاکچین و رمزارزها رو این ترم کدوم استاد ارائه می‌ده؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.8
+     },
+     {
+      "id": "k40",
+      "category": "insufficient",
+      "question": "امتحان درس پردازش گفتار چه روزی است؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 13.7
+     },
+     {
+      "id": "k41",
+      "category": "insufficient",
+      "question": "پیش‌نیاز درس رباتیک چیه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 15.8
+     },
+     {
+      "id": "k42",
+      "category": "insufficient",
+      "question": "دکتر یزدانی چه ساعت‌هایی برای رفع اشکال در دفترشان هستند؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.7
+     },
+     {
+      "id": "k43",
+      "category": "insufficient",
+      "question": "الکترونیک قدرت ۲ در دانشگاه علم و صنعت چه روزی امتحان دارد؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 13.6
+     },
+     {
+      "id": "k44",
+      "category": "insufficient",
+      "question": "مدرس بینایی ماشین در نیمسال دوم ۱۴۰۴–۱۴۰۵ چه کسی بود؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 17.0
+     },
+     {
+      "id": "k45",
+      "category": "insufficient",
+      "question": "قیمت بلیت تک‌سفرهٔ متروی تهران چنده؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.0
+     },
+     {
+      "id": "k46",
+      "category": "insufficient",
+      "question": "الکترونیک قدرت ۳ تو کدوم کلاسه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 13.8
+     },
+     {
+      "id": "k47",
+      "category": "insufficient",
+      "question": "مدرس گروه ۱۱ درس روش تحقیق ۲ (کد 8111021) کیست؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.9
+     },
+     {
+      "id": "k48",
+      "category": "insufficient",
+      "question": "دینامیک سیستم‌های قدرت ۲ امتحانش چندمه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.6
+     },
+     {
+      "id": "k49",
+      "category": "insufficient",
+      "question": "ظرفیت کلاس شبکه عصبی و یادگیری عمیق چند نفره؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.0
+     },
+     {
+      "id": "k50",
+      "category": "insufficient",
+      "question": "شهریهٔ هر واحد درسی ارشد نوبت دوم چقدر است؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 14.9
+     }
+    ]
+   },
+   "full": {
+    "summary": {
+     "questions": 50,
+     "passed": 43,
+     "pass_rate": 0.86,
+     "pass_rate_95ci": [
+      0.76,
+      0.94
+     ],
+     "fact_correct": 0.816,
+     "citation_precision": 0.842,
+     "citation_recall": 0.829,
+     "correct_abstentions": "12/12",
+     "refused_answerable": 6,
+     "p50_ms": 82.3,
+     "p95_ms": 107.6,
+     "by_category": {
+      "single_fact": "10/12",
+      "colloquial": "5/7",
+      "persian_variant": "6/6",
+      "course_code": "4/4",
+      "multi_document": "6/9",
+      "insufficient": "12/12"
+     }
+    },
+    "cases": [
+     {
+      "id": "k01",
+      "category": "single_fact",
+      "question": "امتحان پایان‌ترم مدارها و سیستم‌های مجتمع زیستی در چه تاریخ و نوبتی برگزار می‌شود؟",
+      "gold_answer": "05/11/07 عصر",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس مدارها و سیستمهای مجتمع زیستی با کد درس 8111031 و گروه 01؛ گرایش الکترونیک؛ امتحان طبق جدول 05/11/07 عصر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       }
+      ],
+      "ms": 156.9
+     },
+     {
+      "id": "k02",
+      "category": "single_fact",
+      "question": "الکترونیک قدرت ۲ را کدام استاد ارائه می‌دهد؟",
+      "gold_answer": "دکتر خلج",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس الکترونیک قدرت 2 با کد درس 8101084 و گروه 01؛ گرایش قدرت؛ مدرس دکتر خلج. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 82.6
+     },
+     {
+      "id": "k03",
+      "category": "single_fact",
+      "question": "برنامهٔ هفتگی درس تئوری کدینگ چیست؟ روزها و ساعتش را می‌خواهم.",
+      "gold_answer": "سه‌شنبه و یکشنبه از 09:00 تا 10:30",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "partial",
+      "answer": "درس تئوری کدینگ با کد درس 8101172 و گروه 01؛ گرایش مخابرات سیستم؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p03",
+        "page": 3,
+        "version": 1
+       }
+      ],
+      "ms": 83.1
+     },
+     {
+      "id": "k04",
+      "category": "single_fact",
+      "question": "استاد درس فوتونیک مجتمع که جزو مباحث ویژه در مخابرات است چه کسی است؟",
+      "gold_answer": "دکتر عمارلو",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس فوتونیک مجتمع ( مباحث ویژه در مخابرات) با کد درس 8101637 و گروه 01؛ گرایش مخابرات میدان؛ مدرس دکتر عمارلو. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p03",
+        "page": 3,
+        "version": 1
+       }
+      ],
+      "ms": 98.8
+     },
+     {
+      "id": "k05",
+      "category": "single_fact",
+      "question": "من دانشجوی ارشد قدرت هستم؛ درس اصول کنترل مدرن در کدام کلاس برگزار می‌شود؟",
+      "gold_answer": "کلاس 9",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 109.6
+     },
+     {
+      "id": "k06",
+      "category": "single_fact",
+      "question": "زمان امتحان درستی‌سنجی عملکردی مدل‌های HDL را اعلام کنید (تاریخ و صبح یا عصر بودن).",
+      "gold_answer": "05/11/05 عصر",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "partial",
+      "answer": "درس درستی سنجی عملکردی مدلهای HDL با کد درس 8101682 و گروه 01؛ گرایش معماری کامپیوتر؛ امتحان طبق جدول 05/11/05 عصر. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p06",
+        "page": 6,
+        "version": 1
+       }
+      ],
+      "ms": 92.3
+     },
+     {
+      "id": "k07",
+      "category": "single_fact",
+      "question": "برای ثبت‌نام در سیستم‌های چندعاملی پیشرفته چه کد درسی را باید وارد کنم؟",
+      "gold_answer": "8101950",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس سیستمهای چندعاملی پیشرفته با کد درس 8101950 و گروه 01. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p07",
+        "page": 7,
+        "version": 1
+       }
+      ],
+      "ms": 99.2
+     },
+     {
+      "id": "k08",
+      "category": "single_fact",
+      "question": "ظرفیت درس روش‌های تجربی در بیوالکترونیک سرطان چند نفر است؟",
+      "gold_answer": "6 نفر",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس روشهای تجربی در بیوالکترونیک سرطان(مباحث ویژه در الکترونیک 2) با کد درس 8101647 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر عبدالاحد؛ کلاس 6؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/03 عصر؛ یادداشت ستون پیش‌نیاز و هم‌نیاز ظرفیت فقط 6 نفر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       }
+      ],
+      "ms": 70.4
+     },
+     {
+      "id": "k09",
+      "category": "single_fact",
+      "question": "پایان‌نامهٔ کارشناسی ارشد چند واحد دارد؟",
+      "gold_answer": "6 واحد",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 70.3
+     },
+     {
+      "id": "k10",
+      "category": "single_fact",
+      "question": "سیستم‌های تصویرگر پزشکی را چه استادانی تدریس می‌کنند؟",
+      "gold_answer": "دکتر حسین زاده و دکتر حکاک زاده",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس سیستمهای تصویرگرپزشکی با کد درس 8101963 و گروه 01؛ گرایش مهندسی پزشکی؛ مدرس دکتر حسین زاده +دکتر حکاک زاده. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 82.3
+     },
+     {
+      "id": "k11",
+      "category": "single_fact",
+      "question": "در افزونهٔ M معماری RISC-V برای تقسیم بدون علامت از چه دستوری استفاده می‌شود؟",
+      "gold_answer": "DIVU",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "در افزونهٔ M، دستور DIV تقسیم علامت‌دار و DIVU تقسیم بدون علامت را انجام می‌دهد. [1]",
+      "citations": [
+       {
+        "source": "riscv-m-reference-fa",
+        "page": null,
+        "version": 1
+       }
+      ],
+      "ms": 58.8
+     },
+     {
+      "id": "k12",
+      "category": "single_fact",
+      "question": "جلسهٔ روش تحقیق ۲ گرایش شبکه و سیستم‌های امن چه روزی و از چه ساعتی تا چه ساعتی است؟",
+      "gold_answer": "چهارشنبه از 10:30 تا 12:00",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس روش تحقیق 2 گرایش شبکه و سیستمهای امن با کد درس 8111021 و گروه 12؛ گرایش شبکه و سیستمهای امن؛ زمان چهارشنبه از 10:30 تا 12:00. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p10",
+        "page": 10,
+        "version": 1
+       }
+      ],
+      "ms": 86.2
+     },
+     {
+      "id": "k13",
+      "category": "colloquial",
+      "question": "شبکه‌های اجتماعی رو این ترم کی درس می‌ده؟",
+      "gold_answer": "دکتر اسدپور",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس شبکه های اجتماعی با کد درس 8101834 و گروه 01؛ گرایش رباتیک؛ مدرس دکتر اسدپور. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       }
+      ],
+      "ms": 82.8
+     },
+     {
+      "id": "k14",
+      "category": "colloquial",
+      "question": "بچه‌ها حسگرهای نیمه‌هادی تو کدوم کلاسه؟",
+      "gold_answer": "کلاس 211",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس حسگرهای نیمه هادی با کد درس 8111024 و گروه 01؛ گرایش الکترونیک؛ کلاس 211. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       }
+      ],
+      "ms": 80.1
+     },
+     {
+      "id": "k15",
+      "category": "colloquial",
+      "question": "شبکه‌های سلولی امتحانش چندمه؟ صبحه یا بعدازظهر؟",
+      "gold_answer": "05/11/06 صبح",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس شبکه های سلولی با کد درس 8101922 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ امتحان طبق جدول 05/11/06 صبح. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p10",
+        "page": 10,
+        "version": 1
+       }
+      ],
+      "ms": 87.4
+     },
+     {
+      "id": "k16",
+      "category": "colloquial",
+      "question": "طراحی ماشین‌های الکتریکی بزرگ چه روزاییه، از ساعت چند تا چند؟",
+      "gold_answer": "دوشنبه و شنبه از 15:00 تا 16:30",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس طراحی ماشینهای الکتریکی بزرگ با کد درس 8111012 و گروه 01؛ گرایش قدرت؛ زمان دوشنبه از 15:00 تا 16:30، شنبه از 15:00 تا 16:30. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 84.4
+     },
+     {
+      "id": "k17",
+      "category": "colloquial",
+      "question": "واسه فشار قوی پیشرفته باید کجا بریم؟ محل کلاسشو پیدا نمی‌کنم",
+      "gold_answer": "ساختمان فشارقوی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 82.5
+     },
+     {
+      "id": "k18",
+      "category": "colloquial",
+      "question": "علوم اعصاب محیطی با کیه؟",
+      "gold_answer": "دکتر گنج تابش",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس علوم اعصاب محیطی (مباحث ویژه 1 ) با کد درس 8101344 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر گنج تابش؛ کلاس 208؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/11/06 عصر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       }
+      ],
+      "ms": 76.9
+     },
+     {
+      "id": "k19",
+      "category": "colloquial",
+      "question": "اونی که روش تحقیق ۲ بچه‌های کنترل رو می‌گه اسمش چیه؟",
+      "gold_answer": "دکتر اعرابی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 56.7
+     },
+     {
+      "id": "k20",
+      "category": "persian_variant",
+      "question": "مدرس هاي درس پايگاه داده پيشرفته چه كساني هستند",
+      "gold_answer": "دکتر رهگذر و دکتر زاهدی",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس پایگاه داده پیشرفته با کد درس 8101596 و گروه 01؛ گرایش نرم افزار؛ مدرس دکتر رهگذر+ دکتر زاهدی. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p07",
+        "page": 7,
+        "version": 1
+       }
+      ],
+      "ms": 83.2
+     },
+     {
+      "id": "k21",
+      "category": "persian_variant",
+      "question": "تئوري تكنولوژي ساخت ادوات نيمه هادي چه روزهايي و چه ساعتي تشكيل ميشود",
+      "gold_answer": "دوشنبه و شنبه از 10:30 تا 12:00",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس تئوری تکنولوژی ساخت ادوات نیمه هادی با کد درس 8101851 و گروه 01؛ گرایش الکترونیک؛ زمان دوشنبه از 10:30 تا 12:00، شنبه از 10:30 تا 12:00. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       }
+      ],
+      "ms": 83.3
+     },
+     {
+      "id": "k22",
+      "category": "persian_variant",
+      "question": "تاريخ امتحان پردازش اطلاعات كوانتومي كيه و صبحه يا عصر",
+      "gold_answer": "05/11/05 صبح",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "partial",
+      "answer": "درس پردازش اطلاعات کوانتومی با کد درس 8111098 و گروه 01؛ گرایش معماری کامپیوتر؛ امتحان طبق جدول 05/11/05 صبح. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p06",
+        "page": 6,
+        "version": 1
+       }
+      ],
+      "ms": 82.4
+     },
+     {
+      "id": "k23",
+      "category": "persian_variant",
+      "question": "استاد بررسی حالات گزرا در سیستمهای قدرت کیه",
+      "gold_answer": "دکتر ترکمانی",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بررسی حالات گذرا در سیستمهای قدرت با کد درس 8101108 و گروه 01؛ گرایش قدرت؛ مدرس دکتر ترکمانی. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 100.1
+     },
+     {
+      "id": "k24",
+      "category": "persian_variant",
+      "question": "بیو الکترو مغناطیس توی کدوم کلاس برگزار میشه",
+      "gold_answer": "کلاس 211",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بیوالکترومغناطیس با کد درس 8101967 و گروه 01؛ گرایش مخابرات میدان؛ کلاس 211. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p03",
+        "page": 3,
+        "version": 1
+       }
+      ],
+      "ms": 94.7
+     },
+     {
+      "id": "k25",
+      "category": "persian_variant",
+      "question": "امتحان مدلهایمولد ترم اول ۱۴0۵ چه تاریخی هست",
+      "gold_answer": "05/11/03 عصر",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس مدلهای مولد با کد درس 8111084 و گروه 01؛ گرایش رباتیک؛ امتحان طبق جدول 05/11/03 عصر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       }
+      ],
+      "ms": 77.3
+     },
+     {
+      "id": "k26",
+      "category": "course_code",
+      "question": "کلاس‌های درس 8101324 چه روزها و چه ساعتی تشکیل می‌شود؟",
+      "gold_answer": "دوشنبه و شنبه از 12:00 تا 13:30",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس آزمون پذیری با کد درس 8101324 و گروه 01؛ گرایش معماری کامپیوتر؛ زمان دوشنبه از 12:00 تا 13:30، شنبه از 12:00 تا 13:30. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p06",
+        "page": 6,
+        "version": 1
+       }
+      ],
+      "ms": 81.6
+     },
+     {
+      "id": "k27",
+      "category": "course_code",
+      "question": "۸۱۱۱۰۰۷ کد چه درسیه؟",
+      "gold_answer": "بهینه سازی و یادگیری توزیع شده",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بهینه سازی و یادگیری توزیع شده با کد درس 8111007 و گروه 01. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p04",
+        "page": 4,
+        "version": 1
+       }
+      ],
+      "ms": 77.2
+     },
+     {
+      "id": "k28",
+      "category": "course_code",
+      "question": "شماره کلاس درس ۸۱۰۱۴۳۱ گروه ۰۱ رو می‌خواستم",
+      "gold_answer": "کلاس 212",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس پردازش سیگنالهای بیولوژیکی با کد درس 8101431 و گروه 01؛ گرایش مهندسی پزشکی؛ کلاس 212؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 80.9
+     },
+     {
+      "id": "k29",
+      "category": "course_code",
+      "question": "کد 8111021 گروه 04 با کدام استاد است؟",
+      "gold_answer": "دکتر فیض",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس روش تحقیق 2 گرایش الکترونیک قدرت و ماشینهای الکتریکی با کد درس 8111021 و گروه 04؛ گرایش قدرت؛ مدرس دکتر فیض. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 80.3
+     },
+     {
+      "id": "k30",
+      "category": "multi_document",
+      "question": "مدار مجتمع فعال خطی (نه پیشرفته) و روش‌های عددی در الکترومغناطیس را چه استادانی درس می‌دهند؟",
+      "gold_answer": "مدار مجتمع فعال خطی: دکتر شعاعی؛ روش‌های عددی در الکترومغناطیس: دکتر فرجی دانا",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس مدارمجتمع فعال خطی با کد درس 8101850 و گروه 01؛ گرایش الکترونیک؛ مدرس دکتر شعاعی. [1]\nدرس روشهای عددی در الکترومغناطیس با کد درس 8101452 و گروه 01؛ گرایش مخابرات میدان؛ مدرس دکتر فرجی دانا. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p03",
+        "page": 3,
+        "version": 1
+       }
+      ],
+      "ms": 88.5
+     },
+     {
+      "id": "k31",
+      "category": "multi_document",
+      "question": "می‌خوام فناوری عایق‌ها و فشارقوی رو با شبکه‌های اجتماعی بردارم؛ امتحان هر کدوم چه تاریخیه؟",
+      "gold_answer": "فناوری عایق‌ها و فشارقوی: 05/11/06 صبح؛ شبکه‌های اجتماعی: 05/10/27 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 76.6
+     },
+     {
+      "id": "k32",
+      "category": "multi_document",
+      "question": "شمارهٔ کلاس MRI و شمارهٔ کلاس مدار مجتمع توان پایین را بگویید.",
+      "gold_answer": "MRI: کلاس 201؛ مدار مجتمع توان پایین: کلاس 210",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس مدارمجتمع توان پایین با کد درس 8101859 و گروه 01؛ گرایش الکترونیک؛ کلاس 210؛ زمان چهارشنبه از 10:30 تا 12:00، یکشنبه از 09:00 تا 10:30. [1]\nدرس MRI با کد درس 8111059 و گروه 01؛ گرایش مهندسی پزشکی؛ کلاس 201؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 86.4
+     },
+     {
+      "id": "k33",
+      "category": "multi_document",
+      "question": "اسم استاد شبکه عصبی و یادگیری عمیق و استاد درستی‌سنجی عملکردی مدل‌های HDL چیه؟",
+      "gold_answer": "شبکه عصبی و یادگیری عمیق: دکتر کلهر؛ درستی‌سنجی عملکردی مدل‌های HDL: دکتر محمدی",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس شبکه عصبی و یادگیری عمیق با کد درس 8111042 و گروه 01؛ گرایش کنترل؛ مدرس دکتر کلهر. [1]\nدرس درستی سنجی عملکردی مدلهای HDL با کد درس 8101682 و گروه 01؛ گرایش معماری کامپیوتر؛ مدرس دکتر محمدی. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p04",
+        "page": 4,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p06",
+        "page": 6,
+        "version": 1
+       }
+      ],
+      "ms": 84.8
+     },
+     {
+      "id": "k34",
+      "category": "multi_document",
+      "question": "روز و ساعت تشکیل دو درس سیستم‌های کنترل تحمل‌پذیر خطا و امنیت مخابرات (رمزنگاری) را لازم دارم.",
+      "gold_answer": "سیستم‌های کنترل تحمل‌پذیر خطا: سه‌شنبه و یکشنبه از 15:00 تا 16:30؛ امنیت مخابرات: دوشنبه و شنبه از 16:30 تا 18:00",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس سیستمهای کنترل تحمل پذیر خطا با کد درس 8111041 و گروه 01؛ گرایش کنترل؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30. [1]\nدرس امنیت مخابرات (رمزنگاری ) با کد درس 8101931 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ زمان دوشنبه از 16:30 تا 18:00، شنبه از 16:30 تا 18:00. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p04",
+        "page": 4,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p10",
+        "page": 10,
+        "version": 1
+       }
+      ],
+      "ms": 96.2
+     },
+     {
+      "id": "k35",
+      "category": "multi_document",
+      "question": "تاریخ آزمون پایانی یادگیری تعاملی و مدل‌سازی و درستی‌یابی صوری را بنویسید.",
+      "gold_answer": "یادگیری تعاملی: 05/11/06 صبح؛ مدل‌سازی و درستی‌یابی صوری: 05/10/30 صبح",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس یادگیری تعاملی با کد درس 8111010 و گروه 01؛ گرایش رباتیک؛ امتحان طبق جدول 05/11/06 صبح. [1]\nدرس مدلسازی و درستی یابی صوری با کد درس 8101951 و گروه 01؛ گرایش نرم افزار؛ امتحان طبق جدول 05/10/30 صبح. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p07",
+        "page": 7,
+        "version": 1
+       }
+      ],
+      "ms": 84.6
+     },
+     {
+      "id": "k36",
+      "category": "multi_document",
+      "question": "روش تحقیق ۲ برای گرایش افزاره و برای گرایش نرم‌افزار، هر کدام با چه استادی است؟",
+      "gold_answer": "افزاره: دکتر عبدالاحد؛ نرم‌افزار: دکتر تقی یاره",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "درسی با این نام در برنامه‌های فعال پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 81.2
+     },
+     {
+      "id": "k37",
+      "category": "multi_document",
+      "question": "کد درس‌های بهره‌برداری از سیستم‌های قدرت و آشوب و کاربردهای آن در مهندسی پزشکی چیه؟",
+      "gold_answer": "بهره‌برداری از سیستم‌های قدرت: 8101121؛ آشوب و کاربردهای آن در مهندسی پزشکی: 8101964",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بهره برداری از سیستمهای قدرت با کد درس 8101121 و گروه 01. [1]\nدرس آشوب و کاربردهای آن در مهندسی پزشکی با کد درس 8101964 و گروه 01. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 84.7
+     },
+     {
+      "id": "k38",
+      "category": "multi_document",
+      "question": "خودروهای الکتریکی و ترکیبی رو کی درس می‌ده و کلاس بازیابی هوشمند اطلاعات شمارش چنده؟",
+      "gold_answer": "خودروهای الکتریکی و ترکیبی: دکتر رضازاده؛ بازیابی هوشمند اطلاعات: کلاس 203",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 1,
+      "citation_recall": 0.5,
+      "action": "partial",
+      "answer": "درس خودروهای الکتریکی و ترکیبی با کد درس 8111048 و گروه 01؛ گرایش قدرت؛ مدرس دکتر رضازاده؛ کلاس 220. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 86.5
+     },
+     {
+      "id": "k39",
+      "category": "insufficient",
+      "question": "درس بلاکچین و رمزارزها رو این ترم کدوم استاد ارائه می‌ده؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "درسی با این نام در برنامه‌های فعال پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 75.5
+     },
+     {
+      "id": "k40",
+      "category": "insufficient",
+      "question": "امتحان درس پردازش گفتار چه روزی است؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 60.8
+     },
+     {
+      "id": "k41",
+      "category": "insufficient",
+      "question": "پیش‌نیاز درس رباتیک چیه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 78.3
+     },
+     {
+      "id": "k42",
+      "category": "insufficient",
+      "question": "دکتر یزدانی چه ساعت‌هایی برای رفع اشکال در دفترشان هستند؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 107.6
+     },
+     {
+      "id": "k43",
+      "category": "insufficient",
+      "question": "الکترونیک قدرت ۲ در دانشگاه علم و صنعت چه روزی امتحان دارد؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+      "citations": [],
+      "ms": 4.5
+     },
+     {
+      "id": "k44",
+      "category": "insufficient",
+      "question": "مدرس بینایی ماشین در نیمسال دوم ۱۴۰۴–۱۴۰۵ چه کسی بود؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+      "citations": [],
+      "ms": 5.0
+     },
+     {
+      "id": "k45",
+      "category": "insufficient",
+      "question": "قیمت بلیت تک‌سفرهٔ متروی تهران چنده؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 56.7
+     },
+     {
+      "id": "k46",
+      "category": "insufficient",
+      "question": "الکترونیک قدرت ۳ تو کدوم کلاسه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 80.7
+     },
+     {
+      "id": "k47",
+      "category": "insufficient",
+      "question": "مدرس گروه ۱۱ درس روش تحقیق ۲ (کد 8111021) کیست؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 79.9
+     },
+     {
+      "id": "k48",
+      "category": "insufficient",
+      "question": "دینامیک سیستم‌های قدرت ۲ امتحانش چندمه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 59.9
+     },
+     {
+      "id": "k49",
+      "category": "insufficient",
+      "question": "ظرفیت کلاس شبکه عصبی و یادگیری عمیق چند نفره؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "دربارهٔ ظرفیت این درس در اسناد فعال شاهدی پیدا نشد.",
+      "citations": [],
+      "ms": 65.3
+     },
+     {
+      "id": "k50",
+      "category": "insufficient",
+      "question": "شهریهٔ هر واحد درسی ارشد نوبت دوم چقدر است؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 71.9
+     }
+    ]
+   }
+  },
+  "char3": {
+   "retrieval": {
+    "questions": 38,
+    "recall_at_1": 0.618,
+    "recall_at_3": 0.855,
+    "recall_at_5": 0.934,
+    "mrr_at_10": 0.809
+   },
+   "plain_rag": {
+    "summary": {
+     "questions": 50,
+     "passed": 15,
+     "pass_rate": 0.3,
+     "pass_rate_95ci": [
+      0.18,
+      0.42
+     ],
+     "fact_correct": 0.079,
+     "citation_precision": 0.079,
+     "citation_recall": 0.079,
+     "correct_abstentions": "12/12",
+     "refused_answerable": 35,
+     "p50_ms": 23.7,
+     "p95_ms": 26.2,
+     "by_category": {
+      "single_fact": "1/12",
+      "colloquial": "1/7",
+      "persian_variant": "0/6",
+      "course_code": "1/4",
+      "multi_document": "0/9",
+      "insufficient": "12/12"
+     }
+    },
+    "cases": [
+     {
+      "id": "k01",
+      "category": "single_fact",
+      "question": "امتحان پایان‌ترم مدارها و سیستم‌های مجتمع زیستی در چه تاریخ و نوبتی برگزار می‌شود؟",
+      "gold_answer": "05/11/07 عصر",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 24.0
+     },
+     {
+      "id": "k02",
+      "category": "single_fact",
+      "question": "الکترونیک قدرت ۲ را کدام استاد ارائه می‌دهد؟",
+      "gold_answer": "دکتر خلج",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 22.3
+     },
+     {
+      "id": "k03",
+      "category": "single_fact",
+      "question": "برنامهٔ هفتگی درس تئوری کدینگ چیست؟ روزها و ساعتش را می‌خواهم.",
+      "gold_answer": "سه‌شنبه و یکشنبه از 09:00 تا 10:30",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 22.1
+     },
+     {
+      "id": "k04",
+      "category": "single_fact",
+      "question": "استاد درس فوتونیک مجتمع که جزو مباحث ویژه در مخابرات است چه کسی است؟",
+      "gold_answer": "دکتر عمارلو",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.3
+     },
+     {
+      "id": "k05",
+      "category": "single_fact",
+      "question": "من دانشجوی ارشد قدرت هستم؛ درس اصول کنترل مدرن در کدام کلاس برگزار می‌شود؟",
+      "gold_answer": "کلاس 9",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.6
+     },
+     {
+      "id": "k06",
+      "category": "single_fact",
+      "question": "زمان امتحان درستی‌سنجی عملکردی مدل‌های HDL را اعلام کنید (تاریخ و صبح یا عصر بودن).",
+      "gold_answer": "05/11/05 عصر",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.8
+     },
+     {
+      "id": "k07",
+      "category": "single_fact",
+      "question": "برای ثبت‌نام در سیستم‌های چندعاملی پیشرفته چه کد درسی را باید وارد کنم؟",
+      "gold_answer": "8101950",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.7
+     },
+     {
+      "id": "k08",
+      "category": "single_fact",
+      "question": "ظرفیت درس روش‌های تجربی در بیوالکترونیک سرطان چند نفر است؟",
+      "gold_answer": "6 نفر",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.3
+     },
+     {
+      "id": "k09",
+      "category": "single_fact",
+      "question": "پایان‌نامهٔ کارشناسی ارشد چند واحد دارد؟",
+      "gold_answer": "6 واحد",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 21.3
+     },
+     {
+      "id": "k10",
+      "category": "single_fact",
+      "question": "سیستم‌های تصویرگر پزشکی را چه استادانی تدریس می‌کنند؟",
+      "gold_answer": "دکتر حسین زاده و دکتر حکاک زاده",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 24.2
+     },
+     {
+      "id": "k11",
+      "category": "single_fact",
+      "question": "در افزونهٔ M معماری RISC-V برای تقسیم بدون علامت از چه دستوری استفاده می‌شود؟",
+      "gold_answer": "DIVU",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "در افزونهٔ M، دستور DIV تقسیم علامت‌دار و DIVU تقسیم بدون علامت را انجام می‌دهد. [1]",
+      "citations": [
+       {
+        "source": "riscv-m-reference-fa",
+        "page": null,
+        "version": 1
+       }
+      ],
+      "ms": 23.8
+     },
+     {
+      "id": "k12",
+      "category": "single_fact",
+      "question": "جلسهٔ روش تحقیق ۲ گرایش شبکه و سیستم‌های امن چه روزی و از چه ساعتی تا چه ساعتی است؟",
+      "gold_answer": "چهارشنبه از 10:30 تا 12:00",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 25.9
+     },
+     {
+      "id": "k13",
+      "category": "colloquial",
+      "question": "شبکه‌های اجتماعی رو این ترم کی درس می‌ده؟",
+      "gold_answer": "دکتر اسدپور",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 22.5
+     },
+     {
+      "id": "k14",
+      "category": "colloquial",
+      "question": "بچه‌ها حسگرهای نیمه‌هادی تو کدوم کلاسه؟",
+      "gold_answer": "کلاس 211",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 24.7
+     },
+     {
+      "id": "k15",
+      "category": "colloquial",
+      "question": "شبکه‌های سلولی امتحانش چندمه؟ صبحه یا بعدازظهر؟",
+      "gold_answer": "05/11/06 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 24.1
+     },
+     {
+      "id": "k16",
+      "category": "colloquial",
+      "question": "طراحی ماشین‌های الکتریکی بزرگ چه روزاییه، از ساعت چند تا چند؟",
+      "gold_answer": "دوشنبه و شنبه از 15:00 تا 16:30",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 24.3
+     },
+     {
+      "id": "k17",
+      "category": "colloquial",
+      "question": "واسه فشار قوی پیشرفته باید کجا بریم؟ محل کلاسشو پیدا نمی‌کنم",
+      "gold_answer": "ساختمان فشارقوی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.8
+     },
+     {
+      "id": "k18",
+      "category": "colloquial",
+      "question": "علوم اعصاب محیطی با کیه؟",
+      "gold_answer": "دکتر گنج تابش",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس علوم اعصاب محیطی (مباحث ویژه 1 ) با کد درس 8101344 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر گنج تابش؛ کلاس 208؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/11/06 عصر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       }
+      ],
+      "ms": 22.8
+     },
+     {
+      "id": "k19",
+      "category": "colloquial",
+      "question": "اونی که روش تحقیق ۲ بچه‌های کنترل رو می‌گه اسمش چیه؟",
+      "gold_answer": "دکتر اعرابی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 24.1
+     },
+     {
+      "id": "k20",
+      "category": "persian_variant",
+      "question": "مدرس هاي درس پايگاه داده پيشرفته چه كساني هستند",
+      "gold_answer": "دکتر رهگذر و دکتر زاهدی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 22.7
+     },
+     {
+      "id": "k21",
+      "category": "persian_variant",
+      "question": "تئوري تكنولوژي ساخت ادوات نيمه هادي چه روزهايي و چه ساعتي تشكيل ميشود",
+      "gold_answer": "دوشنبه و شنبه از 10:30 تا 12:00",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 24.3
+     },
+     {
+      "id": "k22",
+      "category": "persian_variant",
+      "question": "تاريخ امتحان پردازش اطلاعات كوانتومي كيه و صبحه يا عصر",
+      "gold_answer": "05/11/05 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 24.0
+     },
+     {
+      "id": "k23",
+      "category": "persian_variant",
+      "question": "استاد بررسی حالات گزرا در سیستمهای قدرت کیه",
+      "gold_answer": "دکتر ترکمانی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.4
+     },
+     {
+      "id": "k24",
+      "category": "persian_variant",
+      "question": "بیو الکترو مغناطیس توی کدوم کلاس برگزار میشه",
+      "gold_answer": "کلاس 211",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.3
+     },
+     {
+      "id": "k25",
+      "category": "persian_variant",
+      "question": "امتحان مدلهایمولد ترم اول ۱۴0۵ چه تاریخی هست",
+      "gold_answer": "05/11/03 عصر",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.8
+     },
+     {
+      "id": "k26",
+      "category": "course_code",
+      "question": "کلاس‌های درس 8101324 چه روزها و چه ساعتی تشکیل می‌شود؟",
+      "gold_answer": "دوشنبه و شنبه از 12:00 تا 13:30",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 22.6
+     },
+     {
+      "id": "k27",
+      "category": "course_code",
+      "question": "۸۱۱۱۰۰۷ کد چه درسیه؟",
+      "gold_answer": "بهینه سازی و یادگیری توزیع شده",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 20.7
+     },
+     {
+      "id": "k28",
+      "category": "course_code",
+      "question": "شماره کلاس درس ۸۱۰۱۴۳۱ گروه ۰۱ رو می‌خواستم",
+      "gold_answer": "کلاس 212",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس پردازش سیگنالهای بیولوژیکی با کد درس 8101431 و گروه 01؛ گرایش مهندسی پزشکی؛ واحد 3؛ مدرس دکتر ستاره دان؛ کلاس 212؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/05 صبح. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 22.5
+     },
+     {
+      "id": "k29",
+      "category": "course_code",
+      "question": "کد 8111021 گروه 04 با کدام استاد است؟",
+      "gold_answer": "دکتر فیض",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 21.0
+     },
+     {
+      "id": "k30",
+      "category": "multi_document",
+      "question": "مدار مجتمع فعال خطی (نه پیشرفته) و روش‌های عددی در الکترومغناطیس را چه استادانی درس می‌دهند؟",
+      "gold_answer": "مدار مجتمع فعال خطی: دکتر شعاعی؛ روش‌های عددی در الکترومغناطیس: دکتر فرجی دانا",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 24.6
+     },
+     {
+      "id": "k31",
+      "category": "multi_document",
+      "question": "می‌خوام فناوری عایق‌ها و فشارقوی رو با شبکه‌های اجتماعی بردارم؛ امتحان هر کدوم چه تاریخیه؟",
+      "gold_answer": "فناوری عایق‌ها و فشارقوی: 05/11/06 صبح؛ شبکه‌های اجتماعی: 05/10/27 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 24.0
+     },
+     {
+      "id": "k32",
+      "category": "multi_document",
+      "question": "شمارهٔ کلاس MRI و شمارهٔ کلاس مدار مجتمع توان پایین را بگویید.",
+      "gold_answer": "MRI: کلاس 201؛ مدار مجتمع توان پایین: کلاس 210",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 22.9
+     },
+     {
+      "id": "k33",
+      "category": "multi_document",
+      "question": "اسم استاد شبکه عصبی و یادگیری عمیق و استاد درستی‌سنجی عملکردی مدل‌های HDL چیه؟",
+      "gold_answer": "شبکه عصبی و یادگیری عمیق: دکتر کلهر؛ درستی‌سنجی عملکردی مدل‌های HDL: دکتر محمدی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 24.3
+     },
+     {
+      "id": "k34",
+      "category": "multi_document",
+      "question": "روز و ساعت تشکیل دو درس سیستم‌های کنترل تحمل‌پذیر خطا و امنیت مخابرات (رمزنگاری) را لازم دارم.",
+      "gold_answer": "سیستم‌های کنترل تحمل‌پذیر خطا: سه‌شنبه و یکشنبه از 15:00 تا 16:30؛ امنیت مخابرات: دوشنبه و شنبه از 16:30 تا 18:00",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 25.2
+     },
+     {
+      "id": "k35",
+      "category": "multi_document",
+      "question": "تاریخ آزمون پایانی یادگیری تعاملی و مدل‌سازی و درستی‌یابی صوری را بنویسید.",
+      "gold_answer": "یادگیری تعاملی: 05/11/06 صبح؛ مدل‌سازی و درستی‌یابی صوری: 05/10/30 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 25.2
+     },
+     {
+      "id": "k36",
+      "category": "multi_document",
+      "question": "روش تحقیق ۲ برای گرایش افزاره و برای گرایش نرم‌افزار، هر کدام با چه استادی است؟",
+      "gold_answer": "افزاره: دکتر عبدالاحد؛ نرم‌افزار: دکتر تقی یاره",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.4
+     },
+     {
+      "id": "k37",
+      "category": "multi_document",
+      "question": "کد درس‌های بهره‌برداری از سیستم‌های قدرت و آشوب و کاربردهای آن در مهندسی پزشکی چیه؟",
+      "gold_answer": "بهره‌برداری از سیستم‌های قدرت: 8101121؛ آشوب و کاربردهای آن در مهندسی پزشکی: 8101964",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.8
+     },
+     {
+      "id": "k38",
+      "category": "multi_document",
+      "question": "خودروهای الکتریکی و ترکیبی رو کی درس می‌ده و کلاس بازیابی هوشمند اطلاعات شمارش چنده؟",
+      "gold_answer": "خودروهای الکتریکی و ترکیبی: دکتر رضازاده؛ بازیابی هوشمند اطلاعات: کلاس 203",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 25.7
+     },
+     {
+      "id": "k39",
+      "category": "insufficient",
+      "question": "درس بلاکچین و رمزارزها رو این ترم کدوم استاد ارائه می‌ده؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 26.3
+     },
+     {
+      "id": "k40",
+      "category": "insufficient",
+      "question": "امتحان درس پردازش گفتار چه روزی است؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.4
+     },
+     {
+      "id": "k41",
+      "category": "insufficient",
+      "question": "پیش‌نیاز درس رباتیک چیه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.6
+     },
+     {
+      "id": "k42",
+      "category": "insufficient",
+      "question": "دکتر یزدانی چه ساعت‌هایی برای رفع اشکال در دفترشان هستند؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 25.3
+     },
+     {
+      "id": "k43",
+      "category": "insufficient",
+      "question": "الکترونیک قدرت ۲ در دانشگاه علم و صنعت چه روزی امتحان دارد؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 26.2
+     },
+     {
+      "id": "k44",
+      "category": "insufficient",
+      "question": "مدرس بینایی ماشین در نیمسال دوم ۱۴۰۴–۱۴۰۵ چه کسی بود؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 24.2
+     },
+     {
+      "id": "k45",
+      "category": "insufficient",
+      "question": "قیمت بلیت تک‌سفرهٔ متروی تهران چنده؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.9
+     },
+     {
+      "id": "k46",
+      "category": "insufficient",
+      "question": "الکترونیک قدرت ۳ تو کدوم کلاسه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 22.9
+     },
+     {
+      "id": "k47",
+      "category": "insufficient",
+      "question": "مدرس گروه ۱۱ درس روش تحقیق ۲ (کد 8111021) کیست؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 22.5
+     },
+     {
+      "id": "k48",
+      "category": "insufficient",
+      "question": "دینامیک سیستم‌های قدرت ۲ امتحانش چندمه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 23.4
+     },
+     {
+      "id": "k49",
+      "category": "insufficient",
+      "question": "ظرفیت کلاس شبکه عصبی و یادگیری عمیق چند نفره؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 22.7
+     },
+     {
+      "id": "k50",
+      "category": "insufficient",
+      "question": "شهریهٔ هر واحد درسی ارشد نوبت دوم چقدر است؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 21.5
+     }
+    ]
+   },
+   "full": {
+    "summary": {
+     "questions": 50,
+     "passed": 43,
+     "pass_rate": 0.86,
+     "pass_rate_95ci": [
+      0.76,
+      0.94
+     ],
+     "fact_correct": 0.816,
+     "citation_precision": 0.842,
+     "citation_recall": 0.829,
+     "correct_abstentions": "12/12",
+     "refused_answerable": 6,
+     "p50_ms": 81.5,
+     "p95_ms": 100.1,
+     "by_category": {
+      "single_fact": "10/12",
+      "colloquial": "5/7",
+      "persian_variant": "6/6",
+      "course_code": "4/4",
+      "multi_document": "6/9",
+      "insufficient": "12/12"
+     }
+    },
+    "cases": [
+     {
+      "id": "k01",
+      "category": "single_fact",
+      "question": "امتحان پایان‌ترم مدارها و سیستم‌های مجتمع زیستی در چه تاریخ و نوبتی برگزار می‌شود؟",
+      "gold_answer": "05/11/07 عصر",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس مدارها و سیستمهای مجتمع زیستی با کد درس 8111031 و گروه 01؛ گرایش الکترونیک؛ امتحان طبق جدول 05/11/07 عصر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       }
+      ],
+      "ms": 87.1
+     },
+     {
+      "id": "k02",
+      "category": "single_fact",
+      "question": "الکترونیک قدرت ۲ را کدام استاد ارائه می‌دهد؟",
+      "gold_answer": "دکتر خلج",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس الکترونیک قدرت 2 با کد درس 8101084 و گروه 01؛ گرایش قدرت؛ مدرس دکتر خلج. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 80.8
+     },
+     {
+      "id": "k03",
+      "category": "single_fact",
+      "question": "برنامهٔ هفتگی درس تئوری کدینگ چیست؟ روزها و ساعتش را می‌خواهم.",
+      "gold_answer": "سه‌شنبه و یکشنبه از 09:00 تا 10:30",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "partial",
+      "answer": "درس تئوری کدینگ با کد درس 8101172 و گروه 01؛ گرایش مخابرات سیستم؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p03",
+        "page": 3,
+        "version": 1
+       }
+      ],
+      "ms": 82.8
+     },
+     {
+      "id": "k04",
+      "category": "single_fact",
+      "question": "استاد درس فوتونیک مجتمع که جزو مباحث ویژه در مخابرات است چه کسی است؟",
+      "gold_answer": "دکتر عمارلو",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس فوتونیک مجتمع ( مباحث ویژه در مخابرات) با کد درس 8101637 و گروه 01؛ گرایش مخابرات میدان؛ مدرس دکتر عمارلو. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p03",
+        "page": 3,
+        "version": 1
+       }
+      ],
+      "ms": 83.2
+     },
+     {
+      "id": "k05",
+      "category": "single_fact",
+      "question": "من دانشجوی ارشد قدرت هستم؛ درس اصول کنترل مدرن در کدام کلاس برگزار می‌شود؟",
+      "gold_answer": "کلاس 9",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 91.3
+     },
+     {
+      "id": "k06",
+      "category": "single_fact",
+      "question": "زمان امتحان درستی‌سنجی عملکردی مدل‌های HDL را اعلام کنید (تاریخ و صبح یا عصر بودن).",
+      "gold_answer": "05/11/05 عصر",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "partial",
+      "answer": "درس درستی سنجی عملکردی مدلهای HDL با کد درس 8101682 و گروه 01؛ گرایش معماری کامپیوتر؛ امتحان طبق جدول 05/11/05 عصر. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p06",
+        "page": 6,
+        "version": 1
+       }
+      ],
+      "ms": 86.0
+     },
+     {
+      "id": "k07",
+      "category": "single_fact",
+      "question": "برای ثبت‌نام در سیستم‌های چندعاملی پیشرفته چه کد درسی را باید وارد کنم؟",
+      "gold_answer": "8101950",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس سیستمهای چندعاملی پیشرفته با کد درس 8101950 و گروه 01. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p07",
+        "page": 7,
+        "version": 1
+       }
+      ],
+      "ms": 83.7
+     },
+     {
+      "id": "k08",
+      "category": "single_fact",
+      "question": "ظرفیت درس روش‌های تجربی در بیوالکترونیک سرطان چند نفر است؟",
+      "gold_answer": "6 نفر",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس روشهای تجربی در بیوالکترونیک سرطان(مباحث ویژه در الکترونیک 2) با کد درس 8101647 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر عبدالاحد؛ کلاس 6؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/03 عصر؛ یادداشت ستون پیش‌نیاز و هم‌نیاز ظرفیت فقط 6 نفر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       }
+      ],
+      "ms": 66.8
+     },
+     {
+      "id": "k09",
+      "category": "single_fact",
+      "question": "پایان‌نامهٔ کارشناسی ارشد چند واحد دارد؟",
+      "gold_answer": "6 واحد",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 76.0
+     },
+     {
+      "id": "k10",
+      "category": "single_fact",
+      "question": "سیستم‌های تصویرگر پزشکی را چه استادانی تدریس می‌کنند؟",
+      "gold_answer": "دکتر حسین زاده و دکتر حکاک زاده",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس سیستمهای تصویرگرپزشکی با کد درس 8101963 و گروه 01؛ گرایش مهندسی پزشکی؛ مدرس دکتر حسین زاده +دکتر حکاک زاده. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 81.5
+     },
+     {
+      "id": "k11",
+      "category": "single_fact",
+      "question": "در افزونهٔ M معماری RISC-V برای تقسیم بدون علامت از چه دستوری استفاده می‌شود؟",
+      "gold_answer": "DIVU",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "در افزونهٔ M، دستور DIV تقسیم علامت‌دار و DIVU تقسیم بدون علامت را انجام می‌دهد. [1]",
+      "citations": [
+       {
+        "source": "riscv-m-reference-fa",
+        "page": null,
+        "version": 1
+       }
+      ],
+      "ms": 69.5
+     },
+     {
+      "id": "k12",
+      "category": "single_fact",
+      "question": "جلسهٔ روش تحقیق ۲ گرایش شبکه و سیستم‌های امن چه روزی و از چه ساعتی تا چه ساعتی است؟",
+      "gold_answer": "چهارشنبه از 10:30 تا 12:00",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس روش تحقیق 2 گرایش شبکه و سیستمهای امن با کد درس 8111021 و گروه 12؛ گرایش شبکه و سیستمهای امن؛ زمان چهارشنبه از 10:30 تا 12:00. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p10",
+        "page": 10,
+        "version": 1
+       }
+      ],
+      "ms": 87.1
+     },
+     {
+      "id": "k13",
+      "category": "colloquial",
+      "question": "شبکه‌های اجتماعی رو این ترم کی درس می‌ده؟",
+      "gold_answer": "دکتر اسدپور",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس شبکه های اجتماعی با کد درس 8101834 و گروه 01؛ گرایش رباتیک؛ مدرس دکتر اسدپور. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       }
+      ],
+      "ms": 80.6
+     },
+     {
+      "id": "k14",
+      "category": "colloquial",
+      "question": "بچه‌ها حسگرهای نیمه‌هادی تو کدوم کلاسه؟",
+      "gold_answer": "کلاس 211",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس حسگرهای نیمه هادی با کد درس 8111024 و گروه 01؛ گرایش الکترونیک؛ کلاس 211. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       }
+      ],
+      "ms": 80.9
+     },
+     {
+      "id": "k15",
+      "category": "colloquial",
+      "question": "شبکه‌های سلولی امتحانش چندمه؟ صبحه یا بعدازظهر؟",
+      "gold_answer": "05/11/06 صبح",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس شبکه های سلولی با کد درس 8101922 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ امتحان طبق جدول 05/11/06 صبح. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p10",
+        "page": 10,
+        "version": 1
+       }
+      ],
+      "ms": 81.4
+     },
+     {
+      "id": "k16",
+      "category": "colloquial",
+      "question": "طراحی ماشین‌های الکتریکی بزرگ چه روزاییه، از ساعت چند تا چند؟",
+      "gold_answer": "دوشنبه و شنبه از 15:00 تا 16:30",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس طراحی ماشینهای الکتریکی بزرگ با کد درس 8111012 و گروه 01؛ گرایش قدرت؛ زمان دوشنبه از 15:00 تا 16:30، شنبه از 15:00 تا 16:30. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 81.4
+     },
+     {
+      "id": "k17",
+      "category": "colloquial",
+      "question": "واسه فشار قوی پیشرفته باید کجا بریم؟ محل کلاسشو پیدا نمی‌کنم",
+      "gold_answer": "ساختمان فشارقوی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 94.3
+     },
+     {
+      "id": "k18",
+      "category": "colloquial",
+      "question": "علوم اعصاب محیطی با کیه؟",
+      "gold_answer": "دکتر گنج تابش",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس علوم اعصاب محیطی (مباحث ویژه 1 ) با کد درس 8101344 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر گنج تابش؛ کلاس 208؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/11/06 عصر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       }
+      ],
+      "ms": 86.5
+     },
+     {
+      "id": "k19",
+      "category": "colloquial",
+      "question": "اونی که روش تحقیق ۲ بچه‌های کنترل رو می‌گه اسمش چیه؟",
+      "gold_answer": "دکتر اعرابی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 65.8
+     },
+     {
+      "id": "k20",
+      "category": "persian_variant",
+      "question": "مدرس هاي درس پايگاه داده پيشرفته چه كساني هستند",
+      "gold_answer": "دکتر رهگذر و دکتر زاهدی",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس پایگاه داده پیشرفته با کد درس 8101596 و گروه 01؛ گرایش نرم افزار؛ مدرس دکتر رهگذر+ دکتر زاهدی. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p07",
+        "page": 7,
+        "version": 1
+       }
+      ],
+      "ms": 80.4
+     },
+     {
+      "id": "k21",
+      "category": "persian_variant",
+      "question": "تئوري تكنولوژي ساخت ادوات نيمه هادي چه روزهايي و چه ساعتي تشكيل ميشود",
+      "gold_answer": "دوشنبه و شنبه از 10:30 تا 12:00",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس تئوری تکنولوژی ساخت ادوات نیمه هادی با کد درس 8101851 و گروه 01؛ گرایش الکترونیک؛ زمان دوشنبه از 10:30 تا 12:00، شنبه از 10:30 تا 12:00. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       }
+      ],
+      "ms": 82.9
+     },
+     {
+      "id": "k22",
+      "category": "persian_variant",
+      "question": "تاريخ امتحان پردازش اطلاعات كوانتومي كيه و صبحه يا عصر",
+      "gold_answer": "05/11/05 صبح",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "partial",
+      "answer": "درس پردازش اطلاعات کوانتومی با کد درس 8111098 و گروه 01؛ گرایش معماری کامپیوتر؛ امتحان طبق جدول 05/11/05 صبح. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p06",
+        "page": 6,
+        "version": 1
+       }
+      ],
+      "ms": 82.0
+     },
+     {
+      "id": "k23",
+      "category": "persian_variant",
+      "question": "استاد بررسی حالات گزرا در سیستمهای قدرت کیه",
+      "gold_answer": "دکتر ترکمانی",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بررسی حالات گذرا در سیستمهای قدرت با کد درس 8101108 و گروه 01؛ گرایش قدرت؛ مدرس دکتر ترکمانی. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 100.1
+     },
+     {
+      "id": "k24",
+      "category": "persian_variant",
+      "question": "بیو الکترو مغناطیس توی کدوم کلاس برگزار میشه",
+      "gold_answer": "کلاس 211",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بیوالکترومغناطیس با کد درس 8101967 و گروه 01؛ گرایش مخابرات میدان؛ کلاس 211. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p03",
+        "page": 3,
+        "version": 1
+       }
+      ],
+      "ms": 81.5
+     },
+     {
+      "id": "k25",
+      "category": "persian_variant",
+      "question": "امتحان مدلهایمولد ترم اول ۱۴0۵ چه تاریخی هست",
+      "gold_answer": "05/11/03 عصر",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس مدلهای مولد با کد درس 8111084 و گروه 01؛ گرایش رباتیک؛ امتحان طبق جدول 05/11/03 عصر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       }
+      ],
+      "ms": 77.5
+     },
+     {
+      "id": "k26",
+      "category": "course_code",
+      "question": "کلاس‌های درس 8101324 چه روزها و چه ساعتی تشکیل می‌شود؟",
+      "gold_answer": "دوشنبه و شنبه از 12:00 تا 13:30",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس آزمون پذیری با کد درس 8101324 و گروه 01؛ گرایش معماری کامپیوتر؛ زمان دوشنبه از 12:00 تا 13:30، شنبه از 12:00 تا 13:30. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p06",
+        "page": 6,
+        "version": 1
+       }
+      ],
+      "ms": 81.0
+     },
+     {
+      "id": "k27",
+      "category": "course_code",
+      "question": "۸۱۱۱۰۰۷ کد چه درسیه؟",
+      "gold_answer": "بهینه سازی و یادگیری توزیع شده",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بهینه سازی و یادگیری توزیع شده با کد درس 8111007 و گروه 01. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p04",
+        "page": 4,
+        "version": 1
+       }
+      ],
+      "ms": 79.2
+     },
+     {
+      "id": "k28",
+      "category": "course_code",
+      "question": "شماره کلاس درس ۸۱۰۱۴۳۱ گروه ۰۱ رو می‌خواستم",
+      "gold_answer": "کلاس 212",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس پردازش سیگنالهای بیولوژیکی با کد درس 8101431 و گروه 01؛ گرایش مهندسی پزشکی؛ کلاس 212؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 80.2
+     },
+     {
+      "id": "k29",
+      "category": "course_code",
+      "question": "کد 8111021 گروه 04 با کدام استاد است؟",
+      "gold_answer": "دکتر فیض",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس روش تحقیق 2 گرایش الکترونیک قدرت و ماشینهای الکتریکی با کد درس 8111021 و گروه 04؛ گرایش قدرت؛ مدرس دکتر فیض. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 78.1
+     },
+     {
+      "id": "k30",
+      "category": "multi_document",
+      "question": "مدار مجتمع فعال خطی (نه پیشرفته) و روش‌های عددی در الکترومغناطیس را چه استادانی درس می‌دهند؟",
+      "gold_answer": "مدار مجتمع فعال خطی: دکتر شعاعی؛ روش‌های عددی در الکترومغناطیس: دکتر فرجی دانا",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس مدارمجتمع فعال خطی با کد درس 8101850 و گروه 01؛ گرایش الکترونیک؛ مدرس دکتر شعاعی. [1]\nدرس روشهای عددی در الکترومغناطیس با کد درس 8101452 و گروه 01؛ گرایش مخابرات میدان؛ مدرس دکتر فرجی دانا. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p03",
+        "page": 3,
+        "version": 1
+       }
+      ],
+      "ms": 87.2
+     },
+     {
+      "id": "k31",
+      "category": "multi_document",
+      "question": "می‌خوام فناوری عایق‌ها و فشارقوی رو با شبکه‌های اجتماعی بردارم؛ امتحان هر کدوم چه تاریخیه؟",
+      "gold_answer": "فناوری عایق‌ها و فشارقوی: 05/11/06 صبح؛ شبکه‌های اجتماعی: 05/10/27 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 72.6
+     },
+     {
+      "id": "k32",
+      "category": "multi_document",
+      "question": "شمارهٔ کلاس MRI و شمارهٔ کلاس مدار مجتمع توان پایین را بگویید.",
+      "gold_answer": "MRI: کلاس 201؛ مدار مجتمع توان پایین: کلاس 210",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس مدارمجتمع توان پایین با کد درس 8101859 و گروه 01؛ گرایش الکترونیک؛ کلاس 210؛ زمان چهارشنبه از 10:30 تا 12:00، یکشنبه از 09:00 تا 10:30. [1]\nدرس MRI با کد درس 8111059 و گروه 01؛ گرایش مهندسی پزشکی؛ کلاس 201؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 82.2
+     },
+     {
+      "id": "k33",
+      "category": "multi_document",
+      "question": "اسم استاد شبکه عصبی و یادگیری عمیق و استاد درستی‌سنجی عملکردی مدل‌های HDL چیه؟",
+      "gold_answer": "شبکه عصبی و یادگیری عمیق: دکتر کلهر؛ درستی‌سنجی عملکردی مدل‌های HDL: دکتر محمدی",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس شبکه عصبی و یادگیری عمیق با کد درس 8111042 و گروه 01؛ گرایش کنترل؛ مدرس دکتر کلهر. [1]\nدرس درستی سنجی عملکردی مدلهای HDL با کد درس 8101682 و گروه 01؛ گرایش معماری کامپیوتر؛ مدرس دکتر محمدی. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p04",
+        "page": 4,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p06",
+        "page": 6,
+        "version": 1
+       }
+      ],
+      "ms": 85.1
+     },
+     {
+      "id": "k34",
+      "category": "multi_document",
+      "question": "روز و ساعت تشکیل دو درس سیستم‌های کنترل تحمل‌پذیر خطا و امنیت مخابرات (رمزنگاری) را لازم دارم.",
+      "gold_answer": "سیستم‌های کنترل تحمل‌پذیر خطا: سه‌شنبه و یکشنبه از 15:00 تا 16:30؛ امنیت مخابرات: دوشنبه و شنبه از 16:30 تا 18:00",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس سیستمهای کنترل تحمل پذیر خطا با کد درس 8111041 و گروه 01؛ گرایش کنترل؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30. [1]\nدرس امنیت مخابرات (رمزنگاری ) با کد درس 8101931 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ زمان دوشنبه از 16:30 تا 18:00، شنبه از 16:30 تا 18:00. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p04",
+        "page": 4,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p10",
+        "page": 10,
+        "version": 1
+       }
+      ],
+      "ms": 96.2
+     },
+     {
+      "id": "k35",
+      "category": "multi_document",
+      "question": "تاریخ آزمون پایانی یادگیری تعاملی و مدل‌سازی و درستی‌یابی صوری را بنویسید.",
+      "gold_answer": "یادگیری تعاملی: 05/11/06 صبح؛ مدل‌سازی و درستی‌یابی صوری: 05/10/30 صبح",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس یادگیری تعاملی با کد درس 8111010 و گروه 01؛ گرایش رباتیک؛ امتحان طبق جدول 05/11/06 صبح. [1]\nدرس مدلسازی و درستی یابی صوری با کد درس 8101951 و گروه 01؛ گرایش نرم افزار؛ امتحان طبق جدول 05/10/30 صبح. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p07",
+        "page": 7,
+        "version": 1
+       }
+      ],
+      "ms": 86.9
+     },
+     {
+      "id": "k36",
+      "category": "multi_document",
+      "question": "روش تحقیق ۲ برای گرایش افزاره و برای گرایش نرم‌افزار، هر کدام با چه استادی است؟",
+      "gold_answer": "افزاره: دکتر عبدالاحد؛ نرم‌افزار: دکتر تقی یاره",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "درسی با این نام در برنامه‌های فعال پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 102.5
+     },
+     {
+      "id": "k37",
+      "category": "multi_document",
+      "question": "کد درس‌های بهره‌برداری از سیستم‌های قدرت و آشوب و کاربردهای آن در مهندسی پزشکی چیه؟",
+      "gold_answer": "بهره‌برداری از سیستم‌های قدرت: 8101121؛ آشوب و کاربردهای آن در مهندسی پزشکی: 8101964",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بهره برداری از سیستمهای قدرت با کد درس 8101121 و گروه 01. [1]\nدرس آشوب و کاربردهای آن در مهندسی پزشکی با کد درس 8101964 و گروه 01. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 99.9
+     },
+     {
+      "id": "k38",
+      "category": "multi_document",
+      "question": "خودروهای الکتریکی و ترکیبی رو کی درس می‌ده و کلاس بازیابی هوشمند اطلاعات شمارش چنده؟",
+      "gold_answer": "خودروهای الکتریکی و ترکیبی: دکتر رضازاده؛ بازیابی هوشمند اطلاعات: کلاس 203",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 1,
+      "citation_recall": 0.5,
+      "action": "partial",
+      "answer": "درس خودروهای الکتریکی و ترکیبی با کد درس 8111048 و گروه 01؛ گرایش قدرت؛ مدرس دکتر رضازاده؛ کلاس 220. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 87.7
+     },
+     {
+      "id": "k39",
+      "category": "insufficient",
+      "question": "درس بلاکچین و رمزارزها رو این ترم کدوم استاد ارائه می‌ده؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "درسی با این نام در برنامه‌های فعال پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 94.8
+     },
+     {
+      "id": "k40",
+      "category": "insufficient",
+      "question": "امتحان درس پردازش گفتار چه روزی است؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 75.6
+     },
+     {
+      "id": "k41",
+      "category": "insufficient",
+      "question": "پیش‌نیاز درس رباتیک چیه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 83.3
+     },
+     {
+      "id": "k42",
+      "category": "insufficient",
+      "question": "دکتر یزدانی چه ساعت‌هایی برای رفع اشکال در دفترشان هستند؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 128.7
+     },
+     {
+      "id": "k43",
+      "category": "insufficient",
+      "question": "الکترونیک قدرت ۲ در دانشگاه علم و صنعت چه روزی امتحان دارد؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+      "citations": [],
+      "ms": 5.1
+     },
+     {
+      "id": "k44",
+      "category": "insufficient",
+      "question": "مدرس بینایی ماشین در نیمسال دوم ۱۴۰۴–۱۴۰۵ چه کسی بود؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+      "citations": [],
+      "ms": 5.0
+     },
+     {
+      "id": "k45",
+      "category": "insufficient",
+      "question": "قیمت بلیت تک‌سفرهٔ متروی تهران چنده؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 67.8
+     },
+     {
+      "id": "k46",
+      "category": "insufficient",
+      "question": "الکترونیک قدرت ۳ تو کدوم کلاسه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 92.8
+     },
+     {
+      "id": "k47",
+      "category": "insufficient",
+      "question": "مدرس گروه ۱۱ درس روش تحقیق ۲ (کد 8111021) کیست؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 78.6
+     },
+     {
+      "id": "k48",
+      "category": "insufficient",
+      "question": "دینامیک سیستم‌های قدرت ۲ امتحانش چندمه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 59.0
+     },
+     {
+      "id": "k49",
+      "category": "insufficient",
+      "question": "ظرفیت کلاس شبکه عصبی و یادگیری عمیق چند نفره؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "دربارهٔ ظرفیت این درس در اسناد فعال شاهدی پیدا نشد.",
+      "citations": [],
+      "ms": 65.8
+     },
+     {
+      "id": "k50",
+      "category": "insufficient",
+      "question": "شهریهٔ هر واحد درسی ارشد نوبت دوم چقدر است؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 92.2
+     }
+    ]
+   }
+  },
+  "fusion": {
+   "retrieval": {
+    "questions": 38,
+    "recall_at_1": 0.658,
+    "recall_at_3": 0.882,
+    "recall_at_5": 0.934,
+    "mrr_at_10": 0.837
+   },
+   "plain_rag": {
+    "summary": {
+     "questions": 50,
+     "passed": 17,
+     "pass_rate": 0.34,
+     "pass_rate_95ci": [
+      0.22,
+      0.48
+     ],
+     "fact_correct": 0.132,
+     "citation_precision": 0.132,
+     "citation_recall": 0.132,
+     "correct_abstentions": "12/12",
+     "refused_answerable": 33,
+     "p50_ms": 35.0,
+     "p95_ms": 36.1,
+     "by_category": {
+      "single_fact": "1/12",
+      "colloquial": "1/7",
+      "persian_variant": "0/6",
+      "course_code": "3/4",
+      "multi_document": "0/9",
+      "insufficient": "12/12"
+     }
+    },
+    "cases": [
+     {
+      "id": "k01",
+      "category": "single_fact",
+      "question": "امتحان پایان‌ترم مدارها و سیستم‌های مجتمع زیستی در چه تاریخ و نوبتی برگزار می‌شود؟",
+      "gold_answer": "05/11/07 عصر",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.2
+     },
+     {
+      "id": "k02",
+      "category": "single_fact",
+      "question": "الکترونیک قدرت ۲ را کدام استاد ارائه می‌دهد؟",
+      "gold_answer": "دکتر خلج",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.4
+     },
+     {
+      "id": "k03",
+      "category": "single_fact",
+      "question": "برنامهٔ هفتگی درس تئوری کدینگ چیست؟ روزها و ساعتش را می‌خواهم.",
+      "gold_answer": "سه‌شنبه و یکشنبه از 09:00 تا 10:30",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.1
+     },
+     {
+      "id": "k04",
+      "category": "single_fact",
+      "question": "استاد درس فوتونیک مجتمع که جزو مباحث ویژه در مخابرات است چه کسی است؟",
+      "gold_answer": "دکتر عمارلو",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 36.5
+     },
+     {
+      "id": "k05",
+      "category": "single_fact",
+      "question": "من دانشجوی ارشد قدرت هستم؛ درس اصول کنترل مدرن در کدام کلاس برگزار می‌شود؟",
+      "gold_answer": "کلاس 9",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.1
+     },
+     {
+      "id": "k06",
+      "category": "single_fact",
+      "question": "زمان امتحان درستی‌سنجی عملکردی مدل‌های HDL را اعلام کنید (تاریخ و صبح یا عصر بودن).",
+      "gold_answer": "05/11/05 عصر",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.1
+     },
+     {
+      "id": "k07",
+      "category": "single_fact",
+      "question": "برای ثبت‌نام در سیستم‌های چندعاملی پیشرفته چه کد درسی را باید وارد کنم؟",
+      "gold_answer": "8101950",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.4
+     },
+     {
+      "id": "k08",
+      "category": "single_fact",
+      "question": "ظرفیت درس روش‌های تجربی در بیوالکترونیک سرطان چند نفر است؟",
+      "gold_answer": "6 نفر",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.7
+     },
+     {
+      "id": "k09",
+      "category": "single_fact",
+      "question": "پایان‌نامهٔ کارشناسی ارشد چند واحد دارد؟",
+      "gold_answer": "6 واحد",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 32.8
+     },
+     {
+      "id": "k10",
+      "category": "single_fact",
+      "question": "سیستم‌های تصویرگر پزشکی را چه استادانی تدریس می‌کنند؟",
+      "gold_answer": "دکتر حسین زاده و دکتر حکاک زاده",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.4
+     },
+     {
+      "id": "k11",
+      "category": "single_fact",
+      "question": "در افزونهٔ M معماری RISC-V برای تقسیم بدون علامت از چه دستوری استفاده می‌شود؟",
+      "gold_answer": "DIVU",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "در افزونهٔ M، دستور DIV تقسیم علامت‌دار و DIVU تقسیم بدون علامت را انجام می‌دهد. [1]",
+      "citations": [
+       {
+        "source": "riscv-m-reference-fa",
+        "page": null,
+        "version": 1
+       }
+      ],
+      "ms": 37.8
+     },
+     {
+      "id": "k12",
+      "category": "single_fact",
+      "question": "جلسهٔ روش تحقیق ۲ گرایش شبکه و سیستم‌های امن چه روزی و از چه ساعتی تا چه ساعتی است؟",
+      "gold_answer": "چهارشنبه از 10:30 تا 12:00",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.5
+     },
+     {
+      "id": "k13",
+      "category": "colloquial",
+      "question": "شبکه‌های اجتماعی رو این ترم کی درس می‌ده؟",
+      "gold_answer": "دکتر اسدپور",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 33.8
+     },
+     {
+      "id": "k14",
+      "category": "colloquial",
+      "question": "بچه‌ها حسگرهای نیمه‌هادی تو کدوم کلاسه؟",
+      "gold_answer": "کلاس 211",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.0
+     },
+     {
+      "id": "k15",
+      "category": "colloquial",
+      "question": "شبکه‌های سلولی امتحانش چندمه؟ صبحه یا بعدازظهر؟",
+      "gold_answer": "05/11/06 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.7
+     },
+     {
+      "id": "k16",
+      "category": "colloquial",
+      "question": "طراحی ماشین‌های الکتریکی بزرگ چه روزاییه، از ساعت چند تا چند؟",
+      "gold_answer": "دوشنبه و شنبه از 15:00 تا 16:30",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.4
+     },
+     {
+      "id": "k17",
+      "category": "colloquial",
+      "question": "واسه فشار قوی پیشرفته باید کجا بریم؟ محل کلاسشو پیدا نمی‌کنم",
+      "gold_answer": "ساختمان فشارقوی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.7
+     },
+     {
+      "id": "k18",
+      "category": "colloquial",
+      "question": "علوم اعصاب محیطی با کیه؟",
+      "gold_answer": "دکتر گنج تابش",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس علوم اعصاب محیطی (مباحث ویژه 1 ) با کد درس 8101344 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر گنج تابش؛ کلاس 208؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/11/06 عصر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       }
+      ],
+      "ms": 33.3
+     },
+     {
+      "id": "k19",
+      "category": "colloquial",
+      "question": "اونی که روش تحقیق ۲ بچه‌های کنترل رو می‌گه اسمش چیه؟",
+      "gold_answer": "دکتر اعرابی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.7
+     },
+     {
+      "id": "k20",
+      "category": "persian_variant",
+      "question": "مدرس هاي درس پايگاه داده پيشرفته چه كساني هستند",
+      "gold_answer": "دکتر رهگذر و دکتر زاهدی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.0
+     },
+     {
+      "id": "k21",
+      "category": "persian_variant",
+      "question": "تئوري تكنولوژي ساخت ادوات نيمه هادي چه روزهايي و چه ساعتي تشكيل ميشود",
+      "gold_answer": "دوشنبه و شنبه از 10:30 تا 12:00",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.6
+     },
+     {
+      "id": "k22",
+      "category": "persian_variant",
+      "question": "تاريخ امتحان پردازش اطلاعات كوانتومي كيه و صبحه يا عصر",
+      "gold_answer": "05/11/05 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.3
+     },
+     {
+      "id": "k23",
+      "category": "persian_variant",
+      "question": "استاد بررسی حالات گزرا در سیستمهای قدرت کیه",
+      "gold_answer": "دکتر ترکمانی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.3
+     },
+     {
+      "id": "k24",
+      "category": "persian_variant",
+      "question": "بیو الکترو مغناطیس توی کدوم کلاس برگزار میشه",
+      "gold_answer": "کلاس 211",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 33.7
+     },
+     {
+      "id": "k25",
+      "category": "persian_variant",
+      "question": "امتحان مدلهایمولد ترم اول ۱۴0۵ چه تاریخی هست",
+      "gold_answer": "05/11/03 عصر",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 33.8
+     },
+     {
+      "id": "k26",
+      "category": "course_code",
+      "question": "کلاس‌های درس 8101324 چه روزها و چه ساعتی تشکیل می‌شود؟",
+      "gold_answer": "دوشنبه و شنبه از 12:00 تا 13:30",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.0
+     },
+     {
+      "id": "k27",
+      "category": "course_code",
+      "question": "۸۱۱۱۰۰۷ کد چه درسیه؟",
+      "gold_answer": "بهینه سازی و یادگیری توزیع شده",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بهینه سازی و یادگیری توزیع شده با کد درس 8111007 و گروه 01؛ گرایش کنترل؛ واحد 3؛ مدرس دکتر کبریائی؛ کلاس 202؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/10/28 صبح. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p04",
+        "page": 4,
+        "version": 1
+       }
+      ],
+      "ms": 33.3
+     },
+     {
+      "id": "k28",
+      "category": "course_code",
+      "question": "شماره کلاس درس ۸۱۰۱۴۳۱ گروه ۰۱ رو می‌خواستم",
+      "gold_answer": "کلاس 212",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس پردازش سیگنالهای بیولوژیکی با کد درس 8101431 و گروه 01؛ گرایش مهندسی پزشکی؛ واحد 3؛ مدرس دکتر ستاره دان؛ کلاس 212؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/05 صبح. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 34.8
+     },
+     {
+      "id": "k29",
+      "category": "course_code",
+      "question": "کد 8111021 گروه 04 با کدام استاد است؟",
+      "gold_answer": "دکتر فیض",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس روش تحقیق 2 گرایش الکترونیک قدرت و ماشینهای الکتریکی با کد درس 8111021 و گروه 04؛ گرایش قدرت؛ واحد 1؛ مدرس دکتر فیض؛ کلاس 201؛ زمان شنبه از 12:30 تا 13:30؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 33.5
+     },
+     {
+      "id": "k30",
+      "category": "multi_document",
+      "question": "مدار مجتمع فعال خطی (نه پیشرفته) و روش‌های عددی در الکترومغناطیس را چه استادانی درس می‌دهند؟",
+      "gold_answer": "مدار مجتمع فعال خطی: دکتر شعاعی؛ روش‌های عددی در الکترومغناطیس: دکتر فرجی دانا",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.5
+     },
+     {
+      "id": "k31",
+      "category": "multi_document",
+      "question": "می‌خوام فناوری عایق‌ها و فشارقوی رو با شبکه‌های اجتماعی بردارم؛ امتحان هر کدوم چه تاریخیه؟",
+      "gold_answer": "فناوری عایق‌ها و فشارقوی: 05/11/06 صبح؛ شبکه‌های اجتماعی: 05/10/27 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.7
+     },
+     {
+      "id": "k32",
+      "category": "multi_document",
+      "question": "شمارهٔ کلاس MRI و شمارهٔ کلاس مدار مجتمع توان پایین را بگویید.",
+      "gold_answer": "MRI: کلاس 201؛ مدار مجتمع توان پایین: کلاس 210",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.2
+     },
+     {
+      "id": "k33",
+      "category": "multi_document",
+      "question": "اسم استاد شبکه عصبی و یادگیری عمیق و استاد درستی‌سنجی عملکردی مدل‌های HDL چیه؟",
+      "gold_answer": "شبکه عصبی و یادگیری عمیق: دکتر کلهر؛ درستی‌سنجی عملکردی مدل‌های HDL: دکتر محمدی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.2
+     },
+     {
+      "id": "k34",
+      "category": "multi_document",
+      "question": "روز و ساعت تشکیل دو درس سیستم‌های کنترل تحمل‌پذیر خطا و امنیت مخابرات (رمزنگاری) را لازم دارم.",
+      "gold_answer": "سیستم‌های کنترل تحمل‌پذیر خطا: سه‌شنبه و یکشنبه از 15:00 تا 16:30؛ امنیت مخابرات: دوشنبه و شنبه از 16:30 تا 18:00",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.6
+     },
+     {
+      "id": "k35",
+      "category": "multi_document",
+      "question": "تاریخ آزمون پایانی یادگیری تعاملی و مدل‌سازی و درستی‌یابی صوری را بنویسید.",
+      "gold_answer": "یادگیری تعاملی: 05/11/06 صبح؛ مدل‌سازی و درستی‌یابی صوری: 05/10/30 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.3
+     },
+     {
+      "id": "k36",
+      "category": "multi_document",
+      "question": "روش تحقیق ۲ برای گرایش افزاره و برای گرایش نرم‌افزار، هر کدام با چه استادی است؟",
+      "gold_answer": "افزاره: دکتر عبدالاحد؛ نرم‌افزار: دکتر تقی یاره",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 33.9
+     },
+     {
+      "id": "k37",
+      "category": "multi_document",
+      "question": "کد درس‌های بهره‌برداری از سیستم‌های قدرت و آشوب و کاربردهای آن در مهندسی پزشکی چیه؟",
+      "gold_answer": "بهره‌برداری از سیستم‌های قدرت: 8101121؛ آشوب و کاربردهای آن در مهندسی پزشکی: 8101964",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.5
+     },
+     {
+      "id": "k38",
+      "category": "multi_document",
+      "question": "خودروهای الکتریکی و ترکیبی رو کی درس می‌ده و کلاس بازیابی هوشمند اطلاعات شمارش چنده؟",
+      "gold_answer": "خودروهای الکتریکی و ترکیبی: دکتر رضازاده؛ بازیابی هوشمند اطلاعات: کلاس 203",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 36.1
+     },
+     {
+      "id": "k39",
+      "category": "insufficient",
+      "question": "درس بلاکچین و رمزارزها رو این ترم کدوم استاد ارائه می‌ده؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.7
+     },
+     {
+      "id": "k40",
+      "category": "insufficient",
+      "question": "امتحان درس پردازش گفتار چه روزی است؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 33.3
+     },
+     {
+      "id": "k41",
+      "category": "insufficient",
+      "question": "پیش‌نیاز درس رباتیک چیه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.3
+     },
+     {
+      "id": "k42",
+      "category": "insufficient",
+      "question": "دکتر یزدانی چه ساعت‌هایی برای رفع اشکال در دفترشان هستند؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.8
+     },
+     {
+      "id": "k43",
+      "category": "insufficient",
+      "question": "الکترونیک قدرت ۲ در دانشگاه علم و صنعت چه روزی امتحان دارد؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.0
+     },
+     {
+      "id": "k44",
+      "category": "insufficient",
+      "question": "مدرس بینایی ماشین در نیمسال دوم ۱۴۰۴–۱۴۰۵ چه کسی بود؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 36.0
+     },
+     {
+      "id": "k45",
+      "category": "insufficient",
+      "question": "قیمت بلیت تک‌سفرهٔ متروی تهران چنده؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 36.1
+     },
+     {
+      "id": "k46",
+      "category": "insufficient",
+      "question": "الکترونیک قدرت ۳ تو کدوم کلاسه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.4
+     },
+     {
+      "id": "k47",
+      "category": "insufficient",
+      "question": "مدرس گروه ۱۱ درس روش تحقیق ۲ (کد 8111021) کیست؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 34.0
+     },
+     {
+      "id": "k48",
+      "category": "insufficient",
+      "question": "دینامیک سیستم‌های قدرت ۲ امتحانش چندمه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 35.2
+     },
+     {
+      "id": "k49",
+      "category": "insufficient",
+      "question": "ظرفیت کلاس شبکه عصبی و یادگیری عمیق چند نفره؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 36.0
+     },
+     {
+      "id": "k50",
+      "category": "insufficient",
+      "question": "شهریهٔ هر واحد درسی ارشد نوبت دوم چقدر است؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 33.3
+     }
+    ]
+   },
+   "full": {
+    "summary": {
+     "questions": 50,
+     "passed": 43,
+     "pass_rate": 0.86,
+     "pass_rate_95ci": [
+      0.76,
+      0.94
+     ],
+     "fact_correct": 0.816,
+     "citation_precision": 0.842,
+     "citation_recall": 0.829,
+     "correct_abstentions": "12/12",
+     "refused_answerable": 6,
+     "p50_ms": 80.6,
+     "p95_ms": 100.9,
+     "by_category": {
+      "single_fact": "10/12",
+      "colloquial": "5/7",
+      "persian_variant": "6/6",
+      "course_code": "4/4",
+      "multi_document": "6/9",
+      "insufficient": "12/12"
+     }
+    },
+    "cases": [
+     {
+      "id": "k01",
+      "category": "single_fact",
+      "question": "امتحان پایان‌ترم مدارها و سیستم‌های مجتمع زیستی در چه تاریخ و نوبتی برگزار می‌شود؟",
+      "gold_answer": "05/11/07 عصر",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس مدارها و سیستمهای مجتمع زیستی با کد درس 8111031 و گروه 01؛ گرایش الکترونیک؛ امتحان طبق جدول 05/11/07 عصر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       }
+      ],
+      "ms": 85.3
+     },
+     {
+      "id": "k02",
+      "category": "single_fact",
+      "question": "الکترونیک قدرت ۲ را کدام استاد ارائه می‌دهد؟",
+      "gold_answer": "دکتر خلج",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس الکترونیک قدرت 2 با کد درس 8101084 و گروه 01؛ گرایش قدرت؛ مدرس دکتر خلج. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 83.5
+     },
+     {
+      "id": "k03",
+      "category": "single_fact",
+      "question": "برنامهٔ هفتگی درس تئوری کدینگ چیست؟ روزها و ساعتش را می‌خواهم.",
+      "gold_answer": "سه‌شنبه و یکشنبه از 09:00 تا 10:30",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "partial",
+      "answer": "درس تئوری کدینگ با کد درس 8101172 و گروه 01؛ گرایش مخابرات سیستم؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p03",
+        "page": 3,
+        "version": 1
+       }
+      ],
+      "ms": 82.7
+     },
+     {
+      "id": "k04",
+      "category": "single_fact",
+      "question": "استاد درس فوتونیک مجتمع که جزو مباحث ویژه در مخابرات است چه کسی است؟",
+      "gold_answer": "دکتر عمارلو",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس فوتونیک مجتمع ( مباحث ویژه در مخابرات) با کد درس 8101637 و گروه 01؛ گرایش مخابرات میدان؛ مدرس دکتر عمارلو. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p03",
+        "page": 3,
+        "version": 1
+       }
+      ],
+      "ms": 82.5
+     },
+     {
+      "id": "k05",
+      "category": "single_fact",
+      "question": "من دانشجوی ارشد قدرت هستم؛ درس اصول کنترل مدرن در کدام کلاس برگزار می‌شود؟",
+      "gold_answer": "کلاس 9",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 90.7
+     },
+     {
+      "id": "k06",
+      "category": "single_fact",
+      "question": "زمان امتحان درستی‌سنجی عملکردی مدل‌های HDL را اعلام کنید (تاریخ و صبح یا عصر بودن).",
+      "gold_answer": "05/11/05 عصر",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "partial",
+      "answer": "درس درستی سنجی عملکردی مدلهای HDL با کد درس 8101682 و گروه 01؛ گرایش معماری کامپیوتر؛ امتحان طبق جدول 05/11/05 عصر. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p06",
+        "page": 6,
+        "version": 1
+       }
+      ],
+      "ms": 89.8
+     },
+     {
+      "id": "k07",
+      "category": "single_fact",
+      "question": "برای ثبت‌نام در سیستم‌های چندعاملی پیشرفته چه کد درسی را باید وارد کنم؟",
+      "gold_answer": "8101950",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس سیستمهای چندعاملی پیشرفته با کد درس 8101950 و گروه 01. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p07",
+        "page": 7,
+        "version": 1
+       }
+      ],
+      "ms": 83.8
+     },
+     {
+      "id": "k08",
+      "category": "single_fact",
+      "question": "ظرفیت درس روش‌های تجربی در بیوالکترونیک سرطان چند نفر است؟",
+      "gold_answer": "6 نفر",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس روشهای تجربی در بیوالکترونیک سرطان(مباحث ویژه در الکترونیک 2) با کد درس 8101647 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر عبدالاحد؛ کلاس 6؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/03 عصر؛ یادداشت ستون پیش‌نیاز و هم‌نیاز ظرفیت فقط 6 نفر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       }
+      ],
+      "ms": 68.6
+     },
+     {
+      "id": "k09",
+      "category": "single_fact",
+      "question": "پایان‌نامهٔ کارشناسی ارشد چند واحد دارد؟",
+      "gold_answer": "6 واحد",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 87.7
+     },
+     {
+      "id": "k10",
+      "category": "single_fact",
+      "question": "سیستم‌های تصویرگر پزشکی را چه استادانی تدریس می‌کنند؟",
+      "gold_answer": "دکتر حسین زاده و دکتر حکاک زاده",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس سیستمهای تصویرگرپزشکی با کد درس 8101963 و گروه 01؛ گرایش مهندسی پزشکی؛ مدرس دکتر حسین زاده +دکتر حکاک زاده. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 81.4
+     },
+     {
+      "id": "k11",
+      "category": "single_fact",
+      "question": "در افزونهٔ M معماری RISC-V برای تقسیم بدون علامت از چه دستوری استفاده می‌شود؟",
+      "gold_answer": "DIVU",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "در افزونهٔ M، دستور DIV تقسیم علامت‌دار و DIVU تقسیم بدون علامت را انجام می‌دهد. [1]",
+      "citations": [
+       {
+        "source": "riscv-m-reference-fa",
+        "page": null,
+        "version": 1
+       }
+      ],
+      "ms": 79.0
+     },
+     {
+      "id": "k12",
+      "category": "single_fact",
+      "question": "جلسهٔ روش تحقیق ۲ گرایش شبکه و سیستم‌های امن چه روزی و از چه ساعتی تا چه ساعتی است؟",
+      "gold_answer": "چهارشنبه از 10:30 تا 12:00",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس روش تحقیق 2 گرایش شبکه و سیستمهای امن با کد درس 8111021 و گروه 12؛ گرایش شبکه و سیستمهای امن؛ زمان چهارشنبه از 10:30 تا 12:00. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p10",
+        "page": 10,
+        "version": 1
+       }
+      ],
+      "ms": 84.5
+     },
+     {
+      "id": "k13",
+      "category": "colloquial",
+      "question": "شبکه‌های اجتماعی رو این ترم کی درس می‌ده؟",
+      "gold_answer": "دکتر اسدپور",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس شبکه های اجتماعی با کد درس 8101834 و گروه 01؛ گرایش رباتیک؛ مدرس دکتر اسدپور. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       }
+      ],
+      "ms": 78.7
+     },
+     {
+      "id": "k14",
+      "category": "colloquial",
+      "question": "بچه‌ها حسگرهای نیمه‌هادی تو کدوم کلاسه؟",
+      "gold_answer": "کلاس 211",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس حسگرهای نیمه هادی با کد درس 8111024 و گروه 01؛ گرایش الکترونیک؛ کلاس 211. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       }
+      ],
+      "ms": 78.0
+     },
+     {
+      "id": "k15",
+      "category": "colloquial",
+      "question": "شبکه‌های سلولی امتحانش چندمه؟ صبحه یا بعدازظهر؟",
+      "gold_answer": "05/11/06 صبح",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس شبکه های سلولی با کد درس 8101922 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ امتحان طبق جدول 05/11/06 صبح. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p10",
+        "page": 10,
+        "version": 1
+       }
+      ],
+      "ms": 79.7
+     },
+     {
+      "id": "k16",
+      "category": "colloquial",
+      "question": "طراحی ماشین‌های الکتریکی بزرگ چه روزاییه، از ساعت چند تا چند؟",
+      "gold_answer": "دوشنبه و شنبه از 15:00 تا 16:30",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس طراحی ماشینهای الکتریکی بزرگ با کد درس 8111012 و گروه 01؛ گرایش قدرت؛ زمان دوشنبه از 15:00 تا 16:30، شنبه از 15:00 تا 16:30. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 80.6
+     },
+     {
+      "id": "k17",
+      "category": "colloquial",
+      "question": "واسه فشار قوی پیشرفته باید کجا بریم؟ محل کلاسشو پیدا نمی‌کنم",
+      "gold_answer": "ساختمان فشارقوی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 101.4
+     },
+     {
+      "id": "k18",
+      "category": "colloquial",
+      "question": "علوم اعصاب محیطی با کیه؟",
+      "gold_answer": "دکتر گنج تابش",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس علوم اعصاب محیطی (مباحث ویژه 1 ) با کد درس 8101344 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر گنج تابش؛ کلاس 208؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/11/06 عصر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       }
+      ],
+      "ms": 97.3
+     },
+     {
+      "id": "k19",
+      "category": "colloquial",
+      "question": "اونی که روش تحقیق ۲ بچه‌های کنترل رو می‌گه اسمش چیه؟",
+      "gold_answer": "دکتر اعرابی",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 76.4
+     },
+     {
+      "id": "k20",
+      "category": "persian_variant",
+      "question": "مدرس هاي درس پايگاه داده پيشرفته چه كساني هستند",
+      "gold_answer": "دکتر رهگذر و دکتر زاهدی",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس پایگاه داده پیشرفته با کد درس 8101596 و گروه 01؛ گرایش نرم افزار؛ مدرس دکتر رهگذر+ دکتر زاهدی. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p07",
+        "page": 7,
+        "version": 1
+       }
+      ],
+      "ms": 80.0
+     },
+     {
+      "id": "k21",
+      "category": "persian_variant",
+      "question": "تئوري تكنولوژي ساخت ادوات نيمه هادي چه روزهايي و چه ساعتي تشكيل ميشود",
+      "gold_answer": "دوشنبه و شنبه از 10:30 تا 12:00",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس تئوری تکنولوژی ساخت ادوات نیمه هادی با کد درس 8101851 و گروه 01؛ گرایش الکترونیک؛ زمان دوشنبه از 10:30 تا 12:00، شنبه از 10:30 تا 12:00. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       }
+      ],
+      "ms": 82.4
+     },
+     {
+      "id": "k22",
+      "category": "persian_variant",
+      "question": "تاريخ امتحان پردازش اطلاعات كوانتومي كيه و صبحه يا عصر",
+      "gold_answer": "05/11/05 صبح",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "partial",
+      "answer": "درس پردازش اطلاعات کوانتومی با کد درس 8111098 و گروه 01؛ گرایش معماری کامپیوتر؛ امتحان طبق جدول 05/11/05 صبح. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p06",
+        "page": 6,
+        "version": 1
+       }
+      ],
+      "ms": 80.1
+     },
+     {
+      "id": "k23",
+      "category": "persian_variant",
+      "question": "استاد بررسی حالات گزرا در سیستمهای قدرت کیه",
+      "gold_answer": "دکتر ترکمانی",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بررسی حالات گذرا در سیستمهای قدرت با کد درس 8101108 و گروه 01؛ گرایش قدرت؛ مدرس دکتر ترکمانی. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 99.1
+     },
+     {
+      "id": "k24",
+      "category": "persian_variant",
+      "question": "بیو الکترو مغناطیس توی کدوم کلاس برگزار میشه",
+      "gold_answer": "کلاس 211",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بیوالکترومغناطیس با کد درس 8101967 و گروه 01؛ گرایش مخابرات میدان؛ کلاس 211. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p03",
+        "page": 3,
+        "version": 1
+       }
+      ],
+      "ms": 79.2
+     },
+     {
+      "id": "k25",
+      "category": "persian_variant",
+      "question": "امتحان مدلهایمولد ترم اول ۱۴0۵ چه تاریخی هست",
+      "gold_answer": "05/11/03 عصر",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس مدلهای مولد با کد درس 8111084 و گروه 01؛ گرایش رباتیک؛ امتحان طبق جدول 05/11/03 عصر. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       }
+      ],
+      "ms": 77.4
+     },
+     {
+      "id": "k26",
+      "category": "course_code",
+      "question": "کلاس‌های درس 8101324 چه روزها و چه ساعتی تشکیل می‌شود؟",
+      "gold_answer": "دوشنبه و شنبه از 12:00 تا 13:30",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس آزمون پذیری با کد درس 8101324 و گروه 01؛ گرایش معماری کامپیوتر؛ زمان دوشنبه از 12:00 تا 13:30، شنبه از 12:00 تا 13:30. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p06",
+        "page": 6,
+        "version": 1
+       }
+      ],
+      "ms": 80.3
+     },
+     {
+      "id": "k27",
+      "category": "course_code",
+      "question": "۸۱۱۱۰۰۷ کد چه درسیه؟",
+      "gold_answer": "بهینه سازی و یادگیری توزیع شده",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بهینه سازی و یادگیری توزیع شده با کد درس 8111007 و گروه 01. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p04",
+        "page": 4,
+        "version": 1
+       }
+      ],
+      "ms": 76.5
+     },
+     {
+      "id": "k28",
+      "category": "course_code",
+      "question": "شماره کلاس درس ۸۱۰۱۴۳۱ گروه ۰۱ رو می‌خواستم",
+      "gold_answer": "کلاس 212",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس پردازش سیگنالهای بیولوژیکی با کد درس 8101431 و گروه 01؛ گرایش مهندسی پزشکی؛ کلاس 212؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 79.8
+     },
+     {
+      "id": "k29",
+      "category": "course_code",
+      "question": "کد 8111021 گروه 04 با کدام استاد است؟",
+      "gold_answer": "دکتر فیض",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس روش تحقیق 2 گرایش الکترونیک قدرت و ماشینهای الکتریکی با کد درس 8111021 و گروه 04؛ گرایش قدرت؛ مدرس دکتر فیض. [1]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 78.0
+     },
+     {
+      "id": "k30",
+      "category": "multi_document",
+      "question": "مدار مجتمع فعال خطی (نه پیشرفته) و روش‌های عددی در الکترومغناطیس را چه استادانی درس می‌دهند؟",
+      "gold_answer": "مدار مجتمع فعال خطی: دکتر شعاعی؛ روش‌های عددی در الکترومغناطیس: دکتر فرجی دانا",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس مدارمجتمع فعال خطی با کد درس 8101850 و گروه 01؛ گرایش الکترونیک؛ مدرس دکتر شعاعی. [1]\nدرس روشهای عددی در الکترومغناطیس با کد درس 8101452 و گروه 01؛ گرایش مخابرات میدان؛ مدرس دکتر فرجی دانا. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p03",
+        "page": 3,
+        "version": 1
+       }
+      ],
+      "ms": 85.6
+     },
+     {
+      "id": "k31",
+      "category": "multi_document",
+      "question": "می‌خوام فناوری عایق‌ها و فشارقوی رو با شبکه‌های اجتماعی بردارم؛ امتحان هر کدوم چه تاریخیه؟",
+      "gold_answer": "فناوری عایق‌ها و فشارقوی: 05/11/06 صبح؛ شبکه‌های اجتماعی: 05/10/27 صبح",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 71.0
+     },
+     {
+      "id": "k32",
+      "category": "multi_document",
+      "question": "شمارهٔ کلاس MRI و شمارهٔ کلاس مدار مجتمع توان پایین را بگویید.",
+      "gold_answer": "MRI: کلاس 201؛ مدار مجتمع توان پایین: کلاس 210",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس مدارمجتمع توان پایین با کد درس 8101859 و گروه 01؛ گرایش الکترونیک؛ کلاس 210؛ زمان چهارشنبه از 10:30 تا 12:00، یکشنبه از 09:00 تا 10:30. [1]\nدرس MRI با کد درس 8111059 و گروه 01؛ گرایش مهندسی پزشکی؛ کلاس 201؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p01",
+        "page": 1,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 82.9
+     },
+     {
+      "id": "k33",
+      "category": "multi_document",
+      "question": "اسم استاد شبکه عصبی و یادگیری عمیق و استاد درستی‌سنجی عملکردی مدل‌های HDL چیه؟",
+      "gold_answer": "شبکه عصبی و یادگیری عمیق: دکتر کلهر؛ درستی‌سنجی عملکردی مدل‌های HDL: دکتر محمدی",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس شبکه عصبی و یادگیری عمیق با کد درس 8111042 و گروه 01؛ گرایش کنترل؛ مدرس دکتر کلهر. [1]\nدرس درستی سنجی عملکردی مدلهای HDL با کد درس 8101682 و گروه 01؛ گرایش معماری کامپیوتر؛ مدرس دکتر محمدی. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p04",
+        "page": 4,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p06",
+        "page": 6,
+        "version": 1
+       }
+      ],
+      "ms": 83.9
+     },
+     {
+      "id": "k34",
+      "category": "multi_document",
+      "question": "روز و ساعت تشکیل دو درس سیستم‌های کنترل تحمل‌پذیر خطا و امنیت مخابرات (رمزنگاری) را لازم دارم.",
+      "gold_answer": "سیستم‌های کنترل تحمل‌پذیر خطا: سه‌شنبه و یکشنبه از 15:00 تا 16:30؛ امنیت مخابرات: دوشنبه و شنبه از 16:30 تا 18:00",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس سیستمهای کنترل تحمل پذیر خطا با کد درس 8111041 و گروه 01؛ گرایش کنترل؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30. [1]\nدرس امنیت مخابرات (رمزنگاری ) با کد درس 8101931 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ زمان دوشنبه از 16:30 تا 18:00، شنبه از 16:30 تا 18:00. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p04",
+        "page": 4,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p10",
+        "page": 10,
+        "version": 1
+       }
+      ],
+      "ms": 95.0
+     },
+     {
+      "id": "k35",
+      "category": "multi_document",
+      "question": "تاریخ آزمون پایانی یادگیری تعاملی و مدل‌سازی و درستی‌یابی صوری را بنویسید.",
+      "gold_answer": "یادگیری تعاملی: 05/11/06 صبح؛ مدل‌سازی و درستی‌یابی صوری: 05/10/30 صبح",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس یادگیری تعاملی با کد درس 8111010 و گروه 01؛ گرایش رباتیک؛ امتحان طبق جدول 05/11/06 صبح. [1]\nدرس مدلسازی و درستی یابی صوری با کد درس 8101951 و گروه 01؛ گرایش نرم افزار؛ امتحان طبق جدول 05/10/30 صبح. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p05",
+        "page": 5,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p07",
+        "page": 7,
+        "version": 1
+       }
+      ],
+      "ms": 83.4
+     },
+     {
+      "id": "k36",
+      "category": "multi_document",
+      "question": "روش تحقیق ۲ برای گرایش افزاره و برای گرایش نرم‌افزار، هر کدام با چه استادی است؟",
+      "gold_answer": "افزاره: دکتر عبدالاحد؛ نرم‌افزار: دکتر تقی یاره",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 0.0,
+      "citation_recall": 0,
+      "action": "abstain",
+      "answer": "درسی با این نام در برنامه‌های فعال پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 76.3
+     },
+     {
+      "id": "k37",
+      "category": "multi_document",
+      "question": "کد درس‌های بهره‌برداری از سیستم‌های قدرت و آشوب و کاربردهای آن در مهندسی پزشکی چیه؟",
+      "gold_answer": "بهره‌برداری از سیستم‌های قدرت: 8101121؛ آشوب و کاربردهای آن در مهندسی پزشکی: 8101964",
+      "answerable": true,
+      "passed": true,
+      "fact_correct": true,
+      "citation_precision": 1,
+      "citation_recall": 1,
+      "action": "answer",
+      "answer": "درس بهره برداری از سیستمهای قدرت با کد درس 8101121 و گروه 01. [1]\nدرس آشوب و کاربردهای آن در مهندسی پزشکی با کد درس 8101964 و گروه 01. [2]",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       },
+       {
+        "source": "ut-4051-stage-p08",
+        "page": 8,
+        "version": 1
+       }
+      ],
+      "ms": 86.2
+     },
+     {
+      "id": "k38",
+      "category": "multi_document",
+      "question": "خودروهای الکتریکی و ترکیبی رو کی درس می‌ده و کلاس بازیابی هوشمند اطلاعات شمارش چنده؟",
+      "gold_answer": "خودروهای الکتریکی و ترکیبی: دکتر رضازاده؛ بازیابی هوشمند اطلاعات: کلاس 203",
+      "answerable": true,
+      "passed": false,
+      "fact_correct": false,
+      "citation_precision": 1,
+      "citation_recall": 0.5,
+      "action": "partial",
+      "answer": "درس خودروهای الکتریکی و ترکیبی با کد درس 8111048 و گروه 01؛ گرایش قدرت؛ مدرس دکتر رضازاده؛ کلاس 220. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+      "citations": [
+       {
+        "source": "ut-4051-stage-p02",
+        "page": 2,
+        "version": 1
+       }
+      ],
+      "ms": 84.5
+     },
+     {
+      "id": "k39",
+      "category": "insufficient",
+      "question": "درس بلاکچین و رمزارزها رو این ترم کدوم استاد ارائه می‌ده؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "درسی با این نام در برنامه‌های فعال پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 74.9
+     },
+     {
+      "id": "k40",
+      "category": "insufficient",
+      "question": "امتحان درس پردازش گفتار چه روزی است؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 58.8
+     },
+     {
+      "id": "k41",
+      "category": "insufficient",
+      "question": "پیش‌نیاز درس رباتیک چیه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 77.6
+     },
+     {
+      "id": "k42",
+      "category": "insufficient",
+      "question": "دکتر یزدانی چه ساعت‌هایی برای رفع اشکال در دفترشان هستند؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 126.0
+     },
+     {
+      "id": "k43",
+      "category": "insufficient",
+      "question": "الکترونیک قدرت ۲ در دانشگاه علم و صنعت چه روزی امتحان دارد؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+      "citations": [],
+      "ms": 4.6
+     },
+     {
+      "id": "k44",
+      "category": "insufficient",
+      "question": "مدرس بینایی ماشین در نیمسال دوم ۱۴۰۴–۱۴۰۵ چه کسی بود؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+      "citations": [],
+      "ms": 4.8
+     },
+     {
+      "id": "k45",
+      "category": "insufficient",
+      "question": "قیمت بلیت تک‌سفرهٔ متروی تهران چنده؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 77.7
+     },
+     {
+      "id": "k46",
+      "category": "insufficient",
+      "question": "الکترونیک قدرت ۳ تو کدوم کلاسه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 100.9
+     },
+     {
+      "id": "k47",
+      "category": "insufficient",
+      "question": "مدرس گروه ۱۱ درس روش تحقیق ۲ (کد 8111021) کیست؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 80.6
+     },
+     {
+      "id": "k48",
+      "category": "insufficient",
+      "question": "دینامیک سیستم‌های قدرت ۲ امتحانش چندمه؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+      "citations": [],
+      "ms": 63.1
+     },
+     {
+      "id": "k49",
+      "category": "insufficient",
+      "question": "ظرفیت کلاس شبکه عصبی و یادگیری عمیق چند نفره؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "دربارهٔ ظرفیت این درس در اسناد فعال شاهدی پیدا نشد.",
+      "citations": [],
+      "ms": 64.7
+     },
+     {
+      "id": "k50",
+      "category": "insufficient",
+      "question": "شهریهٔ هر واحد درسی ارشد نوبت دوم چقدر است؟",
+      "gold_answer": "در منابع موجود اطلاعاتی برای پاسخ به این پرسش وجود ندارد.",
+      "answerable": false,
+      "passed": true,
+      "fact_correct": null,
+      "citation_precision": null,
+      "citation_recall": null,
+      "action": "abstain",
+      "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+      "citations": [],
+      "ms": 90.6
+     }
+    ]
+   }
+  }
+ }
+}

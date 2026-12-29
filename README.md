@@ -32,11 +32,11 @@ Run Streamlit from the repository root so it loads `.streamlit/config.toml` and 
 
 ## Optional model and sources
 
-For the current connection status, ChatGPT account limitations and a reproducible extractive-versus-model evaluation, see [model setup and evaluation](docs/MODEL_AND_EVALUATION_FA.md). The default setup does not connect a language model.
+For the current connection status, ChatGPT account limitations and a reproducible extractive-versus-model evaluation, see [model setup and evaluation](docs/MODEL_AND_EVALUATION_FA.md). The default setup does not require a language model. A live verification used DeepSeek through a local opencode bridge at `http://127.0.0.1:11437/v1`; the bridge and its agent template are in `scripts/opencode_bridge.py` and `configs/opencode-rag-agent.md`. It requires a local opencode installation, binds to localhost, denies tools and stores no API key.
 
 For a manual exchange with the current ChatGPT conversation, open «بررسی دستی در همین گفت‌وگو» on the question page and download the question and retrieved evidence as Markdown. To export the 50-case development set, run `python scripts/chat_session_export.py --output reports/runs/chat-session-questions.md`. The manually authored answers and automatic lexical check are in `reports/runs/chat-session-answers.md` and `reports/runs/chat-session-score.md`. These do not connect Streamlit to ChatGPT, and the development set was previously seen. Never present these results as a blind benchmark or evidence of automated LLM integration.
 
-For Qwen2.5 3B Instruct or an API, set `LLM_BASE_URL` and `LLM_MODEL`, and `LLM_API_KEY` when required. Enable the synthesis checkbox in Streamlit to generate short Persian claims, each with a verified evidence identifier. Invalid generated claims are withheld or replaced by extractive evidence in the UI. Local endpoints incur no API charges. Remote services receive the question and excerpts and can charge according to their terms. [Local Qwen and E5 setup](docs/CONFIGURATION_AND_BEHAVIOUR.md)
+For Qwen2.5 3B Instruct, DeepSeek through the local opencode bridge, or another Chat Completions endpoint, set `LLM_BASE_URL` and `LLM_MODEL`, and `LLM_API_KEY` when required. Enable the synthesis checkbox in Streamlit to generate short Persian claims, each with a verified evidence identifier. Invalid generated claims are withheld or replaced by extractive evidence in the UI. Local endpoints incur no API charges. Remote services receive the question and excerpts and can charge according to their terms. [Local Qwen and E5 setup](docs/CONFIGURATION_AND_BEHAVIOUR.md)
 
 The Tehran corpus contains staged table facts and rewritten excerpts, with source URLs and provenance in the manifests. Full PDF redistribution rights have not been verified. Technical reference excerpts have their respective licenses recorded in the manifest. PyMuPDF is available under AGPL or a commercial license. [Source provenance and permissions](docs/SOURCE_INTEGRATION_FA.md) · [Manifests](data/manifest.csv) · [PyMuPDF licensing](https://pymupdf.readthedocs.io/en/latest/about.html)
 
@@ -53,7 +53,9 @@ Two question sets were written by a separate AI agent that saw the corpus but ne
 | 2 | char3 | 0.855 | 0.934 | 0.809 | 15/50 | 39/50 | 12/12 |
 | 2 | fusion | 0.882 | 0.934 | 0.837 | 16/50 | 39/50 | 12/12 |
 
-In the historical first runs the 95th percentile answer time was below 50 ms on CPU, with no API cost. Later BM25 reruns recorded 107.6 and 113.7 ms. Fixes made after these runs raise the same sets to 59/60 and 42/50, but those sets are no longer blind. No human has reviewed the labels. [Protocol, error analysis and limitations](docs/HELDOUT_EVALUATION_FA.md)
+In the historical first runs the 95th percentile answer time was below 50 ms on CPU, with no API cost. Later BM25 reruns on the corrected engine recorded 90.4 and 107.6 ms. Fixes made after these runs raise the same sets to 59/60 and 43/50, but those sets are no longer blind. No human has reviewed the labels. [Protocol, error analysis and limitations](docs/HELDOUT_EVALUATION_FA.md)
+
+A live DeepSeek run through the local opencode bridge (`opencode/deepseek-v4.1-flash-free`, BM25, `eval/model_comparison.py`) kept 59/60 and 43/50 on the extractive path and reached 58/60 and 43/50 on the model-synthesis path. The model was actually called only 2 and 6 times; there were 0 connection errors and 1 validator rejection per set (`h46`, `k19`). Reported token totals were 15,880 and 48,314 and reported cost was $0.0; hardware and energy cost were not measured. These sets were already seen and labels are unreviewed. Raw results: `reports/runs/opencode-heldout.json`, `opencode-heldout2.json`, and the UI transcript `reports/runs/opencode-ui-transcript.md`. [Model setup, results and limitations](docs/MODEL_AND_EVALUATION_FA.md)
 
 ```sh
 python eval/heldout.py
@@ -95,10 +97,10 @@ python -m faculty_assistant.pilot --manifest data/tehran-expanded/manifest.csv -
 
 1. **Neighbouring sentence, unsigned division (`k11`).** Ask «در افزونهٔ M معماری RISC-V برای تقسیم بدون علامت از چه دستوری استفاده می‌شود؟». The answer cites the MULHU sentence instead of DIVU.
 2. **Neighbouring sentence, CNN weights (`p11`).** `python eval/pilot.py` passes 19 of 20. The answer about kernel weights cites the sentence on weight sharing, not the sentence that states the weights are shared.
-3. **Over-refusal on free-text rules.** `python eval/nearmiss.py` cites the expected passage for only 7 of 16 answerable questions and prints the failing ones. Paraphrased regulation and technical questions often return "not enough evidence".
+3. **Over-refusal on free-text rules.** `python eval/nearmiss.py` correctly refuses 23 of 24 unanswerable questions but cites the expected passage for only 6 of 16 answerable questions and prints the failing ones. Paraphrased regulation and technical questions often return "not enough evidence".
 
 To demonstrate expected behaviour: `python eval/run.py` (`q07`, two citations), `python eval/support_smoke.py` (abstention on a different attribute). Replacing a document and asking about «نسخهٔ قبلی» cites the archived version with a warning. The [configuration guide](docs/CONFIGURATION_AND_BEHAVIOUR.md) covers noisy PDFs, term scoping and conversation limits.
 
 ## Submission
 
-The final submission ZIP is a clean source snapshot. It contains source code, fixtures, reports, and launchers but no Git history, local databases, credentials or model weights. Publish the contents to an authorized GitHub repository and add its URL before submitting. Read `REPORT_FA.md` for current results and remaining requirements. [فارسی · راهنمای دفاع](docs/DEFENSE_GUIDE_FA.md)
+The final source snapshot is published at [kiyaKarimi/faculty-knowledge-assistant](https://github.com/kiyaKarimi/faculty-knowledge-assistant). It contains source code, fixtures, reports, and launchers but no local databases, credentials or model weights. Read `REPORT_FA.md` or the generated `Faculty_Knowledge_Assistant_Report.pdf` for current results and remaining requirements. [فارسی · راهنمای دفاع](docs/DEFENSE_GUIDE_FA.md)

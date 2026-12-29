@@ -84,7 +84,8 @@ def exact_title_spans(title: str, query: str):
     # Readers drop the conjunction or the word «گرایش», and join or split words freely.
     pattern = "".join(
         optional[word] if word in optional and 0 < position < len(words) - 1
-        else r"\s*".join(map(re.escape, word)) + ("" if position == len(words) - 1 else r"\s*")
+        else r"\s*".join(map(re.escape, word)) + r"(?:\s*(?:های|ها))?"
+        + ("" if position == len(words) - 1 else r"\s*")
         for position, word in enumerate(words)
     )
     if not pattern:

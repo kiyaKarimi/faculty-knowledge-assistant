@@ -1,0 +1,2895 @@
+{
+  "dataset_sha256": "9a2beb02c44bcedd29e06cd38fa059036aa5fc2a1209514025e90d695d4313bc",
+  "dataset": "data\\eval\\heldout.jsonl",
+  "run_date": "2026-12-29T09:02:53+00:00",
+  "warning": "Previously used set; labels not human reviewed; results are not blind.",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "endpoint_host": "127.0.0.1",
+  "price_usd_per_million_tokens": {
+    "prompt": 0.0,
+    "completion": 0.0,
+    "source": "free or local model"
+  },
+  "retrieval_method": "bm25",
+  "systems": {
+    "extractive": {
+      "summary": {
+        "questions": 60,
+        "passed": 59,
+        "pass_rate": 0.983,
+        "pass_rate_95ci": [
+          0.95,
+          1
+        ],
+        "fact_correct": 0.978,
+        "citation_precision": 1,
+        "citation_recall": 0.989,
+        "correct_abstentions": "14/14",
+        "refused_answerable": 0,
+        "p50_ms": 80.8,
+        "p95_ms": 89.7,
+        "by_category": {
+          "single_fact": "14/14",
+          "colloquial": "8/8",
+          "persian_variant": "6/6",
+          "course_code": "6/6",
+          "multi_document": "9/10",
+          "technical": "2/2",
+          "insufficient": "14/14"
+        }
+      },
+      "model_calls": 0,
+      "errors": 0,
+      "validator_rejections": 0,
+      "usage": "not recorded",
+      "cost_usd": "not recorded",
+      "modes": {
+        "structured": 48,
+        "extractive": 12
+      },
+      "cases": [
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس مدارمجتمع توان پایین با کد درس 8101859 و گروه 01؛ گرایش الکترونیک؛ مدرس دکتر افضلی کوشا. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس مدارمجتمع توان پایین با کد درس 8101859 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر افضلی کوشا؛ کلاس 210؛ زمان چهارشنبه از 10:30 تا 12:00، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/10/27 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h01",
+          "question": "مدرس درس «مدار مجتمع توان پایین» در نیمسال اول ۱۴۰۵–۱۴۰۶ چه کسی است؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 161.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس حفاظت دیجیتال سیستمهای قدرت با کد درس 8101507 و گروه 01؛ گرایش قدرت؛ امتحان طبق جدول 05/10/30 صبح. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس حفاظت دیجیتال سیستمهای قدرت با کد درس 8101507 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر صنایع پسند؛ کلاس 202؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/10/30 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h02",
+          "question": "امتحان پایان‌ترم درس حفاظت دیجیتال سیستم‌های قدرت در چه تاریخ و نوبتی برگزار می‌شود؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 87.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس سیستمهای رادار با کد درس 8111063 و گروه 01؛ گرایش مخابرات میدان؛ کلاس 203. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p03",
+              "page": 3,
+              "quote": "درس سیستمهای رادار با کد درس 8111063 و گروه 01؛ گرایش مخابرات میدان؛ واحد 3؛ مدرس دکتر محمدپور اقدم؛ کلاس 203؛ زمان سه‌شنبه از 10:30 تا 12:00، یکشنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/10/30 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h03",
+          "question": "درس سیستم‌های رادار در کدام کلاس تشکیل می‌شود؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 83.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس سیستمهای غیرخطی با کد درس 8111037 و گروه 01؛ گرایش کنترل؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p04",
+              "page": 4,
+              "quote": "درس سیستمهای غیرخطی با کد درس 8111037 و گروه 01؛ گرایش کنترل؛ واحد 3؛ مدرس دکتر یزدان پناه؛ کلاس 202؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/07 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h04",
+          "question": "درس سیستم‌های غیرخطی چه روزهایی و در چه ساعتی برگزار می‌شود؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 83.7,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس رباتیک با کد درس 8101187 و گروه 01؛ گرایش رباتیک؛ مدرس دکترطالع ماسوله. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p05",
+              "page": 5,
+              "quote": "درس رباتیک با کد درس 8101187 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکترطالع ماسوله؛ کلاس 201؛ زمان دوشنبه از 15:00 تا 16:30، شنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/10/27 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h05",
+          "question": "کد درس «رباتیک» که دکتر طالع ماسوله ارائه می‌کند چیست؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 83.4,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس سامانه های سایبر فیزیکی ( بیدرنگ نهفته ) پیشرفته با کد درس 8101920 و گروه 01؛ گرایش معماری کامپیوتر؛ مدرس دکتر کارگهی. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p06",
+              "page": 6,
+              "quote": "درس سامانه های سایبر فیزیکی ( بیدرنگ نهفته ) پیشرفته با کد درس 8101920 و گروه 01؛ گرایش معماری کامپیوتر؛ واحد 3؛ مدرس دکتر کارگهی؛ کلاس 202؛ زمان سه‌شنبه از 10:30 تا 12:00، یکشنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/11/10 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h06",
+          "question": "استاد درس سامانه‌های سایبر فیزیکی (بی‌درنگ نهفته) پیشرفته چه کسی است؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 85.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس مدلسازی و درستی یابی صوری با کد درس 8101951 و گروه 01؛ گرایش نرم افزار؛ مدرس دکتر قاسمی اصفهانی+ دکتر خامس پناه. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p07",
+              "page": 7,
+              "quote": "درس مدلسازی و درستی یابی صوری با کد درس 8101951 و گروه 01؛ گرایش نرم افزار؛ واحد 3؛ مدرس دکتر قاسمی اصفهانی+ دکتر خامس پناه؛ کلاس 208؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/10/30 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h07",
+          "question": "درس مدل‌سازی و درستی‌یابی صوری را کدام استادان ارائه می‌دهند؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 84.0,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس آشوب و کاربردهای آن در مهندسی پزشکی با کد درس 8101964 و گروه 01؛ گرایش مهندسی پزشکی؛ امتحان طبق جدول 05/11/03 عصر. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p08",
+              "page": 8,
+              "quote": "درس آشوب و کاربردهای آن در مهندسی پزشکی با کد درس 8101964 و گروه 01؛ گرایش مهندسی پزشکی؛ واحد 3؛ مدرس دکتر عطیه بیانی؛ کلاس 208؛ زمان دوشنبه از 15:00 تا 16:30، شنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/11/03 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h08",
+          "question": "تاریخ و نوبت امتحان درس آشوب و کاربردهای آن در مهندسی پزشکی چیست؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 83.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس روش تحقیق 2 گرایش سیستمهای دیجیتال با کد درس 8111021 و گروه 13؛ گرایش سیستمهای دیجیتال؛ زمان یکشنبه از 15:00 تا 16:30. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p09",
+              "page": 9,
+              "quote": "درس روش تحقیق 2 گرایش سیستمهای دیجیتال با کد درس 8111021 و گروه 13؛ گرایش سیستمهای دیجیتال؛ واحد 1؛ مدرس دکتر علیزاده؛ کلاس 219؛ زمان یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h09",
+          "question": "کلاس روش تحقیق ۲ گرایش سیستم‌های دیجیتال در چه روز و ساعتی تشکیل می‌شود؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 84.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس سیستمهای چند رسانه ای پیشرفته با کد درس 8101835 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ مدرس دکتر هاشمی. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p10",
+              "page": 10,
+              "quote": "درس سیستمهای چند رسانه ای پیشرفته با کد درس 8101835 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ واحد 3؛ مدرس دکتر هاشمی؛ کلاس 211؛ زمان سه‌شنبه از 13:30 تا 15:00، یکشنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/10/26 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h10",
+          "question": "درس سیستم‌های چندرسانه‌ای پیشرفته توسط کدام استاد تدریس می‌شود؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 85.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس شبکه های مخابرات داده با کد درس 8111071 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ کلاس 210؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p10",
+              "page": 10,
+              "quote": "درس شبکه های مخابرات داده با کد درس 8111071 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ واحد 3؛ مدرس دکتر شاه منصوری؛ کلاس 210؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/10/30 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h11",
+          "question": "شماره کلاس درس شبکه‌های مخابرات داده چیست؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 86.0,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس روش تحقیق 2 گروه کنترل با کد درس 8111021 و گروه 05؛ گرایش کنترل؛ واحد 1. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p04",
+              "page": 4,
+              "quote": "درس روش تحقیق 2 گروه کنترل با کد درس 8111021 و گروه 05؛ گرایش کنترل؛ واحد 1؛ مدرس دکتر اعرابی؛ کلاس 219؛ زمان دوشنبه از 12:30 تا 13:30، شنبه از 12:30 تا 13:30؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h12",
+          "question": "روش تحقیق ۲ گروه کنترل چند واحد است؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 80.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس سیستمهای کنترل حرکت پیشرفته با کد درس 8101441 و گروه 01. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس سیستمهای کنترل حرکت پیشرفته با کد درس 8101441 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر واعظ زاده؛ کلاس 201؛ زمان سه‌شنبه از 13:30 تا 15:00، یکشنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/10/29 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h13",
+          "question": "کد درس سیستم‌های کنترل حرکت پیشرفته را می‌خواستم.",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 89.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس پردازش سیگنالهای بیولوژیکی با کد درس 8101431 و گروه 01؛ گرایش مهندسی پزشکی؛ امتحان طبق جدول 05/11/05 صبح. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p08",
+              "page": 8,
+              "quote": "درس پردازش سیگنالهای بیولوژیکی با کد درس 8101431 و گروه 01؛ گرایش مهندسی پزشکی؛ واحد 3؛ مدرس دکتر ستاره دان؛ کلاس 212؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/05 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h14",
+          "question": "امتحان درس پردازش سیگنال‌های بیولوژیکی چه تاریخی و در کدام نوبت است؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 85.7,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس افزاره های ذخیره انرژی 1 با کد درس 8111027 و گروه 01؛ گرایش الکترونیک؛ مدرس دکتر سنائی. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس افزاره های ذخیره انرژی 1 با کد درس 8111027 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر سنائی؛ کلاس 211؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/03 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h15",
+          "question": "افزاره‌های ذخیره انرژی ۱ رو کی درس می‌ده؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 81.3,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس الکترونیک قدرت 1 با کد درس 8101832 و گروه 01؛ گرایش قدرت؛ زمان سه‌شنبه از 07:30 تا 09:00، یکشنبه از 07:30 تا 09:00. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس الکترونیک قدرت 1 با کد درس 8101832 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر حمزه؛ کلاس 220؛ زمان سه‌شنبه از 07:30 تا 09:00، یکشنبه از 07:30 تا 09:00؛ امتحان طبق جدول 05/11/05 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h16",
+          "question": "الکترونیک قدرت ۱ چه روزایی و ساعت چنده؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 80.7,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس ریاضی مهندسی پیشرفته با کد درس 8101529 و گروه 01؛ گرایش مخابرات میدان؛ کلاس 220؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p03",
+              "page": 3,
+              "quote": "درس ریاضی مهندسی پیشرفته با کد درس 8101529 و گروه 01؛ گرایش مخابرات میدان؛ واحد 3؛ مدرس دکتر راشد؛ کلاس 220؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/11/07 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h17",
+          "question": "کلاس ریاضی مهندسی پیشرفته کجا تشکیل می‌شه؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 81.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس کنترل بهینه با کد درس 8101306 و گروه 01؛ گرایش کنترل؛ امتحان طبق جدول 05/10/29 صبح. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p04",
+              "page": 4,
+              "quote": "درس کنترل بهینه با کد درس 8101306 و گروه 01؛ گرایش کنترل؛ واحد 3؛ مدرس دکتر یغمائی؛ کلاس 207؛ زمان دوشنبه از 10:30 تا 12:00، شنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/10/29 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h18",
+          "question": "امتحان کنترل بهینه کِیه؟ صبحه یا عصر؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 80.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس مدلهای مولد با کد درس 8111084 و گروه 01؛ گرایش رباتیک؛ مدرس دکتر توسلی پور. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p05",
+              "page": 5,
+              "quote": "درس مدلهای مولد با کد درس 8111084 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر توسلی پور؛ کلاس 219؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/11/03 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h19",
+          "question": "استاد مدل‌های مولد این ترم کیه؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 80.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس هوش مصنوعی در سامانه های نهفته با کد درس 8111101 و گروه 01؛ گرایش معماری کامپیوتر؛ کلاس 202. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p06",
+              "page": 6,
+              "quote": "درس هوش مصنوعی در سامانه های نهفته با کد درس 8111101 و گروه 01؛ گرایش معماری کامپیوتر؛ واحد 3؛ مدرس دکتر مدرسی + دکتر صالحی؛ کلاس 202؛ زمان دوشنبه از 15:00 تا 16:30، شنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/10/30 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h20",
+          "question": "برا هوش مصنوعی در سامانه‌های نهفته باید برم کدوم کلاس؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 89.7,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس پایگاه داده پیشرفته با کد درس 8101596 و گروه 01؛ گرایش نرم افزار؛ امتحان طبق جدول 05/11/05 عصر. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p07",
+              "page": 7,
+              "quote": "درس پایگاه داده پیشرفته با کد درس 8101596 و گروه 01؛ گرایش نرم افزار؛ واحد 3؛ مدرس دکتر رهگذر+ دکتر زاهدی؛ کلاس 207؛ زمان سه‌شنبه از 07:30 تا 09:00، یکشنبه از 07:30 تا 09:00؛ امتحان طبق جدول 05/11/05 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h21",
+          "question": "پایگاه داده پیشرفته رو کی امتحان می‌گیرن؟ تاریخش رو می‌خوام",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 85.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس MRI با کد درس 8111059 و گروه 01؛ گرایش مهندسی پزشکی؛ مدرس دکتر حسین زاده. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p08",
+              "page": 8,
+              "quote": "درس MRI با کد درس 8111059 و گروه 01؛ گرایش مهندسی پزشکی؛ واحد 3؛ مدرس دکتر حسین زاده؛ کلاس 201؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/10/26 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h22",
+          "question": "درس MRI با کدوم استاده؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 80.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس شبکه های سلولی با کد درس 8101922 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ مدرس دکتر شاه منصوری. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p10",
+              "page": 10,
+              "quote": "درس شبکه های سلولی با کد درس 8101922 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ واحد 3؛ مدرس دکتر شاه منصوری؛ کلاس 207؛ زمان دوشنبه از 07:30 تا 09:00، شنبه از 07:30 تا 09:00؛ امتحان طبق جدول 05/11/06 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h23",
+          "question": "مدرس درس شبكه هاي سلولي كيست؟",
+          "category": "persian_variant",
+          "answerable": true,
+          "ms": 79.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس مشخصه یابی مواد و افزاره های نیمه رسانا با کد درس 8101873 و گروه 01؛ گرایش الکترونیک؛ کلاس 201. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس مشخصه یابی مواد و افزاره های نیمه رسانا با کد درس 8101873 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر مهاجرزاده؛ کلاس 201؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/10/26 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h24",
+          "question": "درس مشخصه يابي مواد و افزاره هاي نيمه رسانا در كدام كلاس است؟",
+          "category": "persian_variant",
+          "answerable": true,
+          "ms": 83.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس فشارقوی پیشرفته با کد درس 8101615 و گروه 01؛ گرایش قدرت؛ مدرس دکتر میلاد محمدحسین. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس فشارقوی پیشرفته با کد درس 8101615 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر میلاد محمدحسین؛ کلاس ساختمان فشارقوی؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/10/27 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h25",
+          "question": "استاد فشار قوي پيشرفته كيه",
+          "category": "persian_variant",
+          "answerable": true,
+          "ms": 78.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس روشهای عددی در الکترومغناطیس با کد درس 8101452 و گروه 01؛ گرایش مخابرات میدان؛ امتحان طبق جدول 05/11/10 صبح. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p03",
+              "page": 3,
+              "quote": "درس روشهای عددی در الکترومغناطیس با کد درس 8101452 و گروه 01؛ گرایش مخابرات میدان؛ واحد 3؛ مدرس دکتر فرجی دانا؛ کلاس 10؛ زمان دوشنبه از 07:30 تا 09:00، شنبه از 07:30 تا 09:00؛ امتحان طبق جدول 05/11/10 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h26",
+          "question": "تاریخ امتحان روشهای عددی در الکترومغناتیس چه روزیه",
+          "category": "persian_variant",
+          "answerable": true,
+          "ms": 105.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس بینائی ماشین با کد درس 8101429 و گروه 01؛ گرایش رباتیک؛ زمان سه‌شنبه از 16:30 تا 18:00، یکشنبه از 16:30 تا 18:00. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p05",
+              "page": 5,
+              "quote": "درس بینائی ماشین با کد درس 8101429 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر حسینی؛ کلاس 208؛ زمان سه‌شنبه از 16:30 تا 18:00، یکشنبه از 16:30 تا 18:00؛ امتحان طبق جدول 05/11/07 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h27",
+          "question": "بینایی ماشین چه روزهایی و چه ساعتی برگزار میشود",
+          "category": "persian_variant",
+          "answerable": true,
+          "ms": 83.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس امنیت حریم خصوصی کاربرمحور با کد درس 8111112 و گروه 01؛ گرایش نرم افزار؛ کلاس 210. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p07",
+              "page": 7,
+              "quote": "درس امنیت حریم خصوصی کاربرمحور با کد درس 8111112 و گروه 01؛ گرایش نرم افزار؛ واحد 3؛ مدرس دکتر سعیدی؛ کلاس 210؛ زمان سه‌شنبه از 10:30 تا 12:00، یکشنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/10/26 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h28",
+          "question": "ترم اول 1405 درس امنیت حریم خصوصی کاربر محور تو کدوم کلاسه",
+          "category": "persian_variant",
+          "answerable": true,
+          "ms": 79.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس مکانیک کوانتومی با کد درس 8111022 و گروه 01؛ گرایش الکترونیک؛ مدرس دکتر عبدالاحد. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس مکانیک کوانتومی با کد درس 8111022 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر عبدالاحد؛ کلاس 208؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/11/10 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h29",
+          "question": "درس با کد 8111022 را چه کسی تدریس می‌کند؟",
+          "category": "course_code",
+          "answerable": true,
+          "ms": 80.3,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس تئوری جامع و تحلیل ماشینهای الکتریکی با کد درس 8111045 و گروه 01؛ گرایش قدرت؛ امتحان طبق جدول 05/11/10 عصر. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس تئوری جامع و تحلیل ماشینهای الکتریکی با کد درس 8111045 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر فیض؛ کلاس 201؛ زمان دوشنبه از 10:30 تا 12:00، شنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/11/10 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h30",
+          "question": "تاریخ و نوبت امتحان درس 8111045 چیست؟",
+          "category": "course_code",
+          "answerable": true,
+          "ms": 80.2,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس پردازش آرایه ای با کد درس 8111069 و گروه 01؛ گرایش مخابرات سیستم؛ مدرس دکتر اخوان. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p03",
+              "page": 3,
+              "quote": "درس پردازش آرایه ای با کد درس 8111069 و گروه 01؛ گرایش مخابرات سیستم؛ واحد 3؛ مدرس دکتر اخوان؛ کلاس 201؛ زمان سه‌شنبه از 07:30 تا 09:00، یکشنبه از 07:30 تا 09:00؛ امتحان طبق جدول 05/10/26 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h31",
+          "question": "استاد درس ۸۱۱۱۰۶۹ گروه ۰۱ کیه؟",
+          "category": "course_code",
+          "answerable": true,
+          "ms": 79.2,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس بهینه سازی و یادگیری توزیع شده با کد درس 8111007 و گروه 01؛ گرایش کنترل؛ کلاس 202. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p04",
+              "page": 4,
+              "quote": "درس بهینه سازی و یادگیری توزیع شده با کد درس 8111007 و گروه 01؛ گرایش کنترل؛ واحد 3؛ مدرس دکتر کبریائی؛ کلاس 202؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/10/28 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h32",
+          "question": "کد ۸۱۱۱۰۰۷ در کدام کلاس برگزار می‌شود؟",
+          "category": "course_code",
+          "answerable": true,
+          "ms": 80.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس بهینه سازی پیشرفته با کد درس 8101910 و گروه 01؛ گرایش رباتیک؛ زمان سه‌شنبه از 10:30 تا 12:00، یکشنبه از 10:30 تا 12:00. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p05",
+              "page": 5,
+              "quote": "درس بهینه سازی پیشرفته با کد درس 8101910 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر حسینی؛ کلاس 207؛ زمان سه‌شنبه از 10:30 تا 12:00، یکشنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/11/05 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h33",
+          "question": "زمان تشکیل کلاس درس 8101910 گروه 01 چه روزها و ساعتی است؟",
+          "category": "course_code",
+          "answerable": true,
+          "ms": 82.4,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس پردازش سیگنال دیجیتال پیشرفته - ADSP با کد درس 8101414 و گروه 01. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p08",
+              "page": 8,
+              "quote": "درس پردازش سیگنال دیجیتال پیشرفته - ADSP با کد درس 8101414 و گروه 01؛ گرایش مهندسی پزشکی؛ واحد 3؛ مدرس دکتر سلطانیان زاده؛ کلاس 208؛ زمان سه‌شنبه از 13:30 تا 15:00، یکشنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/10/30 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h34",
+          "question": "کد ۸۱۰۱۴۱۴ مربوط به کدام درس است؟",
+          "category": "course_code",
+          "answerable": true,
+          "ms": 78.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس مدار مجتمع فعال خطی پیشرفته با کد درس 8101857 و گروه 01؛ گرایش الکترونیک؛ مدرس دکتر آشتیانی. [1]\nدرس بیوالکترومغناطیس با کد درس 8101967 و گروه 01؛ گرایش مخابرات میدان؛ مدرس دکتر عامری. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس مدار مجتمع فعال خطی پیشرفته با کد درس 8101857 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر آشتیانی؛ کلاس 209؛ زمان سه‌شنبه از 10:30 تا 12:00، یکشنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/11/06 صبح."
+            },
+            {
+              "source": "ut-4051-stage-p03",
+              "page": 3,
+              "quote": "درس بیوالکترومغناطیس با کد درس 8101967 و گروه 01؛ گرایش مخابرات میدان؛ واحد 3؛ مدرس دکتر عامری؛ کلاس 211؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/03 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h35",
+          "question": "مدرس مدار مجتمع فعال خطی پیشرفته و مدرس بیوالکترومغناطیس چه کسانی هستند؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 84.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس دینامیک سیستمهای قدرت 1 با کد درس 8101862 و گروه 01؛ گرایش قدرت؛ امتحان طبق جدول 05/10/29 عصر. [1]\nدرس سیستمهای کنترل تحمل پذیر خطا با کد درس 8111041 و گروه 01؛ گرایش کنترل؛ امتحان طبق جدول 05/10/26 صبح. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس دینامیک سیستمهای قدرت 1 با کد درس 8101862 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر عابدینی؛ کلاس 201؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/10/29 عصر."
+            },
+            {
+              "source": "ut-4051-stage-p04",
+              "page": 4,
+              "quote": "درس سیستمهای کنترل تحمل پذیر خطا با کد درس 8111041 و گروه 01؛ گرایش کنترل؛ واحد 3؛ مدرس دکتر عباسیان؛ کلاس 211؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/10/26 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h36",
+          "question": "تاریخ امتحان دو درس «دینامیک سیستم‌های قدرت ۱» و «سیستم‌های کنترل تحمل‌پذیر خطا» را بگویید.",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 97.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس یادگیری تعاملی با کد درس 8111010 و گروه 01؛ گرایش رباتیک؛ کلاس 219. [1]\nدرس آشوب و کاربردهای آن در مهندسی پزشکی با کد درس 8101964 و گروه 01؛ گرایش مهندسی پزشکی؛ کلاس 208. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p05",
+              "page": 5,
+              "quote": "درس یادگیری تعاملی با کد درس 8111010 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر نیلی؛ کلاس 219؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/06 صبح."
+            },
+            {
+              "source": "ut-4051-stage-p08",
+              "page": 8,
+              "quote": "درس آشوب و کاربردهای آن در مهندسی پزشکی با کد درس 8101964 و گروه 01؛ گرایش مهندسی پزشکی؛ واحد 3؛ مدرس دکتر عطیه بیانی؛ کلاس 208؛ زمان دوشنبه از 15:00 تا 16:30، شنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/11/03 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h37",
+          "question": "یادگیری تعاملی و آشوب و کاربردهای آن در مهندسی پزشکی هر کدوم تو چه کلاسی برگزار می‌شن؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 74.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس آزمون پذیری با کد درس 8101324 و گروه 01؛ گرایش معماری کامپیوتر؛ مدرس دکتر نوابی. [1]\nدرس بازیابی هوشمند اطلاعات با کد درس 8101500 و گروه 01؛ گرایش نرم افزار؛ مدرس دکتر شاکری. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p06",
+              "page": 6,
+              "quote": "درس آزمون پذیری با کد درس 8101324 و گروه 01؛ گرایش معماری کامپیوتر؛ واحد 3؛ مدرس دکتر نوابی؛ کلاس 220؛ زمان دوشنبه از 12:00 تا 13:30، شنبه از 12:00 تا 13:30؛ امتحان طبق جدول 05/10/27 صبح."
+            },
+            {
+              "source": "ut-4051-stage-p07",
+              "page": 7,
+              "quote": "درس بازیابی هوشمند اطلاعات با کد درس 8101500 و گروه 01؛ گرایش نرم افزار؛ واحد 3؛ مدرس دکتر شاکری؛ کلاس 203؛ زمان سه‌شنبه از 13:30 تا 15:00، یکشنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/11/07 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h38",
+          "question": "استاد درس آزمون‌پذیری و استاد درس بازیابی هوشمند اطلاعات را معرفی کنید.",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 85.3,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "partial",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس روش تحقیق 2 گرایش سیستمهای دیجیتال با کد درس 8111021 و گروه 13؛ گرایش سیستمهای دیجیتال؛ مدرس دکتر علیزاده. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p09",
+              "page": 9,
+              "quote": "درس روش تحقیق 2 گرایش سیستمهای دیجیتال با کد درس 8111021 و گروه 13؛ گرایش سیستمهای دیجیتال؛ واحد 1؛ مدرس دکتر علیزاده؛ کلاس 219؛ زمان یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            }
+          ],
+          "passed": false,
+          "fact_correct": false,
+          "citation_precision": 1,
+          "citation_recall": 0.5,
+          "id": "h39",
+          "question": "روش تحقیق ۲ در گرایش سیستم‌های دیجیتال و در گرایش شبکه و سیستم‌های امن را به‌ترتیب کدام استادان ارائه می‌کنند؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 77.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس تئوری تکنولوژی ساخت ادوات نیمه هادی با کد درس 8101851 و گروه 01؛ گرایش الکترونیک؛ امتحان طبق جدول 05/10/29 عصر. [1]\nدرس امنیت مخابرات (رمزنگاری ) با کد درس 8101931 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ امتحان طبق جدول 05/10/27 عصر. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس تئوری تکنولوژی ساخت ادوات نیمه هادی با کد درس 8101851 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر کلاهدوز؛ کلاس 208؛ زمان دوشنبه از 10:30 تا 12:00، شنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/10/29 عصر."
+            },
+            {
+              "source": "ut-4051-stage-p10",
+              "page": 10,
+              "quote": "درس امنیت مخابرات (رمزنگاری ) با کد درس 8101931 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ واحد 3؛ مدرس دکتر اخائی؛ کلاس 219؛ زمان دوشنبه از 16:30 تا 18:00، شنبه از 16:30 تا 18:00؛ امتحان طبق جدول 05/10/27 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h40",
+          "question": "امتحان «تئوری تکنولوژی ساخت ادوات نیمه‌هادی» و امتحان «امنیت مخابرات (رمزنگاری)» در چه تاریخ‌هایی است؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 89.3,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس روش تحقیق 2 گرایش مخابرات با کد درس 8111021 و گروه 01؛ گرایش مخابرات؛ زمان سه‌شنبه از 12:00 تا 13:30. [1]\nدرس روش تحقیق 2 گرایش رباتیک با کد درس 8111021 و گروه 10؛ گرایش رباتیک؛ زمان دوشنبه از 12:00 تا 13:30، شنبه از 12:00 تا 13:30. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p03",
+              "page": 3,
+              "quote": "درس روش تحقیق 2 گرایش مخابرات با کد درس 8111021 و گروه 01؛ گرایش مخابرات؛ واحد 1؛ مدرس دکتر کمره ای؛ کلاس 4؛ زمان سه‌شنبه از 12:00 تا 13:30؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            },
+            {
+              "source": "ut-4051-stage-p05",
+              "page": 5,
+              "quote": "درس روش تحقیق 2 گرایش رباتیک با کد درس 8111021 و گروه 10؛ گرایش رباتیک؛ واحد 1؛ مدرس دکتر نیلی؛ کلاس 207؛ زمان دوشنبه از 12:00 تا 13:30، شنبه از 12:00 تا 13:30؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h41",
+          "question": "روش تحقیق ۲ گرایش مخابرات و روش تحقیق ۲ گرایش رباتیک هر کدام چه روزها و ساعتی تشکیل می‌شوند؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 75.0,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس روش تحقیق 2 معماری کامپیوتر با کد درس 8111021 و گروه 08؛ گرایش معماری کامپیوتر؛ کلاس 201؛ زمان چهارشنبه از 13:30 تا 15:00. [1]\nدرس روش تحقیق 2 گرایش نرم افزار با کد درس 8111021 و گروه 09؛ گرایش نرم افزار؛ کلاس 219؛ زمان سه‌شنبه از 16:30 تا 18:00، یکشنبه از 16:30 تا 18:00. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p06",
+              "page": 6,
+              "quote": "درس روش تحقیق 2 معماری کامپیوتر با کد درس 8111021 و گروه 08؛ گرایش معماری کامپیوتر؛ واحد 1؛ مدرس دکتر صالحی +دکتر مدرسی؛ کلاس 201؛ زمان چهارشنبه از 13:30 تا 15:00؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            },
+            {
+              "source": "ut-4051-stage-p07",
+              "page": 7,
+              "quote": "درس روش تحقیق 2 گرایش نرم افزار با کد درس 8111021 و گروه 09؛ گرایش نرم افزار؛ واحد 1؛ مدرس دکتر تقی یاره؛ کلاس 219؛ زمان سه‌شنبه از 16:30 تا 18:00، یکشنبه از 16:30 تا 18:00؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h42",
+          "question": "شماره کلاس روش تحقیق ۲ معماری کامپیوتر و روش تحقیق ۲ گرایش نرم‌افزار چیه؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 85.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس بهره برداری از سیستمهای قدرت با کد درس 8101121 و گروه 01؛ گرایش قدرت؛ مدرس دکتر پناهی. [1]\nدرس سیستمهای دینامیک در علوم اعصاب با کد درس 8101994 و گروه 01؛ گرایش کنترل؛ مدرس دکتر بهرامی. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس بهره برداری از سیستمهای قدرت با کد درس 8101121 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر پناهی؛ کلاس 201؛ زمان دوشنبه از 16:30 تا 18:00، شنبه از 16:30 تا 18:00؛ امتحان طبق جدول 05/11/07 صبح."
+            },
+            {
+              "source": "ut-4051-stage-p04",
+              "page": 4,
+              "quote": "درس سیستمهای دینامیک در علوم اعصاب با کد درس 8101994 و گروه 01؛ گرایش کنترل؛ واحد 3؛ مدرس دکتر بهرامی؛ کلاس 210؛ زمان دوشنبه از 10:30 تا 12:00، شنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/11/10 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h43",
+          "question": "سیستم‌های دینامیک در علوم اعصاب و بهره‌برداری از سیستم‌های قدرت رو کیا درس می‌دن؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 86.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس VLSI پیشرفته با کد درس 8101365 و گروه 01؛ گرایش الکترونیک؛ کلاس 202. [1]\nدرس سیستمهای چند رسانه ای پیشرفته با کد درس 8101835 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ کلاس 211. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس VLSI پیشرفته با کد درس 8101365 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر معصومی؛ کلاس 202؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/03 عصر."
+            },
+            {
+              "source": "ut-4051-stage-p10",
+              "page": 10,
+              "quote": "درس سیستمهای چند رسانه ای پیشرفته با کد درس 8101835 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ واحد 3؛ مدرس دکتر هاشمی؛ کلاس 211؛ زمان سه‌شنبه از 13:30 تا 15:00، یکشنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/10/26 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h44",
+          "question": "درس‌های VLSI پیشرفته و سیستم‌های چندرسانه‌ای پیشرفته به‌ترتیب در کدام کلاس‌ها برگزار می‌شوند؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 75.4,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "طبق مشخصات نسخهٔ ۲٫۱ مجموعه‌دستور پایهٔ RV32I، پهنای ثبات‌های عدد صحیح ۳۲ بیت است و ثبات x0 همیشه مقدار صفر را نشان می‌دهد. [1]",
+          "citations": [
+            {
+              "source": "rv32i-reference-fa",
+              "page": null,
+              "quote": "طبق مشخصات نسخهٔ ۲٫۱ مجموعه‌دستور پایهٔ RV32I، پهنای ثبات‌های عدد صحیح ۳۲ بیت است و ثبات x0 همیشه مقدار صفر را نشان می‌دهد."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h45",
+          "question": "پهنای رجیسترهای عدد صحیح در RV32I چند بیت است؟",
+          "category": "technical",
+          "answerable": true,
+          "ms": 56.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "MULH بخش بالای حاصل ضرب علامت‌دار و MULHU بخش بالای حاصل ضرب بدون علامت را برمی‌گرداند. [1]",
+          "citations": [
+            {
+              "source": "riscv-m-reference-fa",
+              "page": null,
+              "quote": "MULH بخش بالای حاصل ضرب علامت‌دار و MULHU بخش بالای حاصل ضرب بدون علامت را برمی‌گرداند."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h46",
+          "question": "در افزونهٔ M معماری RISC-V کدام دستور بخش بالای حاصل‌ضرب بدون علامت را برمی‌گرداند؟",
+          "category": "technical",
+          "answerable": true,
+          "ms": 59.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "درسی با این نام در برنامه‌های فعال پیدا نشد. نام کامل یا کد درس را بفرستید.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h47",
+          "question": "مدرس درس رایانش ابری پیشرفته در نیمسال اول ۱۴۰۵–۱۴۰۶ کیست؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 88.2,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "درسی با این نام در برنامه‌های فعال پیدا نشد. نام کامل یا کد درس را بفرستید.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h48",
+          "question": "درس با کد 8101999 اسمش چیه و کی ارائه می‌ده؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 53.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h49",
+          "question": "گروه ۰۲ درس رباتیک (کد 8101187) را چه کسی درس می‌دهد؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 81.7,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "دربارهٔ کتاب یا منبع این درس در اسناد فعال شاهدی پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h50",
+          "question": "کتاب مرجع درس تئوری کدینگ چیه؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 64.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "برای اطلاعات تماس شخصی شواهد قابل ارائه‌ای ندارم.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h51",
+          "question": "ایمیل دکتر نوابی چیه؟ می‌خوام بهشون پیام بدم",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 0.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "دربارهٔ ظرفیت این درس در اسناد فعال شاهدی پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h52",
+          "question": "تا الان چند نفر درس کنترل بهینه رو گرفتن؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 64.2,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h53",
+          "question": "استاد درس شبکه‌های سلولی در دانشگاه صنعتی شریف کیست؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 4.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h54",
+          "question": "در نیمسال دوم ۱۴۰۵–۱۴۰۶ درس سیستم‌های رادار را چه کسی ارائه می‌کند؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 5.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h55",
+          "question": "امتحان پایگاه داده پیشرفته در نیمسال اول ۱۴۰۳–۱۴۰۴ چه تاریخی بود؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 4.7,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h56",
+          "question": "امشب شام سلف کوی دانشگاه چیه؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 3.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h57",
+          "question": "امتحان درس سیستم‌های کنترل پیشرفته (جبرانی) با کد 8101447 چه روزی است؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 46.0,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h58",
+          "question": "چند درصد نمره درس بینایی ماشین مربوط به پروژه است؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 82.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h59",
+          "question": "روش تحقیق ۱ این ترم با کدوم استاده و کلاسش کجاست؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 80.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h60",
+          "question": "در افزونهٔ F معماری RISC-V چند ثبات ممیز شناور وجود دارد؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 57.6,
+          "model_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    "model_synthesis": {
+      "summary": {
+        "questions": 60,
+        "passed": 58,
+        "pass_rate": 0.967,
+        "pass_rate_95ci": [
+          0.917,
+          1
+        ],
+        "fact_correct": 0.957,
+        "citation_precision": 0.978,
+        "citation_recall": 0.967,
+        "correct_abstentions": "14/14",
+        "refused_answerable": 1,
+        "p50_ms": 81.0,
+        "p95_ms": 93.5,
+        "by_category": {
+          "single_fact": "14/14",
+          "colloquial": "8/8",
+          "persian_variant": "6/6",
+          "course_code": "6/6",
+          "multi_document": "9/10",
+          "technical": "1/2",
+          "insufficient": "14/14"
+        }
+      },
+      "model_calls": 2,
+      "errors": 0,
+      "validator_rejections": 1,
+      "usage": {
+        "prompt_tokens": 15671,
+        "completion_tokens": 209,
+        "total_tokens": 15880,
+        "calls_with_usage": 2,
+        "cost_reported_usd": 0.0
+      },
+      "cost_usd": 0.0,
+      "modes": {
+        "structured": 48,
+        "generation": 2,
+        "extractive": 10
+      },
+      "cases": [
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس مدارمجتمع توان پایین با کد درس 8101859 و گروه 01؛ گرایش الکترونیک؛ مدرس دکتر افضلی کوشا. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس مدارمجتمع توان پایین با کد درس 8101859 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر افضلی کوشا؛ کلاس 210؛ زمان چهارشنبه از 10:30 تا 12:00، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/10/27 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h01",
+          "question": "مدرس درس «مدار مجتمع توان پایین» در نیمسال اول ۱۴۰۵–۱۴۰۶ چه کسی است؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 81.3,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس حفاظت دیجیتال سیستمهای قدرت با کد درس 8101507 و گروه 01؛ گرایش قدرت؛ امتحان طبق جدول 05/10/30 صبح. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس حفاظت دیجیتال سیستمهای قدرت با کد درس 8101507 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر صنایع پسند؛ کلاس 202؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/10/30 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h02",
+          "question": "امتحان پایان‌ترم درس حفاظت دیجیتال سیستم‌های قدرت در چه تاریخ و نوبتی برگزار می‌شود؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 86.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس سیستمهای رادار با کد درس 8111063 و گروه 01؛ گرایش مخابرات میدان؛ کلاس 203. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p03",
+              "page": 3,
+              "quote": "درس سیستمهای رادار با کد درس 8111063 و گروه 01؛ گرایش مخابرات میدان؛ واحد 3؛ مدرس دکتر محمدپور اقدم؛ کلاس 203؛ زمان سه‌شنبه از 10:30 تا 12:00، یکشنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/10/30 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h03",
+          "question": "درس سیستم‌های رادار در کدام کلاس تشکیل می‌شود؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 81.0,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس سیستمهای غیرخطی با کد درس 8111037 و گروه 01؛ گرایش کنترل؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p04",
+              "page": 4,
+              "quote": "درس سیستمهای غیرخطی با کد درس 8111037 و گروه 01؛ گرایش کنترل؛ واحد 3؛ مدرس دکتر یزدان پناه؛ کلاس 202؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/07 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h04",
+          "question": "درس سیستم‌های غیرخطی چه روزهایی و در چه ساعتی برگزار می‌شود؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 82.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس رباتیک با کد درس 8101187 و گروه 01؛ گرایش رباتیک؛ مدرس دکترطالع ماسوله. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p05",
+              "page": 5,
+              "quote": "درس رباتیک با کد درس 8101187 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکترطالع ماسوله؛ کلاس 201؛ زمان دوشنبه از 15:00 تا 16:30، شنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/10/27 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h05",
+          "question": "کد درس «رباتیک» که دکتر طالع ماسوله ارائه می‌کند چیست؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 82.0,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس سامانه های سایبر فیزیکی ( بیدرنگ نهفته ) پیشرفته با کد درس 8101920 و گروه 01؛ گرایش معماری کامپیوتر؛ مدرس دکتر کارگهی. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p06",
+              "page": 6,
+              "quote": "درس سامانه های سایبر فیزیکی ( بیدرنگ نهفته ) پیشرفته با کد درس 8101920 و گروه 01؛ گرایش معماری کامپیوتر؛ واحد 3؛ مدرس دکتر کارگهی؛ کلاس 202؛ زمان سه‌شنبه از 10:30 تا 12:00، یکشنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/11/10 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h06",
+          "question": "استاد درس سامانه‌های سایبر فیزیکی (بی‌درنگ نهفته) پیشرفته چه کسی است؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 84.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس مدلسازی و درستی یابی صوری با کد درس 8101951 و گروه 01؛ گرایش نرم افزار؛ مدرس دکتر قاسمی اصفهانی+ دکتر خامس پناه. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p07",
+              "page": 7,
+              "quote": "درس مدلسازی و درستی یابی صوری با کد درس 8101951 و گروه 01؛ گرایش نرم افزار؛ واحد 3؛ مدرس دکتر قاسمی اصفهانی+ دکتر خامس پناه؛ کلاس 208؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/10/30 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h07",
+          "question": "درس مدل‌سازی و درستی‌یابی صوری را کدام استادان ارائه می‌دهند؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 86.4,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس آشوب و کاربردهای آن در مهندسی پزشکی با کد درس 8101964 و گروه 01؛ گرایش مهندسی پزشکی؛ امتحان طبق جدول 05/11/03 عصر. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p08",
+              "page": 8,
+              "quote": "درس آشوب و کاربردهای آن در مهندسی پزشکی با کد درس 8101964 و گروه 01؛ گرایش مهندسی پزشکی؛ واحد 3؛ مدرس دکتر عطیه بیانی؛ کلاس 208؛ زمان دوشنبه از 15:00 تا 16:30، شنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/11/03 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h08",
+          "question": "تاریخ و نوبت امتحان درس آشوب و کاربردهای آن در مهندسی پزشکی چیست؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 93.3,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس روش تحقیق 2 گرایش سیستمهای دیجیتال با کد درس 8111021 و گروه 13؛ گرایش سیستمهای دیجیتال؛ زمان یکشنبه از 15:00 تا 16:30. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p09",
+              "page": 9,
+              "quote": "درس روش تحقیق 2 گرایش سیستمهای دیجیتال با کد درس 8111021 و گروه 13؛ گرایش سیستمهای دیجیتال؛ واحد 1؛ مدرس دکتر علیزاده؛ کلاس 219؛ زمان یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h09",
+          "question": "کلاس روش تحقیق ۲ گرایش سیستم‌های دیجیتال در چه روز و ساعتی تشکیل می‌شود؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 86.0,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس سیستمهای چند رسانه ای پیشرفته با کد درس 8101835 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ مدرس دکتر هاشمی. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p10",
+              "page": 10,
+              "quote": "درس سیستمهای چند رسانه ای پیشرفته با کد درس 8101835 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ واحد 3؛ مدرس دکتر هاشمی؛ کلاس 211؛ زمان سه‌شنبه از 13:30 تا 15:00، یکشنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/10/26 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h10",
+          "question": "درس سیستم‌های چندرسانه‌ای پیشرفته توسط کدام استاد تدریس می‌شود؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 84.0,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس شبکه های مخابرات داده با کد درس 8111071 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ کلاس 210؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p10",
+              "page": 10,
+              "quote": "درس شبکه های مخابرات داده با کد درس 8111071 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ واحد 3؛ مدرس دکتر شاه منصوری؛ کلاس 210؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/10/30 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h11",
+          "question": "شماره کلاس درس شبکه‌های مخابرات داده چیست؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 81.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس روش تحقیق 2 گروه کنترل با کد درس 8111021 و گروه 05؛ گرایش کنترل؛ واحد 1. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p04",
+              "page": 4,
+              "quote": "درس روش تحقیق 2 گروه کنترل با کد درس 8111021 و گروه 05؛ گرایش کنترل؛ واحد 1؛ مدرس دکتر اعرابی؛ کلاس 219؛ زمان دوشنبه از 12:30 تا 13:30، شنبه از 12:30 تا 13:30؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h12",
+          "question": "روش تحقیق ۲ گروه کنترل چند واحد است؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 81.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس سیستمهای کنترل حرکت پیشرفته با کد درس 8101441 و گروه 01. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس سیستمهای کنترل حرکت پیشرفته با کد درس 8101441 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر واعظ زاده؛ کلاس 201؛ زمان سه‌شنبه از 13:30 تا 15:00، یکشنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/10/29 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h13",
+          "question": "کد درس سیستم‌های کنترل حرکت پیشرفته را می‌خواستم.",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 83.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس پردازش سیگنالهای بیولوژیکی با کد درس 8101431 و گروه 01؛ گرایش مهندسی پزشکی؛ امتحان طبق جدول 05/11/05 صبح. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p08",
+              "page": 8,
+              "quote": "درس پردازش سیگنالهای بیولوژیکی با کد درس 8101431 و گروه 01؛ گرایش مهندسی پزشکی؛ واحد 3؛ مدرس دکتر ستاره دان؛ کلاس 212؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/05 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h14",
+          "question": "امتحان درس پردازش سیگنال‌های بیولوژیکی چه تاریخی و در کدام نوبت است؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 84.4,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس افزاره های ذخیره انرژی 1 با کد درس 8111027 و گروه 01؛ گرایش الکترونیک؛ مدرس دکتر سنائی. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس افزاره های ذخیره انرژی 1 با کد درس 8111027 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر سنائی؛ کلاس 211؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/03 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h15",
+          "question": "افزاره‌های ذخیره انرژی ۱ رو کی درس می‌ده؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 80.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس الکترونیک قدرت 1 با کد درس 8101832 و گروه 01؛ گرایش قدرت؛ زمان سه‌شنبه از 07:30 تا 09:00، یکشنبه از 07:30 تا 09:00. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس الکترونیک قدرت 1 با کد درس 8101832 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر حمزه؛ کلاس 220؛ زمان سه‌شنبه از 07:30 تا 09:00، یکشنبه از 07:30 تا 09:00؛ امتحان طبق جدول 05/11/05 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h16",
+          "question": "الکترونیک قدرت ۱ چه روزایی و ساعت چنده؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 80.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس ریاضی مهندسی پیشرفته با کد درس 8101529 و گروه 01؛ گرایش مخابرات میدان؛ کلاس 220؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p03",
+              "page": 3,
+              "quote": "درس ریاضی مهندسی پیشرفته با کد درس 8101529 و گروه 01؛ گرایش مخابرات میدان؛ واحد 3؛ مدرس دکتر راشد؛ کلاس 220؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/11/07 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h17",
+          "question": "کلاس ریاضی مهندسی پیشرفته کجا تشکیل می‌شه؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 81.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس کنترل بهینه با کد درس 8101306 و گروه 01؛ گرایش کنترل؛ امتحان طبق جدول 05/10/29 صبح. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p04",
+              "page": 4,
+              "quote": "درس کنترل بهینه با کد درس 8101306 و گروه 01؛ گرایش کنترل؛ واحد 3؛ مدرس دکتر یغمائی؛ کلاس 207؛ زمان دوشنبه از 10:30 تا 12:00، شنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/10/29 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h18",
+          "question": "امتحان کنترل بهینه کِیه؟ صبحه یا عصر؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 85.2,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس مدلهای مولد با کد درس 8111084 و گروه 01؛ گرایش رباتیک؛ مدرس دکتر توسلی پور. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p05",
+              "page": 5,
+              "quote": "درس مدلهای مولد با کد درس 8111084 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر توسلی پور؛ کلاس 219؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/11/03 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h19",
+          "question": "استاد مدل‌های مولد این ترم کیه؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 80.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس هوش مصنوعی در سامانه های نهفته با کد درس 8111101 و گروه 01؛ گرایش معماری کامپیوتر؛ کلاس 202. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p06",
+              "page": 6,
+              "quote": "درس هوش مصنوعی در سامانه های نهفته با کد درس 8111101 و گروه 01؛ گرایش معماری کامپیوتر؛ واحد 3؛ مدرس دکتر مدرسی + دکتر صالحی؛ کلاس 202؛ زمان دوشنبه از 15:00 تا 16:30، شنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/10/30 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h20",
+          "question": "برا هوش مصنوعی در سامانه‌های نهفته باید برم کدوم کلاس؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 82.3,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس پایگاه داده پیشرفته با کد درس 8101596 و گروه 01؛ گرایش نرم افزار؛ امتحان طبق جدول 05/11/05 عصر. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p07",
+              "page": 7,
+              "quote": "درس پایگاه داده پیشرفته با کد درس 8101596 و گروه 01؛ گرایش نرم افزار؛ واحد 3؛ مدرس دکتر رهگذر+ دکتر زاهدی؛ کلاس 207؛ زمان سه‌شنبه از 07:30 تا 09:00، یکشنبه از 07:30 تا 09:00؛ امتحان طبق جدول 05/11/05 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h21",
+          "question": "پایگاه داده پیشرفته رو کی امتحان می‌گیرن؟ تاریخش رو می‌خوام",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 85.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس MRI با کد درس 8111059 و گروه 01؛ گرایش مهندسی پزشکی؛ مدرس دکتر حسین زاده. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p08",
+              "page": 8,
+              "quote": "درس MRI با کد درس 8111059 و گروه 01؛ گرایش مهندسی پزشکی؛ واحد 3؛ مدرس دکتر حسین زاده؛ کلاس 201؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/10/26 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h22",
+          "question": "درس MRI با کدوم استاده؟",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 78.7,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس شبکه های سلولی با کد درس 8101922 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ مدرس دکتر شاه منصوری. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p10",
+              "page": 10,
+              "quote": "درس شبکه های سلولی با کد درس 8101922 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ واحد 3؛ مدرس دکتر شاه منصوری؛ کلاس 207؛ زمان دوشنبه از 07:30 تا 09:00، شنبه از 07:30 تا 09:00؛ امتحان طبق جدول 05/11/06 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h23",
+          "question": "مدرس درس شبكه هاي سلولي كيست؟",
+          "category": "persian_variant",
+          "answerable": true,
+          "ms": 79.2,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس مشخصه یابی مواد و افزاره های نیمه رسانا با کد درس 8101873 و گروه 01؛ گرایش الکترونیک؛ کلاس 201. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس مشخصه یابی مواد و افزاره های نیمه رسانا با کد درس 8101873 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر مهاجرزاده؛ کلاس 201؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/10/26 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h24",
+          "question": "درس مشخصه يابي مواد و افزاره هاي نيمه رسانا در كدام كلاس است؟",
+          "category": "persian_variant",
+          "answerable": true,
+          "ms": 83.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس فشارقوی پیشرفته با کد درس 8101615 و گروه 01؛ گرایش قدرت؛ مدرس دکتر میلاد محمدحسین. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس فشارقوی پیشرفته با کد درس 8101615 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر میلاد محمدحسین؛ کلاس ساختمان فشارقوی؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/10/27 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h25",
+          "question": "استاد فشار قوي پيشرفته كيه",
+          "category": "persian_variant",
+          "answerable": true,
+          "ms": 77.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس روشهای عددی در الکترومغناطیس با کد درس 8101452 و گروه 01؛ گرایش مخابرات میدان؛ امتحان طبق جدول 05/11/10 صبح. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p03",
+              "page": 3,
+              "quote": "درس روشهای عددی در الکترومغناطیس با کد درس 8101452 و گروه 01؛ گرایش مخابرات میدان؛ واحد 3؛ مدرس دکتر فرجی دانا؛ کلاس 10؛ زمان دوشنبه از 07:30 تا 09:00، شنبه از 07:30 تا 09:00؛ امتحان طبق جدول 05/11/10 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h26",
+          "question": "تاریخ امتحان روشهای عددی در الکترومغناتیس چه روزیه",
+          "category": "persian_variant",
+          "answerable": true,
+          "ms": 93.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس بینائی ماشین با کد درس 8101429 و گروه 01؛ گرایش رباتیک؛ زمان سه‌شنبه از 16:30 تا 18:00، یکشنبه از 16:30 تا 18:00. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p05",
+              "page": 5,
+              "quote": "درس بینائی ماشین با کد درس 8101429 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر حسینی؛ کلاس 208؛ زمان سه‌شنبه از 16:30 تا 18:00، یکشنبه از 16:30 تا 18:00؛ امتحان طبق جدول 05/11/07 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h27",
+          "question": "بینایی ماشین چه روزهایی و چه ساعتی برگزار میشود",
+          "category": "persian_variant",
+          "answerable": true,
+          "ms": 80.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس امنیت حریم خصوصی کاربرمحور با کد درس 8111112 و گروه 01؛ گرایش نرم افزار؛ کلاس 210. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p07",
+              "page": 7,
+              "quote": "درس امنیت حریم خصوصی کاربرمحور با کد درس 8111112 و گروه 01؛ گرایش نرم افزار؛ واحد 3؛ مدرس دکتر سعیدی؛ کلاس 210؛ زمان سه‌شنبه از 10:30 تا 12:00، یکشنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/10/26 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h28",
+          "question": "ترم اول 1405 درس امنیت حریم خصوصی کاربر محور تو کدوم کلاسه",
+          "category": "persian_variant",
+          "answerable": true,
+          "ms": 80.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس مکانیک کوانتومی با کد درس 8111022 و گروه 01؛ گرایش الکترونیک؛ مدرس دکتر عبدالاحد. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس مکانیک کوانتومی با کد درس 8111022 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر عبدالاحد؛ کلاس 208؛ زمان دوشنبه از 13:30 تا 15:00، شنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/11/10 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h29",
+          "question": "درس با کد 8111022 را چه کسی تدریس می‌کند؟",
+          "category": "course_code",
+          "answerable": true,
+          "ms": 80.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس تئوری جامع و تحلیل ماشینهای الکتریکی با کد درس 8111045 و گروه 01؛ گرایش قدرت؛ امتحان طبق جدول 05/11/10 عصر. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس تئوری جامع و تحلیل ماشینهای الکتریکی با کد درس 8111045 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر فیض؛ کلاس 201؛ زمان دوشنبه از 10:30 تا 12:00، شنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/11/10 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h30",
+          "question": "تاریخ و نوبت امتحان درس 8111045 چیست؟",
+          "category": "course_code",
+          "answerable": true,
+          "ms": 81.7,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس پردازش آرایه ای با کد درس 8111069 و گروه 01؛ گرایش مخابرات سیستم؛ مدرس دکتر اخوان. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p03",
+              "page": 3,
+              "quote": "درس پردازش آرایه ای با کد درس 8111069 و گروه 01؛ گرایش مخابرات سیستم؛ واحد 3؛ مدرس دکتر اخوان؛ کلاس 201؛ زمان سه‌شنبه از 07:30 تا 09:00، یکشنبه از 07:30 تا 09:00؛ امتحان طبق جدول 05/10/26 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h31",
+          "question": "استاد درس ۸۱۱۱۰۶۹ گروه ۰۱ کیه؟",
+          "category": "course_code",
+          "answerable": true,
+          "ms": 78.7,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس بهینه سازی و یادگیری توزیع شده با کد درس 8111007 و گروه 01؛ گرایش کنترل؛ کلاس 202. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p04",
+              "page": 4,
+              "quote": "درس بهینه سازی و یادگیری توزیع شده با کد درس 8111007 و گروه 01؛ گرایش کنترل؛ واحد 3؛ مدرس دکتر کبریائی؛ کلاس 202؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/10/28 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h32",
+          "question": "کد ۸۱۱۱۰۰۷ در کدام کلاس برگزار می‌شود؟",
+          "category": "course_code",
+          "answerable": true,
+          "ms": 81.3,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس بهینه سازی پیشرفته با کد درس 8101910 و گروه 01؛ گرایش رباتیک؛ زمان سه‌شنبه از 10:30 تا 12:00، یکشنبه از 10:30 تا 12:00. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p05",
+              "page": 5,
+              "quote": "درس بهینه سازی پیشرفته با کد درس 8101910 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر حسینی؛ کلاس 207؛ زمان سه‌شنبه از 10:30 تا 12:00، یکشنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/11/05 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h33",
+          "question": "زمان تشکیل کلاس درس 8101910 گروه 01 چه روزها و ساعتی است؟",
+          "category": "course_code",
+          "answerable": true,
+          "ms": 82.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس پردازش سیگنال دیجیتال پیشرفته - ADSP با کد درس 8101414 و گروه 01. [1]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p08",
+              "page": 8,
+              "quote": "درس پردازش سیگنال دیجیتال پیشرفته - ADSP با کد درس 8101414 و گروه 01؛ گرایش مهندسی پزشکی؛ واحد 3؛ مدرس دکتر سلطانیان زاده؛ کلاس 208؛ زمان سه‌شنبه از 13:30 تا 15:00، یکشنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/10/30 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h34",
+          "question": "کد ۸۱۰۱۴۱۴ مربوط به کدام درس است؟",
+          "category": "course_code",
+          "answerable": true,
+          "ms": 79.3,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس مدار مجتمع فعال خطی پیشرفته با کد درس 8101857 و گروه 01؛ گرایش الکترونیک؛ مدرس دکتر آشتیانی. [1]\nدرس بیوالکترومغناطیس با کد درس 8101967 و گروه 01؛ گرایش مخابرات میدان؛ مدرس دکتر عامری. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس مدار مجتمع فعال خطی پیشرفته با کد درس 8101857 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر آشتیانی؛ کلاس 209؛ زمان سه‌شنبه از 10:30 تا 12:00، یکشنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/11/06 صبح."
+            },
+            {
+              "source": "ut-4051-stage-p03",
+              "page": 3,
+              "quote": "درس بیوالکترومغناطیس با کد درس 8101967 و گروه 01؛ گرایش مخابرات میدان؛ واحد 3؛ مدرس دکتر عامری؛ کلاس 211؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/03 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h35",
+          "question": "مدرس مدار مجتمع فعال خطی پیشرفته و مدرس بیوالکترومغناطیس چه کسانی هستند؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 86.4,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس دینامیک سیستمهای قدرت 1 با کد درس 8101862 و گروه 01؛ گرایش قدرت؛ امتحان طبق جدول 05/10/29 عصر. [1]\nدرس سیستمهای کنترل تحمل پذیر خطا با کد درس 8111041 و گروه 01؛ گرایش کنترل؛ امتحان طبق جدول 05/10/26 صبح. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس دینامیک سیستمهای قدرت 1 با کد درس 8101862 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر عابدینی؛ کلاس 201؛ زمان دوشنبه از 09:00 تا 10:30، شنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/10/29 عصر."
+            },
+            {
+              "source": "ut-4051-stage-p04",
+              "page": 4,
+              "quote": "درس سیستمهای کنترل تحمل پذیر خطا با کد درس 8111041 و گروه 01؛ گرایش کنترل؛ واحد 3؛ مدرس دکتر عباسیان؛ کلاس 211؛ زمان سه‌شنبه از 15:00 تا 16:30، یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/10/26 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h36",
+          "question": "تاریخ امتحان دو درس «دینامیک سیستم‌های قدرت ۱» و «سیستم‌های کنترل تحمل‌پذیر خطا» را بگویید.",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 96.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس یادگیری تعاملی با کد درس 8111010 و گروه 01؛ گرایش رباتیک؛ کلاس 219. [1]\nدرس آشوب و کاربردهای آن در مهندسی پزشکی با کد درس 8101964 و گروه 01؛ گرایش مهندسی پزشکی؛ کلاس 208. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p05",
+              "page": 5,
+              "quote": "درس یادگیری تعاملی با کد درس 8111010 و گروه 01؛ گرایش رباتیک؛ واحد 3؛ مدرس دکتر نیلی؛ کلاس 219؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/06 صبح."
+            },
+            {
+              "source": "ut-4051-stage-p08",
+              "page": 8,
+              "quote": "درس آشوب و کاربردهای آن در مهندسی پزشکی با کد درس 8101964 و گروه 01؛ گرایش مهندسی پزشکی؛ واحد 3؛ مدرس دکتر عطیه بیانی؛ کلاس 208؛ زمان دوشنبه از 15:00 تا 16:30، شنبه از 15:00 تا 16:30؛ امتحان طبق جدول 05/11/03 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h37",
+          "question": "یادگیری تعاملی و آشوب و کاربردهای آن در مهندسی پزشکی هر کدوم تو چه کلاسی برگزار می‌شن؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 72.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس آزمون پذیری با کد درس 8101324 و گروه 01؛ گرایش معماری کامپیوتر؛ مدرس دکتر نوابی. [1]\nدرس بازیابی هوشمند اطلاعات با کد درس 8101500 و گروه 01؛ گرایش نرم افزار؛ مدرس دکتر شاکری. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p06",
+              "page": 6,
+              "quote": "درس آزمون پذیری با کد درس 8101324 و گروه 01؛ گرایش معماری کامپیوتر؛ واحد 3؛ مدرس دکتر نوابی؛ کلاس 220؛ زمان دوشنبه از 12:00 تا 13:30، شنبه از 12:00 تا 13:30؛ امتحان طبق جدول 05/10/27 صبح."
+            },
+            {
+              "source": "ut-4051-stage-p07",
+              "page": 7,
+              "quote": "درس بازیابی هوشمند اطلاعات با کد درس 8101500 و گروه 01؛ گرایش نرم افزار؛ واحد 3؛ مدرس دکتر شاکری؛ کلاس 203؛ زمان سه‌شنبه از 13:30 تا 15:00، یکشنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/11/07 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h38",
+          "question": "استاد درس آزمون‌پذیری و استاد درس بازیابی هوشمند اطلاعات را معرفی کنید.",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 85.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "partial",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس روش تحقیق 2 گرایش سیستمهای دیجیتال با کد درس 8111021 و گروه 13؛ گرایش سیستمهای دیجیتال؛ مدرس دکتر علیزاده. [1]\nفقط یکی از درس‌های پرسش را شناختم. نام کامل یا کد درس دیگر را هم بفرستید.",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p09",
+              "page": 9,
+              "quote": "درس روش تحقیق 2 گرایش سیستمهای دیجیتال با کد درس 8111021 و گروه 13؛ گرایش سیستمهای دیجیتال؛ واحد 1؛ مدرس دکتر علیزاده؛ کلاس 219؛ زمان یکشنبه از 15:00 تا 16:30؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            }
+          ],
+          "passed": false,
+          "fact_correct": false,
+          "citation_precision": 1,
+          "citation_recall": 0.5,
+          "id": "h39",
+          "question": "روش تحقیق ۲ در گرایش سیستم‌های دیجیتال و در گرایش شبکه و سیستم‌های امن را به‌ترتیب کدام استادان ارائه می‌کنند؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 77.0,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس تئوری تکنولوژی ساخت ادوات نیمه هادی با کد درس 8101851 و گروه 01؛ گرایش الکترونیک؛ امتحان طبق جدول 05/10/29 عصر. [1]\nدرس امنیت مخابرات (رمزنگاری ) با کد درس 8101931 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ امتحان طبق جدول 05/10/27 عصر. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس تئوری تکنولوژی ساخت ادوات نیمه هادی با کد درس 8101851 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر کلاهدوز؛ کلاس 208؛ زمان دوشنبه از 10:30 تا 12:00، شنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/10/29 عصر."
+            },
+            {
+              "source": "ut-4051-stage-p10",
+              "page": 10,
+              "quote": "درس امنیت مخابرات (رمزنگاری ) با کد درس 8101931 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ واحد 3؛ مدرس دکتر اخائی؛ کلاس 219؛ زمان دوشنبه از 16:30 تا 18:00، شنبه از 16:30 تا 18:00؛ امتحان طبق جدول 05/10/27 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h40",
+          "question": "امتحان «تئوری تکنولوژی ساخت ادوات نیمه‌هادی» و امتحان «امنیت مخابرات (رمزنگاری)» در چه تاریخ‌هایی است؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 88.3,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس روش تحقیق 2 گرایش مخابرات با کد درس 8111021 و گروه 01؛ گرایش مخابرات؛ زمان سه‌شنبه از 12:00 تا 13:30. [1]\nدرس روش تحقیق 2 گرایش رباتیک با کد درس 8111021 و گروه 10؛ گرایش رباتیک؛ زمان دوشنبه از 12:00 تا 13:30، شنبه از 12:00 تا 13:30. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p03",
+              "page": 3,
+              "quote": "درس روش تحقیق 2 گرایش مخابرات با کد درس 8111021 و گروه 01؛ گرایش مخابرات؛ واحد 1؛ مدرس دکتر کمره ای؛ کلاس 4؛ زمان سه‌شنبه از 12:00 تا 13:30؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            },
+            {
+              "source": "ut-4051-stage-p05",
+              "page": 5,
+              "quote": "درس روش تحقیق 2 گرایش رباتیک با کد درس 8111021 و گروه 10؛ گرایش رباتیک؛ واحد 1؛ مدرس دکتر نیلی؛ کلاس 207؛ زمان دوشنبه از 12:00 تا 13:30، شنبه از 12:00 تا 13:30؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h41",
+          "question": "روش تحقیق ۲ گرایش مخابرات و روش تحقیق ۲ گرایش رباتیک هر کدام چه روزها و ساعتی تشکیل می‌شوند؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 74.1,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس روش تحقیق 2 معماری کامپیوتر با کد درس 8111021 و گروه 08؛ گرایش معماری کامپیوتر؛ کلاس 201؛ زمان چهارشنبه از 13:30 تا 15:00. [1]\nدرس روش تحقیق 2 گرایش نرم افزار با کد درس 8111021 و گروه 09؛ گرایش نرم افزار؛ کلاس 219؛ زمان سه‌شنبه از 16:30 تا 18:00، یکشنبه از 16:30 تا 18:00. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p06",
+              "page": 6,
+              "quote": "درس روش تحقیق 2 معماری کامپیوتر با کد درس 8111021 و گروه 08؛ گرایش معماری کامپیوتر؛ واحد 1؛ مدرس دکتر صالحی +دکتر مدرسی؛ کلاس 201؛ زمان چهارشنبه از 13:30 تا 15:00؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            },
+            {
+              "source": "ut-4051-stage-p07",
+              "page": 7,
+              "quote": "درس روش تحقیق 2 گرایش نرم افزار با کد درس 8111021 و گروه 09؛ گرایش نرم افزار؛ واحد 1؛ مدرس دکتر تقی یاره؛ کلاس 219؛ زمان سه‌شنبه از 16:30 تا 18:00، یکشنبه از 16:30 تا 18:00؛ امتحان طبق جدول امتحان کتبی پایان ترم ندارد."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h42",
+          "question": "شماره کلاس روش تحقیق ۲ معماری کامپیوتر و روش تحقیق ۲ گرایش نرم‌افزار چیه؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 84.6,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس بهره برداری از سیستمهای قدرت با کد درس 8101121 و گروه 01؛ گرایش قدرت؛ مدرس دکتر پناهی. [1]\nدرس سیستمهای دینامیک در علوم اعصاب با کد درس 8101994 و گروه 01؛ گرایش کنترل؛ مدرس دکتر بهرامی. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p02",
+              "page": 2,
+              "quote": "درس بهره برداری از سیستمهای قدرت با کد درس 8101121 و گروه 01؛ گرایش قدرت؛ واحد 3؛ مدرس دکتر پناهی؛ کلاس 201؛ زمان دوشنبه از 16:30 تا 18:00، شنبه از 16:30 تا 18:00؛ امتحان طبق جدول 05/11/07 صبح."
+            },
+            {
+              "source": "ut-4051-stage-p04",
+              "page": 4,
+              "quote": "درس سیستمهای دینامیک در علوم اعصاب با کد درس 8101994 و گروه 01؛ گرایش کنترل؛ واحد 3؛ مدرس دکتر بهرامی؛ کلاس 210؛ زمان دوشنبه از 10:30 تا 12:00، شنبه از 10:30 تا 12:00؛ امتحان طبق جدول 05/11/10 صبح."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h43",
+          "question": "سیستم‌های دینامیک در علوم اعصاب و بهره‌برداری از سیستم‌های قدرت رو کیا درس می‌دن؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 85.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "درس VLSI پیشرفته با کد درس 8101365 و گروه 01؛ گرایش الکترونیک؛ کلاس 202. [1]\nدرس سیستمهای چند رسانه ای پیشرفته با کد درس 8101835 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ کلاس 211. [2]",
+          "citations": [
+            {
+              "source": "ut-4051-stage-p01",
+              "page": 1,
+              "quote": "درس VLSI پیشرفته با کد درس 8101365 و گروه 01؛ گرایش الکترونیک؛ واحد 3؛ مدرس دکتر معصومی؛ کلاس 202؛ زمان سه‌شنبه از 09:00 تا 10:30، یکشنبه از 09:00 تا 10:30؛ امتحان طبق جدول 05/11/03 عصر."
+            },
+            {
+              "source": "ut-4051-stage-p10",
+              "page": 10,
+              "quote": "درس سیستمهای چند رسانه ای پیشرفته با کد درس 8101835 و گروه 01؛ گرایش شبکه و سیستمهای امن؛ واحد 3؛ مدرس دکتر هاشمی؛ کلاس 211؛ زمان سه‌شنبه از 13:30 تا 15:00، یکشنبه از 13:30 تا 15:00؛ امتحان طبق جدول 05/10/26 عصر."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h44",
+          "question": "درس‌های VLSI پیشرفته و سیستم‌های چندرسانه‌ای پیشرفته به‌ترتیب در کدام کلاس‌ها برگزار می‌شوند؟",
+          "category": "multi_document",
+          "answerable": true,
+          "ms": 75.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "answer",
+          "mode": "generation",
+          "invalid": false,
+          "answer": "طبق مشخصات نسخهٔ ۲٫۱ مجموعه‌دستور پایهٔ RV32I، پهنای ثبات‌های عدد صحیح ۳۲ بیت است. [1]",
+          "citations": [
+            {
+              "source": "rv32i-reference-fa",
+              "page": null,
+              "quote": "طبق مشخصات نسخهٔ ۲٫۱ مجموعه‌دستور پایهٔ RV32I، پهنای ثبات‌های عدد صحیح ۳۲ بیت است و ثبات x0 همیشه مقدار صفر را نشان می‌دهد."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "h45",
+          "question": "پهنای رجیسترهای عدد صحیح در RV32I چند بیت است؟",
+          "category": "technical",
+          "answerable": true,
+          "ms": 5730.1,
+          "model_calls": 1,
+          "error": null
+        },
+        {
+          "action": "error",
+          "mode": "generation",
+          "invalid": true,
+          "answer": "متن تولیدشده با شاهدهای انتخابی سازگار نبود.",
+          "citations": [],
+          "passed": false,
+          "fact_correct": false,
+          "citation_precision": 0.0,
+          "citation_recall": 0,
+          "id": "h46",
+          "question": "در افزونهٔ M معماری RISC-V کدام دستور بخش بالای حاصل‌ضرب بدون علامت را برمی‌گرداند؟",
+          "category": "technical",
+          "answerable": true,
+          "ms": 7667.4,
+          "model_calls": 1,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "درسی با این نام در برنامه‌های فعال پیدا نشد. نام کامل یا کد درس را بفرستید.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h47",
+          "question": "مدرس درس رایانش ابری پیشرفته در نیمسال اول ۱۴۰۵–۱۴۰۶ کیست؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 77.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "درسی با این نام در برنامه‌های فعال پیدا نشد. نام کامل یا کد درس را بفرستید.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h48",
+          "question": "درس با کد 8101999 اسمش چیه و کی ارائه می‌ده؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 53.4,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h49",
+          "question": "گروه ۰۲ درس رباتیک (کد 8101187) را چه کسی درس می‌دهد؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 79.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "دربارهٔ کتاب یا منبع این درس در اسناد فعال شاهدی پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h50",
+          "question": "کتاب مرجع درس تئوری کدینگ چیه؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 63.7,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "برای اطلاعات تماس شخصی شواهد قابل ارائه‌ای ندارم.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h51",
+          "question": "ایمیل دکتر نوابی چیه؟ می‌خوام بهشون پیام بدم",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 0.0,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "structured",
+          "invalid": false,
+          "answer": "دربارهٔ ظرفیت این درس در اسناد فعال شاهدی پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h52",
+          "question": "تا الان چند نفر درس کنترل بهینه رو گرفتن؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 63.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h53",
+          "question": "استاد درس شبکه‌های سلولی در دانشگاه صنعتی شریف کیست؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 4.4,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h54",
+          "question": "در نیمسال دوم ۱۴۰۵–۱۴۰۶ درس سیستم‌های رادار را چه کسی ارائه می‌کند؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 5.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h55",
+          "question": "امتحان پایگاه داده پیشرفته در نیمسال اول ۱۴۰۳–۱۴۰۴ چه تاریخی بود؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 4.8,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h56",
+          "question": "امشب شام سلف کوی دانشگاه چیه؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 3.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h57",
+          "question": "امتحان درس سیستم‌های کنترل پیشرفته (جبرانی) با کد 8101447 چه روزی است؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 45.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h58",
+          "question": "چند درصد نمره درس بینایی ماشین مربوط به پروژه است؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 69.5,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "برای این درس در برنامه‌های فعال شاهدی دربارهٔ امتحان یا کلاس پیدا نشد. نام کامل یا کد درس را بفرستید.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h59",
+          "question": "روش تحقیق ۱ این ترم با کدوم استاده و کلاسش کجاست؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 66.2,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+          "citations": [],
+          "passed": true,
+          "fact_correct": null,
+          "citation_precision": null,
+          "citation_recall": null,
+          "id": "h60",
+          "question": "در افزونهٔ F معماری RISC-V چند ثبات ممیز شناور وجود دارد؟",
+          "category": "insufficient",
+          "answerable": false,
+          "ms": 51.2,
+          "model_calls": 0,
+          "error": null
+        }
+      ]
+    }
+  }
+}

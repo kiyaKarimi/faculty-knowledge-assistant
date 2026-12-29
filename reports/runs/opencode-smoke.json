@@ -1,0 +1,170 @@
+{
+  "dataset_sha256": "9af02e547a7f5733b6f0fc9ded3f02966a2c811cc7ed9c215205ce23345757e3",
+  "dataset": "C:\\Users\\kiya\\AppData\\Local\\Temp\\opencode\\opencode-smoke-questions.jsonl",
+  "run_date": "2026-12-29T09:01:09+00:00",
+  "warning": "Previously used set; labels not human reviewed; results are not blind.",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "endpoint_host": "127.0.0.1",
+  "price_usd_per_million_tokens": {
+    "prompt": 0.0,
+    "completion": 0.0,
+    "source": "free or local model"
+  },
+  "retrieval_method": "bm25",
+  "systems": {
+    "extractive": {
+      "summary": {
+        "questions": 2,
+        "passed": 1,
+        "pass_rate": 0.5,
+        "pass_rate_95ci": [
+          0,
+          1
+        ],
+        "fact_correct": 0.5,
+        "citation_precision": 0.5,
+        "citation_recall": 0.5,
+        "correct_abstentions": "0/0",
+        "refused_answerable": 1,
+        "p50_ms": 81.9,
+        "p95_ms": 125.9,
+        "by_category": {
+          "single_fact": "1/1",
+          "colloquial": "0/1"
+        }
+      },
+      "model_calls": 0,
+      "errors": 0,
+      "validator_rejections": 0,
+      "usage": "not recorded",
+      "cost_usd": "not recorded",
+      "modes": {
+        "extractive": 2
+      },
+      "cases": [
+        {
+          "action": "answer",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "در افزونهٔ M، دستور DIV تقسیم علامت‌دار و DIVU تقسیم بدون علامت را انجام می‌دهد. [1]",
+          "citations": [
+            {
+              "source": "riscv-m-reference-fa",
+              "page": null,
+              "quote": "در افزونهٔ M، دستور DIV تقسیم علامت‌دار و DIVU تقسیم بدون علامت را انجام می‌دهد."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "k11",
+          "question": "در افزونهٔ M معماری RISC-V برای تقسیم بدون علامت از چه دستوری استفاده می‌شود؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 125.9,
+          "model_calls": 0,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "extractive",
+          "invalid": false,
+          "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+          "citations": [],
+          "passed": false,
+          "fact_correct": false,
+          "citation_precision": 0.0,
+          "citation_recall": 0,
+          "id": "k17",
+          "question": "واسه فشار قوی پیشرفته باید کجا بریم؟ محل کلاسشو پیدا نمی‌کنم",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 81.9,
+          "model_calls": 0,
+          "error": null
+        }
+      ]
+    },
+    "model_synthesis": {
+      "summary": {
+        "questions": 2,
+        "passed": 1,
+        "pass_rate": 0.5,
+        "pass_rate_95ci": [
+          0,
+          1
+        ],
+        "fact_correct": 0.5,
+        "citation_precision": 0.5,
+        "citation_recall": 0.5,
+        "correct_abstentions": "0/0",
+        "refused_answerable": 1,
+        "p50_ms": 6022.1,
+        "p95_ms": 12238.0,
+        "by_category": {
+          "single_fact": "1/1",
+          "colloquial": "0/1"
+        }
+      },
+      "model_calls": 2,
+      "errors": 0,
+      "validator_rejections": 0,
+      "usage": {
+        "prompt_tokens": 15859,
+        "completion_tokens": 171,
+        "total_tokens": 16030,
+        "calls_with_usage": 2,
+        "cost_reported_usd": 0.0
+      },
+      "cost_usd": 0.0,
+      "modes": {
+        "generation": 2
+      },
+      "cases": [
+        {
+          "action": "answer",
+          "mode": "generation",
+          "invalid": false,
+          "answer": "در افزونهٔ M، دستور DIVU تقسیم بدون علامت را انجام می‌دهد. [1]",
+          "citations": [
+            {
+              "source": "riscv-m-reference-fa",
+              "page": null,
+              "quote": "در افزونهٔ M، دستور DIV تقسیم علامت‌دار و DIVU تقسیم بدون علامت را انجام می‌دهد."
+            }
+          ],
+          "passed": true,
+          "fact_correct": true,
+          "citation_precision": 1,
+          "citation_recall": 1,
+          "id": "k11",
+          "question": "در افزونهٔ M معماری RISC-V برای تقسیم بدون علامت از چه دستوری استفاده می‌شود؟",
+          "category": "single_fact",
+          "answerable": true,
+          "ms": 6022.1,
+          "model_calls": 1,
+          "error": null
+        },
+        {
+          "action": "abstain",
+          "mode": "generation",
+          "invalid": false,
+          "answer": "شواهد کافی برای پاسخ در اسناد فعال پیدا نشد.",
+          "citations": [],
+          "passed": false,
+          "fact_correct": false,
+          "citation_precision": 0.0,
+          "citation_recall": 0,
+          "id": "k17",
+          "question": "واسه فشار قوی پیشرفته باید کجا بریم؟ محل کلاسشو پیدا نمی‌کنم",
+          "category": "colloquial",
+          "answerable": true,
+          "ms": 12238.0,
+          "model_calls": 1,
+          "error": null
+        }
+      ]
+    }
+  }
+}

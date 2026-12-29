@@ -72,6 +72,7 @@ def llm_from_env(settings: Settings | None = None, *, synthesize: bool = False) 
     if config is None:
         return None
     settings = settings or load_settings()
+    usage_records: list[dict] = []
 
     def invoke(prompt: str) -> str:
         payload = {
@@ -111,7 +112,17 @@ def llm_from_env(settings: Settings | None = None, *, synthesize: bool = False) 
             req = request.Request(config.base_url.rstrip("/") + "/chat/completions",
                                   data=json.dumps(payload).encode(), headers=headers)
             with request.urlopen(req, timeout=remaining) as response:
-                return json.load(response)["choices"][0]["message"]["content"]
+                data = json.load(response)
+                content = data["choices"][0]["message"]["content"]
+                usage = data.get("usage")
+                if isinstance(usage, dict):
+                    usage_records.append({
+                        "prompt_tokens": usage.get("prompt_tokens"),
+                        "completion_tokens": usage.get("completion_tokens"),
+                        "total_tokens": usage.get("total_tokens"),
+                        "cost_reported": data.get("cost_usd"),
+                    })
+                return content
 
         try:
             try:
@@ -125,6 +136,7 @@ def llm_from_env(settings: Settings | None = None, *, synthesize: bool = False) 
         except (error.URLError, TimeoutError, ValueError, TypeError, KeyError, IndexError) as exc:
             raise RuntimeError("ارتباط با مدل پاسخ‌گو برقرار نشد یا قالب پاسخ API معتبر نبود.") from exc
 
+    invoke.usage = usage_records
     return invoke
 
 

@@ -1,10 +1,20 @@
 Final source snapshot verification — 2026-12-29
 Environment: existing Python 3.13.9 virtual environment on Windows; dependencies already installed. No fresh package download attempted.
-A separate clean source copy was used (no runtime database, .env, virtualenv or Git history copied).
+
+A separate clean source copy was used in the earlier check (no runtime database, .env, virtualenv or Git history copied).
 Command: python scripts/launch.py --internal-ready --setup-only
 Result: .env generated locally; fresh database seeded with 18 documents; setup complete.
 Command: python scripts/chat_session_score.py
 Result: 50 cases checked; 46 matched, 4 need review. The stored request hashes matched the newly seeded database.
+
+Latest full local run after adding the opencode bridge, regression tests and report builder:
 Command: python -m pytest -q
-Result: 207 passed in 32.07s.
-The current snapshot was tested using existing installed dependencies, not a clean dependency installation. No external language model or independent new benchmark executed in this check. Do not equate 207 passing software tests with factual answer accuracy.
+Result: 214 passed in 47.09s.
+
+Live model verification (2026-12-29 UTC, local opencode bridge, model opencode/deepseek-v4.1-flash-free):
+- heldout 60: extractive 59/60; model_synthesis 58/60; 2 actual model calls; 0 connection errors; 1 validator rejection (h46); 15880 total tokens; cost 0.0; p50 81.0 ms; p95 93.5 ms.
+- heldout2 50: extractive 43/50; model_synthesis 43/50; 6 actual model calls; 0 connection errors; 1 validator rejection (k19); 48314 total tokens; cost 0.0; p50 82.0 ms; p95 6180.6 ms.
+- Both datasets were previously seen and labels were not human reviewed; results are non-blind. Hardware and energy cost were not measured. The local bridge was stopped after the run.
+Raw logs: reports/runs/opencode-heldout.json, opencode-heldout2.json, opencode-bridge.jsonl, opencode-ui-transcript.md.
+
+The current snapshot was tested using existing installed dependencies, not a clean dependency installation. Fresh-clone setup and pytest verification are recorded after publication in the final verification section. Do not equate 214 passing software tests with factual answer accuracy.

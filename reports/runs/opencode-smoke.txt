@@ -1,0 +1,5 @@
+extractive k11: answer (extractive) calls=0
+extractive k17: abstain (extractive) calls=0
+model_synthesis k11: answer (generation) calls=1
+model_synthesis k17: abstain (generation) calls=1
+Wrote reports\runs\opencode-smoke.json. Review all generated claims and citations manually.

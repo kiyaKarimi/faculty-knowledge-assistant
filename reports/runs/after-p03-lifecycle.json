@@ -1,0 +1,2155 @@
+{
+  "scope": "synthetic_lifecycle_development",
+  "git": {
+    "commit": "1bb20afa6a338f37a4464485b583a2f1938bd9d9",
+    "dirty": true
+  },
+  "methods": {
+    "bm25": [
+      {
+        "scenario": "regulation",
+        "stale_delete_rejected_atomically": true,
+        "steps": [
+          {
+            "operation": "add",
+            "index_update_ms": 5.96,
+            "expected_version": 1,
+            "expected_value": "۲۵ خرداد",
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "regulation",
+              "question": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "answer",
+              "answer_mode": "extractive",
+              "answer": "مهلت ثبت درخواست آزمایشی تا ۲۵ خرداد است. [1]",
+              "error": null,
+              "revision": 3,
+              "elapsed_ms": 5.55,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.5341255704980905
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.5341255704980905
+                },
+                {
+                  "rank": 3,
+                  "chunk_id": 3,
+                  "score": 0.5341255704980905
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [
+                3
+              ],
+              "verified_scope_terms": [
+                "1405",
+                "اول",
+                "تهران",
+                "دانشگاه",
+                "نیمسال"
+              ],
+              "retrieval_query": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "retrieval_pool_ids": [
+                3
+              ],
+              "actual_retrieval": [
+                {
+                  "rank": 1,
+                  "chunk_id": 3,
+                  "score": 1.1507282898071236
+                }
+              ],
+              "structured_candidates": [],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": [
+                {
+                  "chunk_id": 3,
+                  "quote": "مهلت ثبت درخواست آزمایشی تا ۲۵ خرداد است."
+                }
+              ]
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۸ آذر است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۲۲ دی است.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 3,
+                "source": "synthetic-main",
+                "filename": "synthetic-main.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۲۵ خرداد است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          },
+          {
+            "operation": "replace",
+            "index_update_ms": 5.65,
+            "expected_version": 2,
+            "expected_value": "۳۰ تیر",
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "regulation",
+              "question": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "answer",
+              "answer_mode": "extractive",
+              "answer": "مهلت ثبت درخواست آزمایشی تا ۳۰ تیر است. [1]",
+              "error": null,
+              "revision": 4,
+              "elapsed_ms": 3.57,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.5341255704980905
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.5341255704980905
+                },
+                {
+                  "rank": 3,
+                  "chunk_id": 4,
+                  "score": 0.5341255704980905
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [
+                4
+              ],
+              "verified_scope_terms": [
+                "1405",
+                "اول",
+                "تهران",
+                "دانشگاه",
+                "نیمسال"
+              ],
+              "retrieval_query": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "retrieval_pool_ids": [
+                4
+              ],
+              "actual_retrieval": [
+                {
+                  "rank": 1,
+                  "chunk_id": 4,
+                  "score": 1.1507282898071236
+                }
+              ],
+              "structured_candidates": [],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": [
+                {
+                  "chunk_id": 4,
+                  "quote": "مهلت ثبت درخواست آزمایشی تا ۳۰ تیر است."
+                }
+              ]
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۸ آذر است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۲۲ دی است.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 4,
+                "source": "synthetic-main",
+                "filename": "synthetic-main.txt",
+                "version": 2,
+                "page": 2,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۳۰ تیر است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 2,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          },
+          {
+            "operation": "delete",
+            "index_update_ms": 5.61,
+            "expected_version": null,
+            "expected_value": null,
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "regulation",
+              "question": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "abstain",
+              "answer_mode": "extractive",
+              "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+              "error": null,
+              "revision": 5,
+              "elapsed_ms": 1.39,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.7292862271758186
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.7292862271758186
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [],
+              "verified_scope_terms": [],
+              "retrieval_query": null,
+              "retrieval_pool_ids": [],
+              "actual_retrieval": [],
+              "structured_candidates": [],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": []
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۸ آذر است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۲۲ دی است.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          },
+          {
+            "operation": "restore",
+            "index_update_ms": 5.96,
+            "expected_version": 3,
+            "expected_value": "۱۲ مرداد",
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "regulation",
+              "question": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "answer",
+              "answer_mode": "extractive",
+              "answer": "مهلت ثبت درخواست آزمایشی تا ۱۲ مرداد است. [1]",
+              "error": null,
+              "revision": 6,
+              "elapsed_ms": 3.58,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.5341255704980905
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.5341255704980905
+                },
+                {
+                  "rank": 3,
+                  "chunk_id": 5,
+                  "score": 0.5341255704980905
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [
+                5
+              ],
+              "verified_scope_terms": [
+                "1405",
+                "اول",
+                "تهران",
+                "دانشگاه",
+                "نیمسال"
+              ],
+              "retrieval_query": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "retrieval_pool_ids": [
+                5
+              ],
+              "actual_retrieval": [
+                {
+                  "rank": 1,
+                  "chunk_id": 5,
+                  "score": 1.1507282898071236
+                }
+              ],
+              "structured_candidates": [],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": [
+                {
+                  "chunk_id": 5,
+                  "quote": "مهلت ثبت درخواست آزمایشی تا ۱۲ مرداد است."
+                }
+              ]
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۸ آذر است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۲۲ دی است.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 5,
+                "source": "synthetic-main",
+                "filename": "synthetic-main.txt",
+                "version": 3,
+                "page": 3,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۱۲ مرداد است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 3,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          }
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "timetable",
+        "stale_delete_rejected_atomically": true,
+        "steps": [
+          {
+            "operation": "add",
+            "index_update_ms": 6.32,
+            "expected_version": 1,
+            "expected_value": "۲۱۵",
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "timetable",
+              "question": "اتاق درس آزمایشی با کد درس ۹۹۰۰۰۰۱ گروه ۰۱ در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "answer",
+              "answer_mode": "structured",
+              "answer": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۲۱۵. [1]",
+              "error": null,
+              "revision": 3,
+              "elapsed_ms": 3.89,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.8584160954433597
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.8584160954433597
+                },
+                {
+                  "rank": 3,
+                  "chunk_id": 3,
+                  "score": 0.8584160954433597
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [
+                3
+              ],
+              "verified_scope_terms": [
+                "1405",
+                "اول",
+                "تهران",
+                "دانشگاه",
+                "نیمسال"
+              ],
+              "retrieval_query": null,
+              "retrieval_pool_ids": [],
+              "actual_retrieval": [],
+              "structured_candidates": [
+                {
+                  "chunk_id": 3,
+                  "quote": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۲۱۵."
+                }
+              ],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": [
+                {
+                  "chunk_id": 3,
+                  "quote": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۲۱۵."
+                }
+              ]
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۶۱۳.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۵۸۷.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 3,
+                "source": "synthetic-main",
+                "filename": "synthetic-main.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۲۱۵.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          },
+          {
+            "operation": "replace",
+            "index_update_ms": 6.52,
+            "expected_version": 2,
+            "expected_value": "۳۱۹",
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "timetable",
+              "question": "اتاق درس آزمایشی با کد درس ۹۹۰۰۰۰۱ گروه ۰۱ در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "answer",
+              "answer_mode": "structured",
+              "answer": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۳۱۹. [1]",
+              "error": null,
+              "revision": 4,
+              "elapsed_ms": 2.56,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.8584160954433597
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.8584160954433597
+                },
+                {
+                  "rank": 3,
+                  "chunk_id": 4,
+                  "score": 0.8584160954433597
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [
+                4
+              ],
+              "verified_scope_terms": [
+                "1405",
+                "اول",
+                "تهران",
+                "دانشگاه",
+                "نیمسال"
+              ],
+              "retrieval_query": null,
+              "retrieval_pool_ids": [],
+              "actual_retrieval": [],
+              "structured_candidates": [
+                {
+                  "chunk_id": 4,
+                  "quote": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۳۱۹."
+                }
+              ],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": [
+                {
+                  "chunk_id": 4,
+                  "quote": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۳۱۹."
+                }
+              ]
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۶۱۳.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۵۸۷.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 4,
+                "source": "synthetic-main",
+                "filename": "synthetic-main.txt",
+                "version": 2,
+                "page": 2,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۳۱۹.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 2,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          },
+          {
+            "operation": "delete",
+            "index_update_ms": 5.91,
+            "expected_version": null,
+            "expected_value": null,
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "timetable",
+              "question": "اتاق درس آزمایشی با کد درس ۹۹۰۰۰۰۱ گروه ۰۱ در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "abstain",
+              "answer_mode": "extractive",
+              "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+              "error": null,
+              "revision": 5,
+              "elapsed_ms": 1.15,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 1.1720671508182798
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 1.1720671508182798
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [],
+              "verified_scope_terms": [],
+              "retrieval_query": null,
+              "retrieval_pool_ids": [],
+              "actual_retrieval": [],
+              "structured_candidates": [],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": []
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۶۱۳.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۵۸۷.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          },
+          {
+            "operation": "restore",
+            "index_update_ms": 6.08,
+            "expected_version": 3,
+            "expected_value": "۴۲۶",
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "timetable",
+              "question": "اتاق درس آزمایشی با کد درس ۹۹۰۰۰۰۱ گروه ۰۱ در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "answer",
+              "answer_mode": "structured",
+              "answer": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۴۲۶. [1]",
+              "error": null,
+              "revision": 6,
+              "elapsed_ms": 3.11,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.8584160954433597
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.8584160954433597
+                },
+                {
+                  "rank": 3,
+                  "chunk_id": 5,
+                  "score": 0.8584160954433597
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [
+                5
+              ],
+              "verified_scope_terms": [
+                "1405",
+                "اول",
+                "تهران",
+                "دانشگاه",
+                "نیمسال"
+              ],
+              "retrieval_query": null,
+              "retrieval_pool_ids": [],
+              "actual_retrieval": [],
+              "structured_candidates": [
+                {
+                  "chunk_id": 5,
+                  "quote": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۴۲۶."
+                }
+              ],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": [
+                {
+                  "chunk_id": 5,
+                  "quote": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۴۲۶."
+                }
+              ]
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۶۱۳.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۵۸۷.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 5,
+                "source": "synthetic-main",
+                "filename": "synthetic-main.txt",
+                "version": 3,
+                "page": 3,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۴۲۶.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 3,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          }
+        ],
+        "passed": true
+      }
+    ],
+    "char3": [
+      {
+        "scenario": "regulation",
+        "stale_delete_rejected_atomically": true,
+        "steps": [
+          {
+            "operation": "add",
+            "index_update_ms": 7.46,
+            "expected_version": 1,
+            "expected_value": "۲۵ خرداد",
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "regulation",
+              "question": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "answer",
+              "answer_mode": "extractive",
+              "answer": "مهلت ثبت درخواست آزمایشی تا ۲۵ خرداد است. [1]",
+              "error": null,
+              "revision": 3,
+              "elapsed_ms": 3.67,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.595879571531124
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.595879571531124
+                },
+                {
+                  "rank": 3,
+                  "chunk_id": 3,
+                  "score": 0.5653009971610738
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [
+                3
+              ],
+              "verified_scope_terms": [
+                "1405",
+                "اول",
+                "تهران",
+                "دانشگاه",
+                "نیمسال"
+              ],
+              "retrieval_query": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "retrieval_pool_ids": [
+                3
+              ],
+              "actual_retrieval": [
+                {
+                  "rank": 1,
+                  "chunk_id": 3,
+                  "score": 0.5653009971610738
+                }
+              ],
+              "structured_candidates": [],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": [
+                {
+                  "chunk_id": 3,
+                  "quote": "مهلت ثبت درخواست آزمایشی تا ۲۵ خرداد است."
+                }
+              ]
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۸ آذر است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۲۲ دی است.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 3,
+                "source": "synthetic-main",
+                "filename": "synthetic-main.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۲۵ خرداد است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          },
+          {
+            "operation": "replace",
+            "index_update_ms": 9.32,
+            "expected_version": 2,
+            "expected_value": "۳۰ تیر",
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "regulation",
+              "question": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "answer",
+              "answer_mode": "extractive",
+              "answer": "مهلت ثبت درخواست آزمایشی تا ۳۰ تیر است. [1]",
+              "error": null,
+              "revision": 4,
+              "elapsed_ms": 3.12,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.595879571531124
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.595879571531124
+                },
+                {
+                  "rank": 3,
+                  "chunk_id": 4,
+                  "score": 0.5851421232041204
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [
+                4
+              ],
+              "verified_scope_terms": [
+                "1405",
+                "اول",
+                "تهران",
+                "دانشگاه",
+                "نیمسال"
+              ],
+              "retrieval_query": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "retrieval_pool_ids": [
+                4
+              ],
+              "actual_retrieval": [
+                {
+                  "rank": 1,
+                  "chunk_id": 4,
+                  "score": 0.5851421232041204
+                }
+              ],
+              "structured_candidates": [],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": [
+                {
+                  "chunk_id": 4,
+                  "quote": "مهلت ثبت درخواست آزمایشی تا ۳۰ تیر است."
+                }
+              ]
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۸ آذر است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۲۲ دی است.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 4,
+                "source": "synthetic-main",
+                "filename": "synthetic-main.txt",
+                "version": 2,
+                "page": 2,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۳۰ تیر است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 2,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          },
+          {
+            "operation": "delete",
+            "index_update_ms": 6.56,
+            "expected_version": null,
+            "expected_value": null,
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "regulation",
+              "question": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "abstain",
+              "answer_mode": "extractive",
+              "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+              "error": null,
+              "revision": 5,
+              "elapsed_ms": 1.66,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.595879571531124
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.595879571531124
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [],
+              "verified_scope_terms": [],
+              "retrieval_query": null,
+              "retrieval_pool_ids": [],
+              "actual_retrieval": [],
+              "structured_candidates": [],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": []
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۸ آذر است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۲۲ دی است.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          },
+          {
+            "operation": "restore",
+            "index_update_ms": 6.78,
+            "expected_version": 3,
+            "expected_value": "۱۲ مرداد",
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "regulation",
+              "question": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "answer",
+              "answer_mode": "extractive",
+              "answer": "مهلت ثبت درخواست آزمایشی تا ۱۲ مرداد است. [1]",
+              "error": null,
+              "revision": 6,
+              "elapsed_ms": 2.93,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.595879571531124
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.595879571531124
+                },
+                {
+                  "rank": 3,
+                  "chunk_id": 5,
+                  "score": 0.5653009971610738
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [
+                5
+              ],
+              "verified_scope_terms": [
+                "1405",
+                "اول",
+                "تهران",
+                "دانشگاه",
+                "نیمسال"
+              ],
+              "retrieval_query": "مهلت ثبت درخواست آزمایشی در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "retrieval_pool_ids": [
+                5
+              ],
+              "actual_retrieval": [
+                {
+                  "rank": 1,
+                  "chunk_id": 5,
+                  "score": 0.5653009971610738
+                }
+              ],
+              "structured_candidates": [],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": [
+                {
+                  "chunk_id": 5,
+                  "quote": "مهلت ثبت درخواست آزمایشی تا ۱۲ مرداد است."
+                }
+              ]
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۸ آذر است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۲۲ دی است.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 5,
+                "source": "synthetic-main",
+                "filename": "synthetic-main.txt",
+                "version": 3,
+                "page": 3,
+                "text": "مهلت ثبت درخواست آزمایشی تا ۱۲ مرداد است.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "regulation",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 3,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          }
+        ],
+        "passed": true
+      },
+      {
+        "scenario": "timetable",
+        "stale_delete_rejected_atomically": true,
+        "steps": [
+          {
+            "operation": "add",
+            "index_update_ms": 7.97,
+            "expected_version": 1,
+            "expected_value": "۲۱۵",
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "timetable",
+              "question": "اتاق درس آزمایشی با کد درس ۹۹۰۰۰۰۱ گروه ۰۱ در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "answer",
+              "answer_mode": "structured",
+              "answer": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۲۱۵. [1]",
+              "error": null,
+              "revision": 3,
+              "elapsed_ms": 3.68,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.5955500003825582
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.5955500003825582
+                },
+                {
+                  "rank": 3,
+                  "chunk_id": 3,
+                  "score": 0.5955500003825582
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [
+                3
+              ],
+              "verified_scope_terms": [
+                "1405",
+                "اول",
+                "تهران",
+                "دانشگاه",
+                "نیمسال"
+              ],
+              "retrieval_query": null,
+              "retrieval_pool_ids": [],
+              "actual_retrieval": [],
+              "structured_candidates": [
+                {
+                  "chunk_id": 3,
+                  "quote": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۲۱۵."
+                }
+              ],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": [
+                {
+                  "chunk_id": 3,
+                  "quote": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۲۱۵."
+                }
+              ]
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۶۱۳.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۵۸۷.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 3,
+                "source": "synthetic-main",
+                "filename": "synthetic-main.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۲۱۵.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          },
+          {
+            "operation": "replace",
+            "index_update_ms": 6.67,
+            "expected_version": 2,
+            "expected_value": "۳۱۹",
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "timetable",
+              "question": "اتاق درس آزمایشی با کد درس ۹۹۰۰۰۰۱ گروه ۰۱ در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "answer",
+              "answer_mode": "structured",
+              "answer": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۳۱۹. [1]",
+              "error": null,
+              "revision": 4,
+              "elapsed_ms": 3.54,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.5955500003825582
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.5955500003825582
+                },
+                {
+                  "rank": 3,
+                  "chunk_id": 4,
+                  "score": 0.5955500003825582
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [
+                4
+              ],
+              "verified_scope_terms": [
+                "1405",
+                "اول",
+                "تهران",
+                "دانشگاه",
+                "نیمسال"
+              ],
+              "retrieval_query": null,
+              "retrieval_pool_ids": [],
+              "actual_retrieval": [],
+              "structured_candidates": [
+                {
+                  "chunk_id": 4,
+                  "quote": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۳۱۹."
+                }
+              ],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": [
+                {
+                  "chunk_id": 4,
+                  "quote": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۳۱۹."
+                }
+              ]
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۶۱۳.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۵۸۷.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 4,
+                "source": "synthetic-main",
+                "filename": "synthetic-main.txt",
+                "version": 2,
+                "page": 2,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۳۱۹.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 2,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          },
+          {
+            "operation": "delete",
+            "index_update_ms": 6.34,
+            "expected_version": null,
+            "expected_value": null,
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "timetable",
+              "question": "اتاق درس آزمایشی با کد درس ۹۹۰۰۰۰۱ گروه ۰۱ در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "abstain",
+              "answer_mode": "extractive",
+              "answer": "در اسناد موجود، شواهد کافی برای دانشگاه یا نیمسال مورد پرسش پیدا نشد.",
+              "error": null,
+              "revision": 5,
+              "elapsed_ms": 1.4,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.5955500003825582
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.5955500003825582
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [],
+              "verified_scope_terms": [],
+              "retrieval_query": null,
+              "retrieval_pool_ids": [],
+              "actual_retrieval": [],
+              "structured_candidates": [],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": []
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۶۱۳.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۵۸۷.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          },
+          {
+            "operation": "restore",
+            "index_update_ms": 6.85,
+            "expected_version": 3,
+            "expected_value": "۴۲۶",
+            "checks": {
+              "revision": true,
+              "active_version": true,
+              "answer": true,
+              "cited_version": true,
+              "no_errors": true
+            },
+            "leakage": {
+              "inactive_retrieval": false,
+              "inactive_answer": false,
+              "inactive_citation": false,
+              "wrong_scope_retrieval": false,
+              "wrong_scope_answer": false,
+              "wrong_scope_citation": false
+            },
+            "passed": true,
+            "record": {
+              "id": "timetable",
+              "question": "اتاق درس آزمایشی با کد درس ۹۹۰۰۰۰۱ گروه ۰۱ در دانشگاه تهران در نیمسال اول ۱۴۰۵ چیست؟",
+              "action": "answer",
+              "answer_mode": "structured",
+              "answer": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۴۲۶. [1]",
+              "error": null,
+              "revision": 6,
+              "elapsed_ms": 2.72,
+              "unscoped_diagnostic_ranking": [
+                {
+                  "rank": 1,
+                  "chunk_id": 1,
+                  "score": 0.5955500003825582
+                },
+                {
+                  "rank": 2,
+                  "chunk_id": 2,
+                  "score": 0.5955500003825582
+                },
+                {
+                  "rank": 3,
+                  "chunk_id": 5,
+                  "score": 0.5955500003825582
+                }
+              ],
+              "unscoped_diagnostic_error": null,
+              "scoped_chunk_ids": [
+                5
+              ],
+              "verified_scope_terms": [
+                "1405",
+                "اول",
+                "تهران",
+                "دانشگاه",
+                "نیمسال"
+              ],
+              "retrieval_query": null,
+              "retrieval_pool_ids": [],
+              "actual_retrieval": [],
+              "structured_candidates": [
+                {
+                  "chunk_id": 5,
+                  "quote": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۴۲۶."
+                }
+              ],
+              "model_candidates": [],
+              "model_prompt": null,
+              "citations": [
+                {
+                  "chunk_id": 5,
+                  "quote": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۴۲۶."
+                }
+              ]
+            },
+            "chunks": [
+              {
+                "id": 1,
+                "source": "synthetic-other-term",
+                "filename": "synthetic-other-term.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۶۱۳.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال دوم ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 2,
+                "source": "synthetic-other-university",
+                "filename": "synthetic-other-university.txt",
+                "version": 1,
+                "page": 1,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۵۸۷.",
+                "metadata": {
+                  "institution": "دانشگاه صنعتی شریف",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 1,
+                  "source_version_date": ""
+                }
+              },
+              {
+                "id": 5,
+                "source": "synthetic-main",
+                "filename": "synthetic-main.txt",
+                "version": 3,
+                "page": 3,
+                "text": "درس آزمایشی با کد درس 9900001 و گروه 01؛ گرایش آزمون؛ کلاس ۴۲۶.",
+                "metadata": {
+                  "institution": "دانشگاه تهران",
+                  "faculty": "",
+                  "degree": "",
+                  "entry_years": "",
+                  "term": "نیمسال اول ۱۴۰۵",
+                  "source_url": "",
+                  "source_kind": "schedule",
+                  "source_status": "synthetic",
+                  "permission_note": "",
+                  "source_page": 3,
+                  "source_version_date": ""
+                }
+              }
+            ]
+          }
+        ],
+        "passed": true
+      }
+    ]
+  }
+}
