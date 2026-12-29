@@ -17,4 +17,12 @@ Live model verification (2026-12-29 UTC, local opencode bridge, model opencode/d
 - Both datasets were previously seen and labels were not human reviewed; results are non-blind. Hardware and energy cost were not measured. The local bridge was stopped after the run.
 Raw logs: reports/runs/opencode-heldout.json, opencode-heldout2.json, opencode-bridge.jsonl, opencode-ui-transcript.md.
 
-The current snapshot was tested using existing installed dependencies, not a clean dependency installation. Fresh-clone setup and pytest verification are recorded after publication in the final verification section. Do not equate 214 passing software tests with factual answer accuracy.
+Fresh-clone verification (2026-12-29, cloned from https://github.com/kiyaKarimi/faculty-knowledge-assistant.git at commit d1a9e1f):
+- Command: run.cmd --setup-only (exit 0)
+- Result: created a fresh .venv, installed dependencies, generated a local .env (password not recorded), seeded a fresh database with 18 documents, and printed "Setup complete."
+- Command: .venv\Scripts\python.exe -m pytest -q (exit 0)
+- Result: 214 passed in 29.40s.
+- Command: .venv\Scripts\python.exe scripts\chat_session_score.py (exit 0)
+- Result: Checked 50 cases: 46 matched, 4 need review.
+Logs: reports/runs/fresh-clone-setup.txt, fresh-clone-pytest.txt, fresh-clone-chat-score.txt.
+The fresh clone's generated .env and .runtime/ database were not copied back or committed. Do not equate 214 passing software tests with factual answer accuracy.

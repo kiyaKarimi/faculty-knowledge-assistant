@@ -1,0 +1,1 @@
+Checked 50 cases: 46 matched, 4 need review. C:\Users\kiya\AppData\Local\Temp\opencode\fka-fresh-20261229\reports\runs\chat-session-score.md
